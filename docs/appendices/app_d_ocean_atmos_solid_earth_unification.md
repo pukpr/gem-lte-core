@@ -24,7 +24,7 @@ The unifying element across all three domains is **stroboscopic (seasonal) alias
 - In the Ada solver ([gem-lte-primitives-refine.adb](../../src/gem-lte-primitives-refine.adb) and [gem.ads](../../src/gem.ads)), `CW_Freq` is literally computed from the draconic fortnight:
 
 ```math
-f_{\mathrm{CW}} = \operatorname{frac}\left(\frac{Y}{T_D / 2}\right) \approx 0.8440\text{ cycles yr}^{-1}
+f_{\mathrm{CW}} = \mathrm{frac}\left(\frac{Y}{T_D / 2}\right) \approx 0.8440\text{ cycles yr}^{-1}
 ```
 
 - **Why the QBO selects draconic $`F`$ rather than tropical $`L`$**: As established in [qbo_tokamak.md](../qbo_tokamak.md), sampling the lunar declination (dominated by tropical month $`L = 27.3216\text{ d}`$) with an alternating semiannual comb aliases to `2.72 yr` (which fails on KIT radiosonde winds, $`r \approx 0.35`$), whereas sampling the Moon's **ecliptic latitude** ($`\beta_{\mathrm{moon}}`$, draconic $`F = 27.2122\text{ d}`$) aliases to `2.370 yr` (matching the observed `2.36 yr` period over 1953–2005 with $`r \approx 0.65\text{–}0.67`$).

@@ -26,7 +26,7 @@ f(t) &= \sum_{k} a_k \cos\!\big(\Theta_k(t)+\phi_k\big) \;-\; s\sum_k a_k\nu_k \
 &&\text{tidal forcing (POLY or TABLE)}\\
 x_i &= f(t_i)\,\big[\delta_A\,\mathbb 1(\text{month}_i=m_0)+\delta_B\,\mathbb 1(\text{month}_i=m_0+6)\big]
 &&\text{seasonal impulse gate}\\
-F_i &= x_i + (1-\epsilon)\,F_{i-1} - \mu\,\operatorname{sgn}F_{i-1}
+F_i &= x_i + (1-\epsilon)\,F_{i-1} - \mu\,\mathrm{sgn}F_{i-1}
 &&\text{leaky, Coulomb-damped integrator}\\
 \tilde F &= F + a\sin 2\pi\kappa F + b\cos 2\pi\kappa F + e_s a\sin 4\pi\kappa F + e_c b\cos 4\pi\kappa F
 &&\text{``Bessel'' manifold correction}\\
@@ -166,7 +166,7 @@ interior structure gives a single amplitude equation for the accumulated displac
 includes linear (Rayleigh) damping $\epsilon$ and bottom/interfacial Coulomb friction $\mu$:
 
 $$
-\dot F = f(t)\,\gamma(t) - \epsilon F - \mu\,\operatorname{sgn}F .
+\dot F = f(t)\,\gamma(t) - \epsilon F - \mu\,\mathrm{sgn}F .
 \tag{5}
 $$
 

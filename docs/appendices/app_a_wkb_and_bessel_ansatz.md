@@ -21,10 +21,10 @@ which assumes $`F_{\mathrm{pre}}(t)`$ is differentiable and slowly varying on th
 In the solver, $`F_{\mathrm{pre}}(t)`$ is **not** a continuous integral of a wave speed. Instead, the compact lunisolar forcing (`GEM.Tidal_Poly`, 52 Meeus-free gravitational monomials in tier `Z52`) is impulse-sampled once or twice per year (at the annual/semi-annual locking phases `delA`, `delB`, `asym`) and passed through a first-order **piecewise-linear leaky integrator with Coulomb-like sign damping**:
 
 ```math
-F_{\mathrm{pre}}[i] = u[i] + a_{\mathrm{lag}} F_{\mathrm{pre}}[i-1] - c_{\mathrm{lag}} \operatorname{sgn}\big(F_{\mathrm{pre}}[i-1]\big)
+F_{\mathrm{pre}}[i] = u[i] + a_{\mathrm{lag}} F_{\mathrm{pre}}[i-1] - c_{\mathrm{lag}} \mathrm{sgn}\big(F_{\mathrm{pre}}[i-1]\big)
 ```
 
-where $`a_{\mathrm{lag}} = \operatorname{clip}(\mathrm{lagA}, 0, 1)`$, $`c_{\mathrm{lag}} = \mathrm{lagC}`$, and $`u[i]`$ is the impulse-sampled tidal forcing. Between annual impulses, $`u[i] = 0`$, so $`F_{\mathrm{pre}}`$ evolves as a sequence of **piecewise-exponential/linear plateaus** rather than a smooth sinusoid.
+where $`a_{\mathrm{lag}} = \mathrm{clip}(\mathrm{lagA}, 0, 1)`$, $`c_{\mathrm{lag}} = \mathrm{lagC}`$, and $`u[i]`$ is the impulse-sampled tidal forcing. Between annual impulses, $`u[i] = 0`$, so $`F_{\mathrm{pre}}`$ evolves as a sequence of **piecewise-exponential/linear plateaus** rather than a smooth sinusoid.
 
 ### Empirical Test of the Smoothness Premise
 If the continuous WKB premise were literally required at sub-annual scales, smoothing the inter-impulse plateaus of $`F_{\mathrm{pre}}`$ should improve physical fidelity and out-of-sample (OOS) skill. A direct controlled test (`IIR_BETA` 2-pole plateau smoothing on `Dec2026/baltic_070_poly`) showed the exact opposite:
@@ -68,7 +68,7 @@ For all standard multi-mode runs (`NM > 1`, typically `NM = 3` or `5`), `Apply_B
 F_{\mathrm{post}} = F_{\mathrm{pre}} + \mathrm{impA}\sin(2\pi k_{\mathrm{bes}} F_{\mathrm{pre}}) + \mathrm{impB}\cos(2\pi k_{\mathrm{bes}} F_{\mathrm{pre}}) + \mathrm{offs} \cdot \mathrm{impA}\sin(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}}) + \mathrm{bg} \cdot \mathrm{impB}\cos(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}})
 ```
 
-Note the structural coupling: `offs` multiplies only the $`\sin(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}})`$ term, while `bg` multiplies only the $`\cos(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}})`$ term. Writing the 1st harmonic as $`\beta_1 \sin(2\pi k_{\mathrm{bes}} F_{\mathrm{pre}} + \phi_1)`$ with $`\beta_1 = \sqrt{\mathrm{impA}^2 + \mathrm{impB}^2}`$ and $`\phi_1 = \operatorname{atan2}(\mathrm{impB}, \mathrm{impA})`$, the 2nd harmonic has amplitude $`\beta_2 = \sqrt{(\mathrm{offs}\cdot\mathrm{impA})^2 + (\mathrm{bg}\cdot\mathrm{impB})^2}`$.
+Note the structural coupling: `offs` multiplies only the $`\sin(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}})`$ term, while `bg` multiplies only the $`\cos(4\pi k_{\mathrm{bes}} F_{\mathrm{pre}})`$ term. Writing the 1st harmonic as $`\beta_1 \sin(2\pi k_{\mathrm{bes}} F_{\mathrm{pre}} + \phi_1)`$ with $`\beta_1 = \sqrt{\mathrm{impA}^2 + \mathrm{impB}^2}`$ and $`\phi_1 = \mathrm{atan2}(\mathrm{impB}, \mathrm{impA})`$, the 2nd harmonic has amplitude $`\beta_2 = \sqrt{(\mathrm{offs}\cdot\mathrm{impA})^2 + (\mathrm{bg}\cdot\mathrm{impB})^2}`$.
 
 ### Quantitative Falsification of All Three Small-$`\epsilon`$ Predictions
 
