@@ -202,3 +202,35 @@ To test closure directly in code, [nino3_pde_closure.py](nino3_pde_closure.py) e
 | **2. Chapter 12 ODE (`eq. 12-12`)** | $`-\dot{\tilde{F}}\ddot{\zeta}_1 + \ddot{\tilde{F}}\dot{\zeta}_1`$ vs. $`(2\pi m_1)^2 \dot{\tilde{F}}^3 \zeta_1`$ ($`m_1 = 1.848`$) | **Max err $`= 1.5 \times 10^{-8}`$** | Exact algebraic closure through all folded turning points |
 | **3. Interannual Acceleration** | $`\ddot{\zeta}_{\mathrm{LTE}}`$ vs. $`\ddot{\zeta}_{\mathrm{obs}}`$ ($`\sigma = 2.5\text{ mo}`$ Gaussian) | **`r = +0.537`** (`NINO3` value `r = +0.698`) | Observed 2nd time derivative tracks LTE standing acceleration over 73 yr |
 | **4. Full 2-Layer Wave PDE** | $`\mathcal{F}_{\mathrm{LHS}}^{\mathrm{LTE}}`$ vs. $`\ddot{\zeta}_{\mathrm{obs}} - (c_1/a)^2\partial_{\lambda\lambda}\zeta_{\mathrm{obs}}`$ | `r = +0.201` (res std `254 °C yr⁻²`) | Zonal curvature $`(c_1/a)^2\partial_{\lambda\lambda}\zeta`$ dominates; sharp residual spikes align with `1972–73`, `1982–83`, `1997–98`, `2015–16` Kelvin/El Niño events |
+
+---
+
+## E.7 Layman's Support: Why Linearly Sloped Plateaus Fit the Wave Equation While Step Changes Require Kelvin Waves
+
+An intuitive way to see why the staircase manifold $`F(t)`$ works so cleanly with Laplace's Tidal Equations is to separate each year into its two distinct pieces: the **quiet linearly sloped plateau** between impulses, and the **abrupt step change** when an annual/semiannual tidal impulse fires.
+
+### 1. On the Linearly Sloped Plateaus ($`\dot{F} = \mathrm{const}`$, $`\ddot{F} = 0`$)
+Between the annual tidal kicks, the Coulomb-damped integrator drifts at a nearly constant slope ($`\Delta F \approx -0.02\text{ mo}^{-1}`$):
+
+```math
+\dot{\varphi}(t) = v_0 = \mathrm{const}, \qquad \ddot{\varphi}(t) = 0
+```
+
+Because the **second time derivative disappears** ($`\ddot{\varphi} = 0`$) while the **first derivative is a constant** ($`v_0`$):
+- In the **Chapter 12 ODE** ($`\dot{\varphi}\ddot{\zeta} - \ddot{\varphi}\dot{\zeta} + A\dot{\varphi}^3\zeta = 0`$), the middle term drops out completely, leaving an ordinary **constant-frequency simple harmonic oscillator**:
+
+```math
+\ddot{\zeta} + (A v_0^2) \zeta = 0
+```
+
+- In the **full 2D+t wave equation** (Section E.2), the troublesome acceleration residual ($`-a^2 k_y \ddot{\varphi}\cos(\cdot)`$) **vanishes identically**, and the wave-speed dispersion shift ($`a^2 k_y^2 v_0^2`$) reduces to a tiny constant.
+
+In plain terms: **a linearly sloped plateau is an effortless, exact home for a standing wave.** The ocean simply oscillates smoothly without needing any extra forcing or traveling transients.
+
+### 2. At the Step Changes ($`\ddot{F} \to \text{sharp impulse}`$)
+At the annual or semiannual comb trigger (`delA`, `delB`), $`F(t)`$ jumps abruptly by several units ($`\vert\Delta F\vert \approx 3.8`$). At that instant, the slope $`\dot{\varphi}`$ changes suddenly, so **$`\ddot{\varphi}`$ spikes like a hammer strike (a Dirac impulse)**:
+- A pure standing wave cannot absorb a sudden localized kick instantaneously across a 15,000 km ocean basin.
+- To restore balance in the hyperbolic wave equation, the basin **must launch a traveling wave**—specifically, a fast eastward equatorial **Kelvin wave** (crossing the Pacific in ~2 months) paired with a slower westward **Rossby wave** (~7–9 months).
+
+### 3. Physical Payoff: Why Sharp Plateaus Beat Smoothed Ramps
+This simple distinction also explains our empirical finding in [Appendix A.1](app_a_wkb_and_bessel_ansatz.md#a1-continuous-wkb-manifold-vs-discrete-impulseiir-staircase): artificially rounding the sharp steps into smooth curved ramps (`IIR_BETA > 0`) degraded Baltic out-of-sample skill monotonically (`+0.287 -> +0.165 -> +0.073 -> -0.009`). Rounding the staircase makes $`\ddot{\varphi} \neq 0`$ *continuously* throughout the year, spoiling the quiet linear-plateau wave-equation balance rather than concentrating the traveling-wave response at the discrete seasonal step changes.
