@@ -200,6 +200,7 @@ While Sections 1–5 provide a compelling physical motivation for why a stratifi
 - [Appendix C: Quantitative Empirical Audit Across Climate Indices, 89 SST Quads, and MSL](appendices/app_c_empirical_audit_indices_sst_msl.md)
 - [Appendix D: Unifying and Discriminating Oceanic, Atmospheric (QBO), and Solid-Body (Pole Tide / dLOD) Regimes](appendices/app_d_ocean_atmos_solid_earth_unification.md)
 - [Appendix E: PDE Closure by Factorization and Differentiation, and Traveling-Wave Residuals](appendices/app_e_pde_closure_and_traveling_residuals.md)
+- [Appendix F: Baltic Rapid Cycling — Direct Pole Tide vs. High-Winding Spectral Allocation](appendices/app_f_baltic_pole_tide_and_high_windings.md)
 
 ### 6.1 Premise-by-Premise Audit Matrix
 
