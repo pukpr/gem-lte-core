@@ -42,18 +42,20 @@ Augment the 1-layer shallow-water system with a **2-layer stratified fluid**:
 The coupled momentum and continuity equations on the equatorial $`\beta`$-plane ($`f = \beta y`$) are:
 
 ```math
-\frac{\partial \mathbf{u}_1}{\partial t} + (\mathbf{u}_1 \cdot \nabla)\mathbf{u}_1 + f \hat{\mathbf{k}} \times \mathbf{u}_1 = -g \nabla \eta_1 + \frac{\boldsymbol{\tau}_{\mathrm{wind}}}{\rho_1 H_1} - \nu_1 \mathbf{u}_1
+\frac{\partial \mathbf{u}_1}{\partial t} + (\mathbf{u}_1 \cdot \nabla)\mathbf{u}_1 + f \hat{\mathbf{k}} \times \mathbf{u}_1 = -g \nabla \eta_1 + \mathbf{G}_{\mathrm{ext}}(t, \mathbf{x}) - \nu_1 \mathbf{u}_1
 ```
 
 ```math
-\frac{\partial \mathbf{u}_2}{\partial t} + (\mathbf{u}_2 \cdot \nabla)\mathbf{u}_2 + f \hat{\mathbf{k}} \times \mathbf{u}_2 = -g \nabla \eta_1 - g' \nabla \eta_2 - \nu_2 \mathbf{u}_2
+\frac{\partial \mathbf{u}_2}{\partial t} + (\mathbf{u}_2 \cdot \nabla)\mathbf{u}_2 + f \hat{\mathbf{k}} \times \mathbf{u}_2 = -g \nabla \eta_1 - g' \nabla \eta_2 + \mathbf{G}_{\mathrm{ext}}(t, \mathbf{x}) - \nu_2 \mathbf{u}_2
 ```
 
 ```math
 \frac{\partial H_j}{\partial t} + \nabla \cdot (H_j \mathbf{u}_j) = 0, \qquad j \in \{1, 2\}
 ```
 
-where $`\eta_1 = H_1 + H_2 - (\bar{H}_1 + \bar{H}_2)`$ is the free-surface elevation and $`\eta_2 = H_2 - \bar{H}_2`$ is the pycnocline (thermocline) interface displacement.
+where $`\eta_1 = H_1 + H_2 - (\bar{H}_1 + \bar{H}_2)`$ is the free-surface elevation, $`\eta_2 = H_2 - \bar{H}_2`$ is the pycnocline (thermocline) interface displacement, and $`\mathbf{G}_{\mathrm{ext}}(t, \mathbf{x}) = -\nabla V_{\mathrm{tide}} - a\dot{\delta\Omega}\hat{\mathbf{e}}_x - \nabla\Phi_{\mathrm{pole}}`$ is the strictly external gravitational-tidal and rotational body force.
+
+> **Guiding Principle — No Exogenous Wind Forcing**: An enduring sub-objective of this analysis is to **refrain from invoking surface wind stress $`\boldsymbol{\tau}_{\mathrm{wind}}`$ as an external forcing**. Wind itself is a fluid motion that must be forced; without an independent mechanism for the wind, treating it as an exogenous input merely pushes the causal question up one layer and serves as a crutch when other explanations fail. Moreover, separating cause and effect in surface winds is intrinsically ambiguous: winds derive directly from horizontal atmospheric pressure gradients, which can arise strictly from SST hot-spots created by subsurface thermocline tilting. This perspective aligns with **Lin & Qian (2019)** (*Switch Between El Niño and La Niña is Caused by Subsurface Ocean Waves Likely Driven by Lunar Tidal Forcing*, *Scientific Reports* **9**, 13106, [doi:10.1038/s41598-019-49678-w](https://www.nature.com/articles/s41598-019-49678-w)), who present evidence that ENSO phase transitions originate in lunisolar-forced subsurface ocean waves rather than exogenous surface wind forcing. Any air–sea momentum exchange is therefore treated as an **internal coupled state interaction**, not an external driver.
 
 Linearizing about the resting state separates the system into two normal modes with widely separated phase speeds:
 
@@ -127,7 +129,7 @@ yields the characteristic Bessel-weighted comb of sidebands observed in ENSO, PD
 | 2nd-order $`\mathcal{O}(\epsilon^2)`$ correction $`\beta_2`$ | `bg`, `bg2` | `|bg| ≈ 0.31 – 0.33` | `|bg| ≈ 0.32 – 0.33` | Small perturbative $`\cos(2\Theta)`$ shift |
 | Shallow-layer drag asymmetry $`\propto 1/H_1`$ | `IR_SIDE = -1` | Helpful on Baltic/AMO; neutral on TNA | **Strong OOS gain** (`+0.248` Mean HO) | Shoaled (cold/La Niña) thermocline increases surface drag & entrainment |
 
-In particular, the surface wind-stress and entrainment term $`\boldsymbol{\tau}_{\mathrm{wind}} / (\rho_1 H_1)`$ in the upper-layer momentum equation scales inversely with layer thickness $`H_1`$:
+In particular, interfacial entrainment and upper-layer dissipation scale inversely with layer thickness $`H_1`$:
 
 ```math
 \gamma_{\mathrm{eff}}(t) \propto \frac{1}{H_1(t)} = \frac{1}{\bar{H}_1 (1 + \epsilon \sin\Theta)} \approx \frac{1}{\bar{H}_1}\big(1 - \epsilon \sin\Theta + \dots\big)
@@ -183,8 +185,8 @@ Jacobi--Anger expansion:
     \sin\Bigl(2\pi k F_{\mathrm{pre}}(t) + z_k \sin\Theta(t) + \psi_k\Bigr)
   = A_k \sin(k_x x) \sum_{m=-\infty}^{\infty} J_m(z_k)\,\sin\bigl(2\pi k F_{\mathrm{pre}}(t) + m\Theta(t) + \psi_k\bigr),
 \end{equation}
-with modulation index $z_k = 2\pi k \beta_1$. Furthermore, because upper-layer wind-stress and
-entrainment dissipation scales as $1/H_1(t) \approx \bar{H}_1^{-1}(1 - \epsilon\sin\Theta)$,
+with modulation index $z_k = 2\pi k \beta_1$. Furthermore, because upper-layer interfacial entrainment
+and dissipation scales as $1/H_1(t) \approx \bar{H}_1^{-1}(1 - \epsilon\sin\Theta)$,
 thermocline shoaling (cold/La Ni\~na phase) enhances damping relative to thermocline deepening,
 providing a physical basis for asymmetric cold-side damping (\texttt{IR\_SIDE=-1}).
 ```
