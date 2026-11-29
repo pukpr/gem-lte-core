@@ -198,7 +198,7 @@ To test closure directly in code, [nino3_pde_closure.py](nino3_pde_closure.py) e
 
 | Closure Level | LHS vs. RHS Quantity | Metric (`1950–2023`) | Physical Reading |
 | :--- | :--- | :---: | :--- |
-| **1. Manifold Integrator (Eq. 5)** | Tidal comb $`x_i`$ vs. $`\Delta F_i + \epsilon F_{i-1} + \mu\operatorname{sgn}(F_{i-1})`$ | **Exact** (machine precision) | Annual/semiannual comb kicks build the arched manifold |
+| **1. Manifold Integrator (Eq. 5)** | Tidal comb $`x_i`$ vs. $`\Delta F_i + \epsilon F_{i-1} + \mu\mathrm{sgn}(F_{i-1})`$ | **Exact** (machine precision) | Annual/semiannual comb kicks build the arched manifold |
 | **2. Chapter 12 ODE (`eq. 12-12`)** | $`-\dot{\tilde{F}}\ddot{\zeta}_1 + \ddot{\tilde{F}}\dot{\zeta}_1`$ vs. $`(2\pi m_1)^2 \dot{\tilde{F}}^3 \zeta_1`$ ($`m_1 = 1.848`$) | **Max err $`= 1.5 \times 10^{-8}`$** | Exact algebraic closure through all folded turning points |
 | **3. Interannual Acceleration** | $`\ddot{\zeta}_{\mathrm{LTE}}`$ vs. $`\ddot{\zeta}_{\mathrm{obs}}`$ ($`\sigma = 2.5\text{ mo}`$ Gaussian) | **`r = +0.537`** (`NINO3` value `r = +0.698`) | Observed 2nd time derivative tracks LTE standing acceleration over 73 yr |
 | **4. Full 2-Layer Wave PDE** | $`\mathcal{F}_{\mathrm{LHS}}^{\mathrm{LTE}}`$ vs. $`\ddot{\zeta}_{\mathrm{obs}} - (c_1/a)^2\partial_{\lambda\lambda}\zeta_{\mathrm{obs}}`$ | `r = +0.201` (res std `254 °C yr⁻²`) | Zonal curvature $`(c_1/a)^2\partial_{\lambda\lambda}\zeta`$ dominates; sharp residual spikes align with `1972–73`, `1982–83`, `1997–98`, `2015–16` Kelvin/El Niño events |
