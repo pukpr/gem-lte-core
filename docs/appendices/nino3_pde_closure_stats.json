@@ -1,0 +1,62 @@
+{
+  "n_months": 877,
+  "c1_m_s": 2.5,
+  "c1_rad_per_yr": 12.383,
+  "dominant_mode": {
+    "m1": 1.84792507004603,
+    "A1": 0.585635229624261,
+    "psi1": -2.21720607404281
+  },
+  "ch12_exact_max_err": 1.4901161193847656e-08,
+  "nino3_obs_vs_mod_cc": 0.6975,
+  "d2t_obs_vs_mod_cc_raw3": 0.0612,
+  "d2t_obs_vs_mod_cc_interannual": 0.5368,
+  "lap_obs_vs_mod_cc_raw3": 0.2015,
+  "lap_obs_vs_mod_cc_interannual": 0.1658,
+  "wave_pde_lhs_vs_rhs_cc_smooth3": 0.2011,
+  "wave_pde_lhs_vs_rhs_cc_interannual": 0.161,
+  "wave_res_std": 254.18,
+  "wave_res_kurtosis": 3.04,
+  "top_residual_spikes": [
+    {
+      "year": 1957.33,
+      "res": -908.5,
+      "nino3_obs": 0.78
+    },
+    {
+      "year": 1965.5,
+      "res": -826.1,
+      "nino3_obs": 1.03
+    },
+    {
+      "year": 1970.83,
+      "res": -765.9,
+      "nino3_obs": -1.27
+    },
+    {
+      "year": 1953.25,
+      "res": -699.0,
+      "nino3_obs": 0.61
+    },
+    {
+      "year": 1986.0,
+      "res": -658.9,
+      "nino3_obs": -0.63
+    },
+    {
+      "year": 1984.0,
+      "res": -656.3,
+      "nino3_obs": -0.47
+    },
+    {
+      "year": 2000.0,
+      "res": -620.5,
+      "nino3_obs": -1.44
+    },
+    {
+      "year": 1972.92,
+      "res": -619.5,
+      "nino3_obs": 2.32
+    }
+  ]
+}
