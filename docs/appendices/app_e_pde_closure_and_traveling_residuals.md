@@ -84,7 +84,7 @@ Differentiating each coordinate explicitly:
 Substituting into $`\mathcal{R}_{\mathrm{PDE}} \equiv \mathcal{L}_{\mathrm{PDE}}[\zeta_{n,s}] - \mathcal{F}_{\mathrm{LHS}}`$ yields the **exact PDE closure residual**:
 
 ```math
-\mathcal{R}_{\mathrm{PDE}} = \underbrace{\Big[c_n^2(s^2 + k_y^2) - a^2 k_y^2 \dot{\varphi}(t)^2\Big]\zeta_{n,s}}_{\text{in-phase dispersion & Mach shift}} - \underbrace{a^2 k_y \ddot{\varphi}(t) A_{n,s} X_s(\lambda)\cos\Big(k_y\big(\varphi - \varphi(t)\big) + \psi_{n,s}\Big)}_{\text{quadrature inertial acceleration residual}} - \frac{c_n^2}{g}\nabla^2 U_n
+\mathcal{R}_{\mathrm{PDE}} = \underbrace{\Big[c_n^2(s^2 + k_y^2) - a^2 k_y^2 \dot{\varphi}(t)^2\Big]\zeta_{n,s}}_{\text{in-phase dispersion and Mach shift}} - \underbrace{a^2 k_y \ddot{\varphi}(t) A_{n,s} X_s(\lambda)\cos\Big(k_y\big(\varphi - \varphi(t)\big) + \psi_{n,s}\Big)}_{\text{quadrature inertial acceleration residual}} - \frac{c_n^2}{g}\nabla^2 U_n
 ```
 
 ### Exact Operator Factorization of the Hyperbolic Wave Operator & Two-Layer Commutator
