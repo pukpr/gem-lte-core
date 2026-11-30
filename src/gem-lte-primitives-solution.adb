@@ -1384,6 +1384,7 @@ package body GEM.LTE.Primitives.Solution is
       MLR_On : constant Boolean := GEM.Getenv ("MLR", False); -- wrong name
       Forcing_Only : constant Boolean := GEM.Getenv ("FORCING", False);
       Filter9Pt : constant Integer := GEM.Getenv ("F9", 0);
+      Mathieu_Ann : constant Boolean := GEM.Getenv ("MATHIEU_ANN", False);
       Climate_Trend : constant Boolean := GEM.Getenv ("TREND", False);
       NonLin : constant Long_Float := GEM.Getenv ("NONLIN", 1.0);
       Decay : constant Long_Float := GEM.Getenv ("DECAY", 1.0);
@@ -3318,6 +3319,130 @@ package body GEM.LTE.Primitives.Solution is
                Model := Model_Full;
             end if;
          end loop;
+
+            --  MATHIEU_ANN: 2-parameter multiplicative seasonal modulation
+            --    M_out = b0 + b1*mc + b2*mc*sin(2*pi*t) + b3*mc*cos(2*pi*t)
+            --  fitted strictly on the active training mask.
+            if Mathieu_Ann then
+               declare
+                  use Ada.Numerics.Long_Elementary_Functions;
+                  Two_Pi : constant Long_Float := 2.0 * Ada.Numerics.Pi;
+                  Mean_M : Long_Float := 0.0;
+                  Cnt    : Integer := 0;
+                  type Mat4 is array (1 .. 4, 1 .. 4) of Long_Float;
+                  type Vec4 is array (1 .. 4) of Long_Float;
+                  A4     : Mat4 := (others => (others => 0.0));
+                  B4     : Vec4 := (others => 0.0);
+                  Beta4  : Vec4 := (0.0, 1.0, 0.0, 0.0);
+
+                  function In_Train (I : Integer) return Boolean is
+                  begin
+                     if Data_Records (I).Value = 0.0 then
+                        return False;
+                     end if;
+                     if Exclude then
+                        return I < First or else I > Last;
+                     else
+                        return I >= First and then I <= Last;
+                     end if;
+                  end In_Train;
+
+                  procedure Solve4 (M : in out Mat4; Rhs : in out Vec4; X : out Vec4; Ok : out Boolean) is
+                     Piv : Integer;
+                     Max_V, Tmp, Fac : Long_Float;
+                  begin
+                     Ok := True;
+                     X := (0.0, 1.0, 0.0, 0.0);
+                     for K in 1 .. 4 loop
+                        Piv := K;
+                        Max_V := abs M (K, K);
+                        for R in K + 1 .. 4 loop
+                           if abs M (R, K) > Max_V then
+                              Max_V := abs M (R, K);
+                              Piv := R;
+                           end if;
+                        end loop;
+                        if Max_V < 1.0e-18 then
+                           Ok := False;
+                           return;
+                        end if;
+                        if Piv /= K then
+                           for C in K .. 4 loop
+                              Tmp := M (K, C); M (K, C) := M (Piv, C); M (Piv, C) := Tmp;
+                           end loop;
+                           Tmp := Rhs (K); Rhs (K) := Rhs (Piv); Rhs (Piv) := Tmp;
+                        end if;
+                        for R in K + 1 .. 4 loop
+                           Fac := M (R, K) / M (K, K);
+                           for C in K + 1 .. 4 loop
+                              M (R, C) := M (R, C) - Fac * M (K, C);
+                           end loop;
+                           Rhs (R) := Rhs (R) - Fac * Rhs (K);
+                        end loop;
+                     end loop;
+                     for K in reverse 1 .. 4 loop
+                        Tmp := Rhs (K);
+                        for C in K + 1 .. 4 loop
+                           Tmp := Tmp - M (K, C) * X (C);
+                        end loop;
+                        X (K) := Tmp / M (K, K);
+                     end loop;
+                  end Solve4;
+
+                  Ok4 : Boolean;
+               begin
+                  for I in Model'Range loop
+                     if In_Train (I) then
+                        Mean_M := Mean_M + Model (I).Value;
+                        Cnt := Cnt + 1;
+                     end if;
+                  end loop;
+                  if Cnt >= 8 then
+                     Mean_M := Mean_M / Long_Float (Cnt);
+                     for I in Model'Range loop
+                        if In_Train (I) then
+                           declare
+                              Mc : constant Long_Float := Model (I).Value - Mean_M;
+                              Ph : constant Long_Float := Two_Pi * Model (I).Date;
+                              V  : constant Vec4 :=
+                                (1.0, Mc, Mc * Sin (Ph), Mc * Cos (Ph));
+                              Yi : constant Long_Float := Data_Records (I).Value;
+                           begin
+                              for R in 1 .. 4 loop
+                                 B4 (R) := B4 (R) + V (R) * Yi;
+                                 for C in R .. 4 loop
+                                    A4 (R, C) := A4 (R, C) + V (R) * V (C);
+                                 end loop;
+                              end loop;
+                           end;
+                        end if;
+                     end loop;
+                     for R in 2 .. 4 loop
+                        for C in 1 .. R - 1 loop
+                           A4 (R, C) := A4 (C, R);
+                        end loop;
+                     end loop;
+                     A4 (1, 1) := A4 (1, 1) + 1.0e-8;
+                     A4 (2, 2) := A4 (2, 2) + 1.0e-8;
+                     A4 (3, 3) := A4 (3, 3) + 1.0e-5 * Long_Float (Cnt);
+                     A4 (4, 4) := A4 (4, 4) + 1.0e-5 * Long_Float (Cnt);
+                     Solve4 (A4, B4, Beta4, Ok4);
+                     if Ok4 then
+                        for I in Model'Range loop
+                           declare
+                              Mc : constant Long_Float := Model (I).Value - Mean_M;
+                              Ph : constant Long_Float := Two_Pi * Model (I).Date;
+                           begin
+                              Model (I).Value :=
+                                Beta4 (1) + Beta4 (2) * Mc
+                                + Beta4 (3) * Mc * Sin (Ph)
+                                + Beta4 (4) * Mc * Cos (Ph);
+                           end;
+                        end loop;
+                     end if;
+                  end if;
+               end;
+            end if;
 
             -- pragma Debug ( Dump(Model, Data_Records, Run_Time) );
 

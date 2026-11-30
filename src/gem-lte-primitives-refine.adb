@@ -411,6 +411,7 @@ package body GEM.LTE.Primitives.Refine is
       Min_Gain     : constant Long_Float := GEM.Getenv ("REFINE_HARM_MIN_GAIN", 1.0e-4);
       Do_Apply     : constant Boolean    := GEM.Getenv ("REFINE_APPLY", True);
       Anchor_Seed  : constant Boolean    := GEM.Getenv ("REFINE_ANCHOR_SEED", False);
+      Mathieu_Ann  : constant Boolean    := GEM.Getenv ("MATHIEU_ANN", False);
       Tidal_Mask   : constant String     := GEM.Getenv ("REFINE_TIDAL_MASK", "ALL");
 
       function In_Tidal_Mask (J : Integer) return Boolean is
@@ -765,6 +766,64 @@ package body GEM.LTE.Primitives.Refine is
 
                if F9_N > 0 then
                   Apply_F9_Exact (L.T.all, Model, F9_N);
+               end if;
+               if Mathieu_Ann then
+                  --  2-parameter multiplicative (Mathieu) seasonal modulation:
+                  --    M_out = b0 + b1*mc + b2*mc*sin(2*pi*t) + b3*mc*cos(2*pi*t)
+                  declare
+                     Mean_M : Long_Float := 0.0;
+                     Cnt    : Integer := 0;
+                     A4     : Real_Matrix (1 .. 4, 1 .. 4) := (others => (others => 0.0));
+                     B4     : Real_Vector (1 .. 4) := (others => 0.0);
+                     Beta4  : Real_Vector (1 .. 4);
+                  begin
+                     for I in 1 .. N loop
+                        if L.Mask (I) > 0.5 then
+                           Mean_M := Mean_M + Model (I);
+                           Cnt := Cnt + 1;
+                        end if;
+                     end loop;
+                     if Cnt >= 8 then
+                        Mean_M := Mean_M / Long_Float (Cnt);
+                        for I in 1 .. N loop
+                           if L.Mask (I) > 0.5 then
+                              declare
+                                 Mc : constant Long_Float := Model (I) - Mean_M;
+                                 Ph : constant Long_Float := Two_Pi * L.T (I);
+                                 V  : constant Real_Vector (1 .. 4) :=
+                                   (1.0, Mc, Mc * Sin (Ph), Mc * Cos (Ph));
+                                 Yi : constant Long_Float := L.Data (I);
+                              begin
+                                 for R in 1 .. 4 loop
+                                    B4 (R) := B4 (R) + V (R) * Yi;
+                                    for C in R .. 4 loop
+                                       A4 (R, C) := A4 (R, C) + V (R) * V (C);
+                                    end loop;
+                                 end loop;
+                              end;
+                           end if;
+                        end loop;
+                        for R in 2 .. 4 loop
+                           for C in 1 .. R - 1 loop
+                              A4 (R, C) := A4 (C, R);
+                           end loop;
+                        end loop;
+                        A4 (3, 3) := A4 (3, 3) + 1.0e-5 * Long_Float (Cnt);
+                        A4 (4, 4) := A4 (4, 4) + 1.0e-5 * Long_Float (Cnt);
+                        Beta4 := Solve_Normal (A4, B4, Ridge => 1.0e-8);
+                        for I in 1 .. N loop
+                           declare
+                              Mc : constant Long_Float := Model (I) - Mean_M;
+                              Ph : constant Long_Float := Two_Pi * L.T (I);
+                           begin
+                              Model (I) :=
+                                Beta4 (1) + Beta4 (2) * Mc
+                                + Beta4 (3) * Mc * Sin (Ph)
+                                + Beta4 (4) * Mc * Cos (Ph);
+                           end;
+                        end loop;
+                     end if;
+                  end;
                end if;
                CC_Tr := Pearson_CC (Model, L.Data.all, L.Mask.all);
             end;
