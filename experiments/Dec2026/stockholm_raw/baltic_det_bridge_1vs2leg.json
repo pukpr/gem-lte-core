@@ -1,0 +1,296 @@
+{
+  "1leg": {
+    "scan_s": 39.3,
+    "scan": [
+      {
+        "ltep3": 0.02,
+        "bal_tr": 0.6256,
+        "bal_ho": 0.2161,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9096,
+        "tag": "1leg_s_0.02"
+      },
+      {
+        "ltep3": 0.04,
+        "bal_tr": 0.6178,
+        "bal_ho": 0.2361,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9099,
+        "tag": "1leg_s_0.04"
+      },
+      {
+        "ltep3": 0.06,
+        "bal_tr": 0.5839,
+        "bal_ho": -0.0749,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9098,
+        "tag": "1leg_s_0.06"
+      },
+      {
+        "ltep3": 0.08,
+        "bal_tr": 0.5743,
+        "bal_ho": 0.2461,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9066,
+        "tag": "1leg_s_0.08"
+      },
+      {
+        "ltep3": 0.1,
+        "bal_tr": 0.6544,
+        "bal_ho": -0.0946,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9049,
+        "tag": "1leg_s_0.10"
+      },
+      {
+        "ltep3": 0.12,
+        "bal_tr": 0.5623,
+        "bal_ho": 0.0463,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9047,
+        "tag": "1leg_s_0.12"
+      },
+      {
+        "ltep3": 0.14,
+        "bal_tr": 0.5498,
+        "bal_ho": -0.0798,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9058,
+        "tag": "1leg_s_0.14"
+      },
+      {
+        "ltep3": 0.16,
+        "bal_tr": 0.5197,
+        "bal_ho": 0.1498,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9044,
+        "tag": "1leg_s_0.16"
+      },
+      {
+        "ltep3": 0.18,
+        "bal_tr": 0.5711,
+        "bal_ho": -0.1263,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.904,
+        "tag": "1leg_s_0.18"
+      },
+      {
+        "ltep3": 0.2,
+        "bal_tr": 0.5982,
+        "bal_ho": -0.1733,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.905,
+        "tag": "1leg_s_0.20"
+      },
+      {
+        "ltep3": 0.22,
+        "bal_tr": 0.524,
+        "bal_ho": -0.1136,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9038,
+        "tag": "1leg_s_0.22"
+      },
+      {
+        "ltep3": 0.24,
+        "bal_tr": 0.4688,
+        "bal_ho": -0.1562,
+        "sto_tr": null,
+        "sto_ho": null,
+        "dlod": 0.9041,
+        "tag": "1leg_s_0.24"
+      }
+    ],
+    "maxTR": {
+      "cfg": "1leg",
+      "selector": "maxTR",
+      "time_s": 33.3,
+      "bal_tr": 0.7375,
+      "bal_ho": 0.0469,
+      "bal_blend_ho": 0.0822,
+      "sto_tr": null,
+      "sto_ho": null,
+      "dlod": 0.9124,
+      "ltep": [
+        0.0344,
+        -0.0336,
+        0.1
+      ],
+      "annF": 0.99525
+    },
+    "gentleReg": {
+      "cfg": "1leg",
+      "selector": "gentleReg",
+      "time_s": 32.6,
+      "bal_tr": 0.7081,
+      "bal_ho": -0.0046,
+      "bal_blend_ho": 0.0416,
+      "sto_tr": null,
+      "sto_ho": null,
+      "dlod": 0.9271,
+      "ltep": [
+        0.0722,
+        -0.0126,
+        0.02
+      ],
+      "annF": 0.994687
+    }
+  },
+  "2leg": {
+    "scan_s": 62.0,
+    "scan": [
+      {
+        "ltep3": 0.02,
+        "bal_tr": 0.6007,
+        "bal_ho": 0.09,
+        "sto_tr": 0.4905,
+        "sto_ho": 0.0093,
+        "dlod": 0.9029,
+        "tag": "2leg_s_0.02"
+      },
+      {
+        "ltep3": 0.04,
+        "bal_tr": 0.596,
+        "bal_ho": 0.0761,
+        "sto_tr": 0.4963,
+        "sto_ho": 0.0514,
+        "dlod": 0.9036,
+        "tag": "2leg_s_0.04"
+      },
+      {
+        "ltep3": 0.06,
+        "bal_tr": 0.5441,
+        "bal_ho": -0.1431,
+        "sto_tr": 0.4978,
+        "sto_ho": 0.0422,
+        "dlod": 0.9048,
+        "tag": "2leg_s_0.06"
+      },
+      {
+        "ltep3": 0.08,
+        "bal_tr": 0.5385,
+        "bal_ho": 0.0108,
+        "sto_tr": 0.452,
+        "sto_ho": -0.1813,
+        "dlod": 0.9048,
+        "tag": "2leg_s_0.08"
+      },
+      {
+        "ltep3": 0.1,
+        "bal_tr": 0.6119,
+        "bal_ho": -0.2134,
+        "sto_tr": 0.4593,
+        "sto_ho": 0.1935,
+        "dlod": 0.9038,
+        "tag": "2leg_s_0.10"
+      },
+      {
+        "ltep3": 0.12,
+        "bal_tr": 0.4973,
+        "bal_ho": 0.113,
+        "sto_tr": 0.4758,
+        "sto_ho": -0.0502,
+        "dlod": 0.9042,
+        "tag": "2leg_s_0.12"
+      },
+      {
+        "ltep3": 0.14,
+        "bal_tr": 0.5064,
+        "bal_ho": -0.0407,
+        "sto_tr": 0.4461,
+        "sto_ho": -0.0648,
+        "dlod": 0.905,
+        "tag": "2leg_s_0.14"
+      },
+      {
+        "ltep3": 0.16,
+        "bal_tr": 0.481,
+        "bal_ho": -0.0033,
+        "sto_tr": 0.4714,
+        "sto_ho": 0.0563,
+        "dlod": 0.9041,
+        "tag": "2leg_s_0.16"
+      },
+      {
+        "ltep3": 0.18,
+        "bal_tr": 0.5235,
+        "bal_ho": -0.0032,
+        "sto_tr": 0.4464,
+        "sto_ho": 0.1789,
+        "dlod": 0.9039,
+        "tag": "2leg_s_0.18"
+      },
+      {
+        "ltep3": 0.2,
+        "bal_tr": 0.555,
+        "bal_ho": -0.0994,
+        "sto_tr": 0.3919,
+        "sto_ho": -0.0579,
+        "dlod": 0.9037,
+        "tag": "2leg_s_0.20"
+      },
+      {
+        "ltep3": 0.22,
+        "bal_tr": 0.476,
+        "bal_ho": -0.1813,
+        "sto_tr": 0.3868,
+        "sto_ho": -0.229,
+        "dlod": 0.9034,
+        "tag": "2leg_s_0.22"
+      },
+      {
+        "ltep3": 0.24,
+        "bal_tr": 0.434,
+        "bal_ho": -0.1668,
+        "sto_tr": 0.437,
+        "sto_ho": 0.0133,
+        "dlod": 0.9043,
+        "tag": "2leg_s_0.24"
+      }
+    ],
+    "maxTR": {
+      "cfg": "2leg",
+      "selector": "maxTR",
+      "time_s": 61.5,
+      "bal_tr": 0.7011,
+      "bal_ho": -0.1194,
+      "bal_blend_ho": -0.0262,
+      "sto_tr": 0.5756,
+      "sto_ho": 0.2988,
+      "dlod": 0.9037,
+      "ltep": [
+        0.0364,
+        -0.0375,
+        0.0998
+      ],
+      "annF": 0.996188
+    },
+    "gentleReg": {
+      "cfg": "2leg",
+      "selector": "gentleReg",
+      "time_s": 53.4,
+      "bal_tr": 0.6752,
+      "bal_ho": 0.3334,
+      "bal_blend_ho": 0.298,
+      "sto_tr": 0.5217,
+      "sto_ho": -0.0407,
+      "dlod": 0.9132,
+      "ltep": [
+        0.0764,
+        -0.01,
+        0.02
+      ],
+      "annF": 0.993938
+    }
+  }
+}

@@ -234,6 +234,9 @@ package body GEM.LTE.Primitives.Shared is
          Set_Field (Obj, "sem2", Create (D.B.Sem2));
          Set_Field (Obj, "cw1", Create (D.CW1));
          Set_Field (Obj, "cw2", Create (D.CW2));
+         if D.AnnF /= 1.0 then
+            Set_Field (Obj, "annF", Create (D.AnnF));
+         end if;
          Set_Field (Obj, "year", Create (D.B.Year));
          Set_Field (Obj, "IR", Create (D.B.IR));
          Set_Field (Obj, "ma", Create (D.B.mA));
@@ -807,6 +810,7 @@ package body GEM.LTE.Primitives.Shared is
       --  CW alias pair, absent in older files: 0 = off
       D.CW1 := Get_Float_Field (Data, "cw1", 0.0);
       D.CW2 := Get_Float_Field (Data, "cw2", 0.0);
+      D.AnnF := Get_Float_Field (Data, "annF", 1.0);
       D.B.Year := Get_Float_Field (Data, "year", D.B.Year);
       D.B.IR :=
         Get_Float_Field (Data, "IR", Get_Float_Field (Data, "ir", D.B.IR));
@@ -975,6 +979,7 @@ package body GEM.LTE.Primitives.Shared is
          Apply ("delC", D.B.delC);
          Apply ("cw1", D.CW1);
          Apply ("cw2", D.CW2);
+         Apply ("annF", D.AnnF);
       end if;
    end Own_Fields;
 

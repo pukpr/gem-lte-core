@@ -1,0 +1,272 @@
+{
+  "homo_path": [
+    {
+      "lam": 0.0,
+      "bal_tr": 0.4917,
+      "bal_ho": 0.0704,
+      "sto_tr": 0.4266,
+      "sto_ho": 0.1464,
+      "dlod": 0.904,
+      "ltep2_bal": -0.01
+    },
+    {
+      "lam": 0.1,
+      "bal_tr": 0.4388,
+      "bal_ho": 0.0671,
+      "sto_tr": 0.3022,
+      "sto_ho": -0.2047,
+      "dlod": 0.9097,
+      "ltep2_bal": -0.0291
+    },
+    {
+      "lam": 0.2,
+      "bal_tr": 0.4474,
+      "bal_ho": -0.2211,
+      "sto_tr": 0.3356,
+      "sto_ho": -0.2651,
+      "dlod": 0.9153,
+      "ltep2_bal": -0.0481
+    },
+    {
+      "lam": 0.3,
+      "bal_tr": 0.4474,
+      "bal_ho": -0.2211,
+      "sto_tr": 0.3356,
+      "sto_ho": -0.2651,
+      "dlod": 0.9153,
+      "ltep2_bal": -0.0672
+    },
+    {
+      "lam": 0.4,
+      "bal_tr": 0.4155,
+      "bal_ho": -0.0228,
+      "sto_tr": 0.3308,
+      "sto_ho": -0.2353,
+      "dlod": 0.9273,
+      "ltep2_bal": -0.0863
+    },
+    {
+      "lam": 0.5,
+      "bal_tr": 0.3129,
+      "bal_ho": -0.1124,
+      "sto_tr": 0.3224,
+      "sto_ho": -0.2396,
+      "dlod": 0.9335,
+      "ltep2_bal": -0.1053
+    },
+    {
+      "lam": 0.6,
+      "bal_tr": 0.3961,
+      "bal_ho": 0.0702,
+      "sto_tr": 0.3266,
+      "sto_ho": -0.1248,
+      "dlod": 0.9395,
+      "ltep2_bal": -0.1244
+    },
+    {
+      "lam": 0.7,
+      "bal_tr": 0.3321,
+      "bal_ho": 0.2495,
+      "sto_tr": 0.3173,
+      "sto_ho": -0.1458,
+      "dlod": 0.9448,
+      "ltep2_bal": -0.1435
+    },
+    {
+      "lam": 0.8,
+      "bal_tr": 0.3595,
+      "bal_ho": -0.0477,
+      "sto_tr": 0.2972,
+      "sto_ho": -0.292,
+      "dlod": 0.949,
+      "ltep2_bal": -0.1626
+    },
+    {
+      "lam": 0.9,
+      "bal_tr": 0.3696,
+      "bal_ho": -0.1637,
+      "sto_tr": 0.2884,
+      "sto_ho": -0.1792,
+      "dlod": 0.9518,
+      "ltep2_bal": -0.1816
+    },
+    {
+      "lam": 1.0,
+      "bal_tr": 0.7085,
+      "bal_ho": 0.138,
+      "sto_tr": 0.5039,
+      "sto_ho": -0.0948,
+      "dlod": 0.9531,
+      "ltep2_bal": -0.2007
+    }
+  ],
+  "blend_curve": [
+    {
+      "alpha": 0.0,
+      "bal_tr": 0.5303,
+      "bal_ho": 0.1178,
+      "bal_c10": 0.2307,
+      "bal_cfa": 0.2153,
+      "sto_tr": 0.4351,
+      "sto_ho": 0.2599,
+      "sto_c10": -0.0039,
+      "sto_cfa": -0.018
+    },
+    {
+      "alpha": 0.1,
+      "bal_tr": 0.5776,
+      "bal_ho": 0.1281,
+      "bal_c10": 0.2842,
+      "bal_cfa": 0.2481,
+      "sto_tr": 0.4705,
+      "sto_ho": 0.2404,
+      "sto_c10": -0.0048,
+      "sto_cfa": -0.0073
+    },
+    {
+      "alpha": 0.2,
+      "bal_tr": 0.6185,
+      "bal_ho": 0.1381,
+      "bal_c10": 0.3348,
+      "bal_cfa": 0.2838,
+      "sto_tr": 0.5017,
+      "sto_ho": 0.2127,
+      "sto_c10": -0.0061,
+      "sto_cfa": 0.0083
+    },
+    {
+      "alpha": 0.3,
+      "bal_tr": 0.6518,
+      "bal_ho": 0.1469,
+      "bal_c10": 0.3817,
+      "bal_cfa": 0.3214,
+      "sto_tr": 0.5266,
+      "sto_ho": 0.1763,
+      "sto_c10": -0.0079,
+      "sto_cfa": 0.0308
+    },
+    {
+      "alpha": 0.4,
+      "bal_tr": 0.6773,
+      "bal_ho": 0.1536,
+      "bal_c10": 0.4243,
+      "bal_cfa": 0.3585,
+      "sto_tr": 0.5435,
+      "sto_ho": 0.1325,
+      "sto_c10": -0.01,
+      "sto_cfa": 0.0571
+    },
+    {
+      "alpha": 0.5,
+      "bal_tr": 0.6954,
+      "bal_ho": 0.1575,
+      "bal_c10": 0.4612,
+      "bal_cfa": 0.3923,
+      "sto_tr": 0.5518,
+      "sto_ho": 0.0852,
+      "sto_c10": -0.0124,
+      "sto_cfa": 0.0749
+    },
+    {
+      "alpha": 0.6,
+      "bal_tr": 0.7068,
+      "bal_ho": 0.1582,
+      "bal_c10": 0.4908,
+      "bal_cfa": 0.4194,
+      "sto_tr": 0.552,
+      "sto_ho": 0.0386,
+      "sto_c10": -0.0141,
+      "sto_cfa": 0.0825
+    },
+    {
+      "alpha": 0.7,
+      "bal_tr": 0.7127,
+      "bal_ho": 0.1558,
+      "bal_c10": 0.5124,
+      "bal_cfa": 0.4373,
+      "sto_tr": 0.5457,
+      "sto_ho": -0.0037,
+      "sto_c10": -0.0132,
+      "sto_cfa": 0.0859
+    },
+    {
+      "alpha": 0.8,
+      "bal_tr": 0.7143,
+      "bal_ho": 0.1512,
+      "bal_c10": 0.526,
+      "bal_cfa": 0.4445,
+      "sto_tr": 0.5344,
+      "sto_ho": -0.04,
+      "sto_c10": -0.0048,
+      "sto_cfa": 0.0888
+    },
+    {
+      "alpha": 0.9,
+      "bal_tr": 0.7126,
+      "bal_ho": 0.145,
+      "bal_c10": 0.5319,
+      "bal_cfa": 0.4408,
+      "sto_tr": 0.52,
+      "sto_ho": -0.0701,
+      "sto_c10": 0.027,
+      "sto_cfa": 0.0958
+    },
+    {
+      "alpha": 1.0,
+      "bal_tr": 0.7085,
+      "bal_ho": 0.138,
+      "bal_c10": 0.5303,
+      "bal_cfa": 0.4273,
+      "sto_tr": 0.5039,
+      "sto_ho": -0.0948,
+      "sto_c10": 0.0893,
+      "sto_cfa": 0.1171
+    }
+  ],
+  "band_decomp": [
+    {
+      "band": "Interannual (5\u201350y)",
+      "cap_lo": 59.7,
+      "cap_hi": 66.0,
+      "dm_share": 18.4
+    },
+    {
+      "band": "Sub-annual D/T/P/AD (2\u20135y)",
+      "cap_lo": 41.4,
+      "cap_hi": 47.6,
+      "dm_share": 25.6
+    },
+    {
+      "band": "Mid-band + CW (1.1\u20132y)",
+      "cap_lo": 33.7,
+      "cap_hi": 41.9,
+      "dm_share": 20.2
+    },
+    {
+      "band": "Annual + AnnF (~1/yr)",
+      "cap_lo": 7.4,
+      "cap_hi": 52.1,
+      "dm_share": 10.9
+    },
+    {
+      "band": "Super-annual + Ssa (1.2\u20132.2/yr)",
+      "cap_lo": -8.3,
+      "cap_hi": 23.4,
+      "dm_share": 19.9
+    },
+    {
+      "band": "High-freq (>2.2/yr)",
+      "cap_lo": -8.5,
+      "cap_hi": 5.5,
+      "dm_share": 4.0
+    }
+  ],
+  "dlod_lo": 0.904,
+  "dlod_hi": 0.9531,
+  "delta_m_skill": {
+    "tr": 0.56,
+    "ho": 0.3492,
+    "c10": 0.6335,
+    "cfa": 0.6764
+  }
+}

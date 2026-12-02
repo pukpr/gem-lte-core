@@ -90,6 +90,10 @@ package GEM.LTE.Primitives.Shared is
       --  them (they are regression outputs). cw1 = 0 in the .p (the
       --  default when absent) = no CW columns, model unchanged.
       CW1, CW2 : Long_Float := 0.0;
+      --  annF: frequency multiplier (cycles/yr, default 1.0) for ann1/ann2 (1x)
+      --  and sem1/sem2 (2x). Kept outside B like cw1/cw2; absent in older .p
+      --  files defaults to 1.0 (exact 1.000/yr, bit-for-bit unchanged).
+      AnnF : Long_Float := 1.0;
    end record;
 
    -- don't think this is necessary but watch for cases where the

@@ -412,6 +412,7 @@ package body GEM.LTE.Primitives.Refine is
       Do_Apply     : constant Boolean    := GEM.Getenv ("REFINE_APPLY", True);
       Anchor_Seed  : constant Boolean    := GEM.Getenv ("REFINE_ANCHOR_SEED", False);
       Mathieu_Ann  : constant Boolean    := GEM.Getenv ("MATHIEU_ANN", False);
+      Tune_AnnF    : constant Boolean    := GEM.Getenv ("REFINE_ANNF", False);
       Tidal_Mask   : constant String     := GEM.Getenv ("REFINE_TIDAL_MASK", "ALL");
 
       function In_Tidal_Mask (J : Integer) return Boolean is
@@ -504,8 +505,9 @@ package body GEM.LTE.Primitives.Refine is
          F_Zero  : Vec_Acc;   -- homogeneous (lpap=0) response (1..N)
          F_Cur   : Vec_Acc;   -- current pre-Bessel F (1..N)
          J       : Mat_Acc;   -- (1..N, 1..NP) exact analytic pre-Bessel Jacobian
-         CW_On   : Boolean := False;
-         CW_Freq : Long_Float := 0.0;
+         CW_On    : Boolean := False;
+         CW_Freq  : Long_Float := 0.0;
+         Ann_Freq : Long_Float := 1.0;
          NM      : Integer := 3;
          NH      : Integer := 5;
          IR_Lag  : Integer := 12;
@@ -666,10 +668,10 @@ package body GEM.LTE.Primitives.Refine is
                         if Accel_On then
                            Col := Col + 1; X (I, Col) := Dt * Dt;
                         end if;
-                        Col := Col + 1; X (I, Col) := Sin (Two_Pi * Ti);
-                        Col := Col + 1; X (I, Col) := Cos (Two_Pi * Ti);
-                        Col := Col + 1; X (I, Col) := Sin (4.0 * Pi * Ti);
-                        Col := Col + 1; X (I, Col) := Cos (4.0 * Pi * Ti);
+                        Col := Col + 1; X (I, Col) := Sin (Two_Pi * L.Ann_Freq * Ti);
+                        Col := Col + 1; X (I, Col) := Cos (Two_Pi * L.Ann_Freq * Ti);
+                        Col := Col + 1; X (I, Col) := Sin (4.0 * Pi * L.Ann_Freq * Ti);
+                        Col := Col + 1; X (I, Col) := Cos (4.0 * Pi * L.Ann_Freq * Ti);
                      end;
                   end if;
                   if L.CW_On then
@@ -1893,6 +1895,7 @@ package body GEM.LTE.Primitives.Refine is
             L.CW_Freq :=
               Year_Length (L.P.B.Year) / (GEM.LTE.Draconic / 2.0)
               - Long_Float'Floor (Year_Length (L.P.B.Year) / (GEM.LTE.Draconic / 2.0));
+            L.Ann_Freq := L.P.AnnF;
             L.ImpA := L.P.B.ImpA; L.ImpB := L.P.B.ImpB;
             L.BesK := L.P.B.besK; L.Offs := L.P.B.Offset;
             L.BG   := L.P.B.bg;   L.BG2  := L.P.B.bg2;
@@ -2035,6 +2038,50 @@ package body GEM.LTE.Primitives.Refine is
          end;
       end loop;
 
+      --  4b. Optional 1D coordinate tune of per-leg Ann_Freq (REFINE_ANNF=TRUE)
+      if Tune_AnnF then
+         for K in 1 .. N_Legs loop
+            declare
+               L      : Leg_State renames Legs (K);
+               F      : constant Real_Vector := L.F_Zero.all + L.J.all * Th_Best;
+               M      : Real_Vector (1 .. L.N);
+               Best_F : Long_Float := L.Ann_Freq;
+               Best_C : Long_Float;
+               C_Try  : Long_Float;
+               Step_F : Long_Float := 0.002;
+            begin
+               Eval_Leg (L, F, M, Best_C);
+               --  Coarse scan across [0.980, 1.020] in 0.002 steps, then refine
+               for S in -10 .. 10 loop
+                  L.Ann_Freq := 1.0 + Long_Float (S) * 0.002;
+                  Eval_Leg (L, F, M, C_Try);
+                  if C_Try > Best_C then
+                     Best_C := C_Try;
+                     Best_F := L.Ann_Freq;
+                  end if;
+               end loop;
+               --  Local bisection polish down to 1e-4 /yr
+               for It in 1 .. 5 loop
+                  Step_F := Step_F * 0.5;
+                  for Dir in -1 .. 1 loop
+                     if Dir /= 0 then
+                        L.Ann_Freq := Best_F + Long_Float (Dir) * Step_F;
+                        Eval_Leg (L, F, M, C_Try);
+                        if C_Try > Best_C then
+                           Best_C := C_Try;
+                           Best_F := L.Ann_Freq;
+                        end if;
+                     end if;
+                  end loop;
+               end loop;
+               L.Ann_Freq := Best_F;
+               Ada.Text_IO.Put_Line
+                 ("  leg" & K'Img & " tuned annF=" & Fmt (Best_F, 5)
+                  & " -> CC=" & Fmt (Best_C));
+            end;
+         end loop;
+      end if;
+
       --  5. Final scores and apply
       Mean1 := 0.0;
       for K in 1 .. N_Legs loop
@@ -2070,6 +2117,7 @@ package body GEM.LTE.Primitives.Refine is
             D.B.LT (J) := Legs (1).LT (J);
          end loop;
          D.C := Legs (1).Harm;
+         D.AnnF := Legs (1).Ann_Freq;
 
          if Ada.Directories.Exists ("lt.exe.p") then
             Ada.Directories.Copy_File ("lt.exe.p", "lt.exe.p.pre_refine");
@@ -2095,6 +2143,7 @@ package body GEM.LTE.Primitives.Refine is
                      L.P.B.LT (J) := L.LT (J);
                   end loop;
                   L.P.C := L.Harm;
+                  L.P.AnnF := L.Ann_Freq;
                   Shared.Write_Leg (K, L.P.all, Leg_P);
                end;
             end loop;

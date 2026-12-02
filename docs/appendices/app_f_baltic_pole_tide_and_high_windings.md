@@ -78,3 +78,30 @@ In the two-layer sea-level decomposition ([Appendix C.3](app_c_empirical_audit_i
 
 - The **pole tide** is a **barotropic ($`\eta_{\mathrm{BT}}`$)** global centrifugal equilibrium load acting directly on the free surface at `0.844 /yr`, so it enters **additively and linearly** alongside the direct annual/semiannual cycle.
 - The **winding spectrum** $`\sum_j A_j \sin(2\pi m_j \tilde{F} + \psi_j)`$ represents the **baroclinic / coupled ocean–atmosphere mode ($`h_1`$)** of the open North Atlantic, where finite-amplitude stratification and seasonal phase-locking allocate tidal energy across nonlinear Bessel-modulated windings—and where high harmonics (`9x–42x`) supply the sharp sub-annual/annual variability transmitted into the Baltic basin.
+
+---
+
+## F.4 Residual Spectrum Diagnostics & Basin-Wide Helmholtz Phase Locking
+
+### 1. Annotated Residual Power Spectrum (`ATL4 Baltic`, `MATHIEU_ANN=TRUE`, `Tr = +0.738`, `HO = +0.366`)
+
+Evaluating the residual ($`y_{\mathrm{obs}} - y_{\mathrm{model}}`$) of `baltic_3pt_na.dat` (`1880–2025`, [plot_baltic_residual_spectrum.py](plot_baltic_residual_spectrum.py)) against its own AR(1) red-noise floor ($`\phi_1 = 0.82`$) shows that the entire low-frequency band (`< 0.5 /yr`: Nodal `18.6y`, Perigee `8.85y`, Ann$`-`$CW `6.41y`, `Mf` `3.80y`) is completely clean (`0.5–1.5×` AR1), while physically interpretable **pole-tide harmonics/sidebands** and **century-scale seasonal drift** remain as diagnostic markers in the `0.8–2.1 /yr` band:
+
+![Baltic MSL Residual Spectrum and Pole-Tide / Seasonal Diagnostics](baltic_residual_spectrum.png)
+
+- **Pole-tide harmonics & envelope sidebands**: **`2 × CW`** (`1.687 /yr`, `7.8×` AR1, nonlinear shallow-basin rectification), **`1 + CW`** (`1.845 /yr`, `7.1×` AR1, Annual + Pole Tide sum-frequency), and the **`0.823 / 0.849 /yr`** sidebands around `0.844 /yr` (93-yr envelope modulation not captured by fixed `cw1/cw2`).
+- **Non-stationary annual/semiannual drift**: **`0.994 /yr`** (`22.7×` AR1) and **`1.995 /yr`** (`6.9×` AR1), reflecting slow century-scale drift in seasonal timing/amplitude.
+- **Unmodeled peaks (intentionally not fitted)**: `1.515 /yr` (`23.8×` AR1, ~3/2 annual) and `1.234 /yr` (`12.2×` AR1) are left as residual diagnostics to avoid overfitting unmotivated lines.
+
+### 2. Basin-Wide Phase Locking Across `Warnemünde` $`\to`$ `Stockholm` $`\to`$ `Helsinki` (`> 1,000 km`)
+
+A 4-leg co-fit of `baltic_3pt_na.dat` with three GIA-detrended, deseasonalized, 3-pt smoothed PSMSL gauges spanning the Baltic Sea (`Warnemünde [11]` at the Danish Straits mouth, `Stockholm [78]` mid-basin, and `Helsinki [14]` at the closed Gulf of Finland end; `POLY Z52`, `MATHIEU_ANN=TRUE`, `raw dLOD CC = 0.9526`) locks all four onto an identical manifold (`CC = 1.0000`, `besk = 0.1997`, `4/4` positive `1960–1970` OOS: `+0.223`, `+0.262`, `+0.192`, `+0.189`) with **zero $`180^\circ`$ phase flips** and monotonic `2×–3.2×` amplitude amplification from mouth to closed end:
+
+| Mode | `Warnemünde` (Mouth) | `Stockholm` (Mid) | `Helsinki` (Closed End) | Phase Spread | Amplification (`Hel/War`) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **`1x`** (`-0.2007`) | `14.8 mm / +113°` | `34.7 mm / +130°` | `44.7 mm / +125°` | `17°` | **`3.0×`** |
+| **`9x`** (`-1.8063`) | `28.7 mm / -26°` | `50.2 mm / -30°` | `57.8 mm / -27°` | **`5°`** | **`2.0×`** |
+| **`36x`** (`-7.2253`) | `14.9 mm / -75°` | `32.2 mm / -92°` | `40.4 mm / -85°` | `17°` | **`2.7×`** |
+| **`CW`** (`0.844 /yr`) | `6.5 mm / -16°` | `18.5 mm / -17°` | `20.9 mm / -8°` | `15°` | **`3.2×`** |
+
+This confirms a **basin-wide quarter-wave / Helmholtz standing resonator** (node at the Danish Straits, antinode in the Gulf of Finland) driven coherently by the North Atlantic `besk = 0.1997` standing-wave cavity and the `0.844 /yr` pole tide, rather than a local east–west tilting seiche dipole.

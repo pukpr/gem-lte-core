@@ -195,7 +195,7 @@ providing a physical basis for asymmetric cold-side damping (\texttt{IR\_SIDE=-1
 
 ## 6. Critical Evaluation of Premises, Ansatz, and Empirical Scope
 
-While Sections 1–5 provide a compelling physical motivation for why a stratified ocean produces nested $`\sin(\sin(\cdot))`$ modulation and cold-side asymmetry, a direct code-and-data audit against the exact Ada solver (`src/gem-lte-primitives.adb`, `src/gem-lte-primitives-refine.adb`) and `POLY Z52` fits across **climate indices**, **89 Kaplan SST V2 quads**, and **Mean Sea Level (MSL)** reveals several important mathematical gaps and one sign reversal. Full derivations and quantitative tables are linked in the three appendices below:
+While Sections 1–5 provide a compelling physical motivation for why a stratified ocean produces nested $`\sin(\sin(\cdot))`$ modulation and cold-side asymmetry, a direct code-and-data audit against the exact Ada solver (`src/gem-lte-primitives.adb`, `src/gem-lte-primitives-refine.adb`) and `POLY Z52` fits across **climate indices**, **89 Kaplan SST V2 quads**, and **Mean Sea Level (MSL)** reveals several important mathematical gaps and one sign reversal. Full derivations and quantitative tables are linked in the appendices below:
 
 - [Appendix A: WKB Eikonal, Discrete IIR–Impulse Sampling, and the `Apply_Bessel` Ansatz](appendices/app_a_wkb_and_bessel_ansatz.md)
 - [Appendix B: `IR_SIDE=-1` Gated Lagged Feedback vs. Two-Layer $`1/H_1`$ Thermocline Damping](appendices/app_b_ir_side_thermocline_damping.md)
@@ -203,6 +203,7 @@ While Sections 1–5 provide a compelling physical motivation for why a stratifi
 - [Appendix D: Unifying and Discriminating Oceanic, Atmospheric (QBO), and Solid-Body (Pole Tide / dLOD) Regimes](appendices/app_d_ocean_atmos_solid_earth_unification.md)
 - [Appendix E: PDE Closure by Factorization and Differentiation, and Traveling-Wave Residuals](appendices/app_e_pde_closure_and_traveling_residuals.md)
 - [Appendix F: Baltic Rapid Cycling — Direct Pole Tide vs. High-Winding Spectral Allocation](appendices/app_f_baltic_pole_tide_and_high_windings.md)
+- [Appendix G: Cross-Basin Climate Teleconnections, Exact LTE Covariance Decomposition, and the Two-Manifold Global Split](appendices/app_g_climate_teleconnections.md)
 
 ### 6.1 Premise-by-Premise Audit Matrix
 

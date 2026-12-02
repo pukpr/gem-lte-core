@@ -1113,10 +1113,10 @@ package body GEM.LTE.Primitives is
             if Aero /= 0.0 then
                LF := LF + Aero * Aero_Value (Res (I).Date);
             end if;
-            LF := LF + Annual.Ann1 * Sin(2.0 * Pi * Res (I).Date) 
-                     + Annual.Ann2 * Cos(2.0 * Pi * Res (I).Date) 
-                     + Annual.Semi1 * Sin(4.0 * Pi * Res (I).Date) 
-                     + Annual.Semi2 * Cos(4.0 * Pi * Res (I).Date);
+            LF := LF + Annual.Ann1 * Sin(2.0 * Pi * Annual.Ann_Freq * Res (I).Date)
+                     + Annual.Ann2 * Cos(2.0 * Pi * Annual.Ann_Freq * Res (I).Date)
+                     + Annual.Semi1 * Sin(4.0 * Pi * Annual.Ann_Freq * Res (I).Date)
+                     + Annual.Semi2 * Cos(4.0 * Pi * Annual.Ann_Freq * Res (I).Date);
             if Annual.CW_Freq /= 0.0 then
                LF := LF + Annual.CW1 * Sin(2.0 * Pi * Annual.CW_Freq * Res (I).Date)
                         + Annual.CW2 * Cos(2.0 * Pi * Annual.CW_Freq * Res (I).Date);
@@ -2367,6 +2367,7 @@ package body GEM.LTE.Primitives is
       M_Min : in Long_Float := 0.0;
       CW_Freq : in Long_Float := 0.0;
       TS_Freq : in Long_Float := 0.0;
+      Ann_Freq : in Long_Float := 1.0;
       Winding_Penalty : in Boolean := False)
    is
 
@@ -2464,10 +2465,10 @@ package body GEM.LTE.Primitives is
             Factors_Matrix (I - First + 1, 4 + (K - 1) * 2) := Value;
          end loop;
          if Trend then
-            Factors_Matrix (I - First + 1, Base + 4) := Sin(4.0 * Pi * Forcing (I).Date);
-            Factors_Matrix (I - First + 1, Base + 3) := Cos(4.0 * Pi * Forcing (I).Date);
-            Factors_Matrix (I - First + 1, Base + 2) := Sin(2.0 * Pi * Forcing (I).Date);
-            Factors_Matrix (I - First + 1, Base + 1) := Cos(2.0 * Pi * Forcing (I).Date);
+            Factors_Matrix (I - First + 1, Base + 4) := Sin(4.0 * Pi * Ann_Freq * Forcing (I).Date);
+            Factors_Matrix (I - First + 1, Base + 3) := Cos(4.0 * Pi * Ann_Freq * Forcing (I).Date);
+            Factors_Matrix (I - First + 1, Base + 2) := Sin(2.0 * Pi * Ann_Freq * Forcing (I).Date);
+            Factors_Matrix (I - First + 1, Base + 1) := Cos(2.0 * Pi * Ann_Freq * Forcing (I).Date);
             Factors_Matrix (I - First + 1, Base + 5) :=
               Forcing (I).Date;
             --  Integer exponent -- see the matching comment in LTE; base
@@ -2623,6 +2624,7 @@ package body GEM.LTE.Primitives is
                Annual.Semi2 := Coefficients (Base + 3);
                Annual.Ann1 := Coefficients (Base + 2);
                Annual.Ann2 := Coefficients (Base + 1);
+               Annual.Ann_Freq := Ann_Freq;
                Secular_Trend := Coefficients (Base + 5); --!!!
                Accel := (if Accel_On then Coefficients (Base + 6) else 0.0);
             else

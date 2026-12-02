@@ -180,6 +180,10 @@ package GEM.LTE.Primitives is
       --  TS_Freq /= 0.0: the same for the TESS pair (Annual.TS1/TS2/TS_Freq),
       --  columns right after the CW pair; 0.0 = no columns.
       TS_Freq : in Long_Float := 0.0;
+      --  Ann_Freq (cycles/yr, default 1.0): frequency used for the Ann1/Ann2
+      --  (1x) and Semi1/Semi2 (2x) regression columns and returned in
+      --  Annual.Ann_Freq. Driven by the .p "annF" parameter.
+      Ann_Freq : in Long_Float := 1.0;
       --  True: apply the WRIDGE winding penalty (the climate-index fit only;
       --  the dLOD tidal-line regression leaves it False).
       Winding_Penalty : in Boolean := False);

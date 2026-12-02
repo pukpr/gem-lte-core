@@ -2434,6 +2434,7 @@ package body GEM.LTE.Primitives.Solution is
       type Own_Values is array (1 .. N_Own_Scalars) of Long_Float;
       Own_Sc, Own_Sc0 : Own_Values := (others => 0.0);
       Own_CW1, Own_CW2 : Long_Float := 0.0;
+      Own_AnnF : Long_Float := 1.0;
       Lead_Harms : Ns := Harms;
       Own_Gen : Ada.Numerics.Float_Random.Generator;
 
@@ -2941,6 +2942,7 @@ package body GEM.LTE.Primitives.Solution is
                Own_Sc := Get_Own;
                Own_CW1 := D.CW1;
                Own_CW2 := D.CW2;
+               Own_AnnF := D.AnnF;
                Exchanges (Pair).Fetch (Leg)
                  (D, Lead_Harms, Pair_Threshold, Follower_Quit);
                exit when Follower_Quit;
@@ -2950,6 +2952,7 @@ package body GEM.LTE.Primitives.Solution is
                if Leg_P = GEM.LTE.Primitives.Shared.Own_Params then
                   D.CW1 := Own_CW1;
                   D.CW2 := Own_CW2;
+                  D.AnnF := Own_AnnF;
                end if;
                if Counter > 1 and then not Test_Only then
                   Perturb_Own;
@@ -3198,7 +3201,8 @@ package body GEM.LTE.Primitives.Solution is
                     Year_Length (D.B.Year) / Tess_Period
                     - Long_Float'Floor
                         (Year_Length (D.B.Year) / Tess_Period + 0.5)
-                  else 0.0)
+                  else 0.0),
+               Ann_Freq => D.AnnF
             );
             for R in 1 .. N_Reg loop
                MAP (Idx (R)) := RMAP (R);

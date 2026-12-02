@@ -36,6 +36,10 @@ package GEM is
    type Annual_Harmonics is
       record
          Ann1, Ann2, Semi1, Semi2 : Long_Float;
+         --  Ann_Freq: frequency (cycles/yr, default 1.0) used for Ann1/Ann2
+         --  (1x) and Semi1/Semi2 (2x). Allows non-1.000 annual precession
+         --  (e.g. 0.992 /yr) via the .p "annF" field without touching Year_Len.
+         Ann_Freq : Long_Float := 1.0;
          --  CW (2026-10-29): sin/cos pair at CW_Freq cycles/yr, the annual
          --  alias of the draconic fortnight, frac (Year / (Draconic / 2))
          --  ~ 0.844 /yr = Chandler wobble. CW_Freq = 0.0 means no CW

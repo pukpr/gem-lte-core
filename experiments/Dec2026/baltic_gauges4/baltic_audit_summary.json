@@ -1,0 +1,384 @@
+{
+  "excursion_tiers": {
+    "1.25": {
+      "total": 109,
+      "strong": 64,
+      "rough": 28,
+      "matched": 92,
+      "missed": 17,
+      "match_pct": 84.4,
+      "ho_total": 7,
+      "ho_matched": 4
+    },
+    "1.5": {
+      "total": 83,
+      "strong": 52,
+      "rough": 18,
+      "matched": 70,
+      "missed": 13,
+      "match_pct": 84.3,
+      "ho_total": 5,
+      "ho_matched": 3
+    },
+    "2.0": {
+      "total": 45,
+      "strong": 29,
+      "rough": 11,
+      "matched": 40,
+      "missed": 5,
+      "match_pct": 88.9,
+      "ho_total": 2,
+      "ho_matched": 1
+    }
+  },
+  "major_misses_150": [
+    {
+      "idx": 517,
+      "t": 1923.17,
+      "sgn": -1,
+      "zo": -2.238,
+      "zm": 0.201,
+      "ratio": -0.09,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 2.438
+    },
+    {
+      "idx": 236,
+      "t": 1899.75,
+      "sgn": 1,
+      "zo": 2.211,
+      "zm": 0.075,
+      "ratio": 0.034,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 2.136
+    },
+    {
+      "idx": 974,
+      "t": 1961.25,
+      "sgn": 1,
+      "zo": 2.178,
+      "zm": -0.193,
+      "ratio": -0.089,
+      "cls": "miss",
+      "in_ho": true,
+      "err": 2.372
+    },
+    {
+      "idx": 1245,
+      "t": 1983.83,
+      "sgn": 1,
+      "zo": 2.112,
+      "zm": 0.058,
+      "ratio": 0.028,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 2.053
+    },
+    {
+      "idx": 97,
+      "t": 1888.17,
+      "sgn": -1,
+      "zo": -2.026,
+      "zm": -0.344,
+      "ratio": 0.17,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.682
+    },
+    {
+      "idx": 428,
+      "t": 1915.75,
+      "sgn": -1,
+      "zo": -1.978,
+      "zm": -0.382,
+      "ratio": 0.193,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.596
+    },
+    {
+      "idx": 996,
+      "t": 1963.08,
+      "sgn": -1,
+      "zo": -1.729,
+      "zm": 0.078,
+      "ratio": -0.045,
+      "cls": "miss",
+      "in_ho": true,
+      "err": 1.807
+    },
+    {
+      "idx": 154,
+      "t": 1892.92,
+      "sgn": -1,
+      "zo": -1.671,
+      "zm": -0.106,
+      "ratio": 0.064,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.565
+    },
+    {
+      "idx": 273,
+      "t": 1902.83,
+      "sgn": -1,
+      "zo": -1.621,
+      "zm": 0.461,
+      "ratio": -0.284,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 2.082
+    },
+    {
+      "idx": 863,
+      "t": 1952.0,
+      "sgn": 1,
+      "zo": 1.588,
+      "zm": 0.036,
+      "ratio": 0.023,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.552
+    },
+    {
+      "idx": 258,
+      "t": 1901.58,
+      "sgn": -1,
+      "zo": -1.584,
+      "zm": -0.15,
+      "ratio": 0.095,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.434
+    },
+    {
+      "idx": 1653,
+      "t": 2017.83,
+      "sgn": 1,
+      "zo": 1.575,
+      "zm": 0.079,
+      "ratio": 0.05,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.496
+    },
+    {
+      "idx": 567,
+      "t": 1927.33,
+      "sgn": 1,
+      "zo": 1.504,
+      "zm": 0.311,
+      "ratio": 0.207,
+      "cls": "miss",
+      "in_ho": false,
+      "err": 1.193
+    }
+  ],
+  "spectral_counts": {
+    "total": 18,
+    "matched": 14,
+    "missing": 4
+  },
+  "spectral_peaks": [
+    {
+      "f": 0.8408,
+      "T_yr": 1.19,
+      "P_obs": 5.05893,
+      "P_mod": 5.71305,
+      "P_res": 0.47689,
+      "AR1_x": 23.2,
+      "cap_pct": 82.7,
+      "cls": "matched",
+      "label": "Pole Tide CW (0.844)"
+    },
+    {
+      "f": 0.8738,
+      "T_yr": 1.14,
+      "P_obs": 2.07164,
+      "P_mod": 0.47738,
+      "P_res": 0.63041,
+      "AR1_x": 10.2,
+      "cap_pct": 65.5,
+      "cls": "matched",
+      "label": "Unnamed 0.874 /yr"
+    },
+    {
+      "f": 0.9631,
+      "T_yr": 1.04,
+      "P_obs": 1.02768,
+      "P_mod": 0.5002,
+      "P_res": 0.29761,
+      "AR1_x": 6.0,
+      "cap_pct": 57.9,
+      "cls": "matched",
+      "label": "Unnamed 0.963 /yr"
+    },
+    {
+      "f": 0.9924,
+      "T_yr": 1.01,
+      "P_obs": 2.23727,
+      "P_mod": 0.37435,
+      "P_res": 1.40303,
+      "AR1_x": 13.9,
+      "cap_pct": 40.4,
+      "cls": "matched",
+      "label": "Annual (1.000)"
+    },
+    {
+      "f": 1.0356,
+      "T_yr": 0.97,
+      "P_obs": 1.04207,
+      "P_mod": 0.14618,
+      "P_res": 0.45954,
+      "AR1_x": 7.0,
+      "cap_pct": 63.1,
+      "cls": "matched",
+      "label": "Unnamed 1.036 /yr"
+    },
+    {
+      "f": 1.1785,
+      "T_yr": 0.85,
+      "P_obs": 0.70174,
+      "P_mod": 0.24764,
+      "P_res": 0.12037,
+      "AR1_x": 6.0,
+      "cap_pct": 68.4,
+      "cls": "matched",
+      "label": "Unnamed 1.178 /yr"
+    },
+    {
+      "f": 1.218,
+      "T_yr": 0.82,
+      "P_obs": 1.38358,
+      "P_mod": 0.79756,
+      "P_res": 0.08544,
+      "AR1_x": 12.5,
+      "cap_pct": 87.7,
+      "cls": "matched",
+      "label": "Unnamed 1.218 /yr"
+    },
+    {
+      "f": 1.3198,
+      "T_yr": 0.76,
+      "P_obs": 0.45287,
+      "P_mod": 0.03602,
+      "P_res": 0.38999,
+      "AR1_x": 4.7,
+      "cap_pct": 33.0,
+      "cls": "missing",
+      "label": "Unnamed 1.320 /yr"
+    },
+    {
+      "f": 1.4304,
+      "T_yr": 0.7,
+      "P_obs": 0.92456,
+      "P_mod": 0.04347,
+      "P_res": 0.66202,
+      "AR1_x": 11.2,
+      "cap_pct": 43.0,
+      "cls": "matched",
+      "label": "1 + f_Q (1.422)"
+    },
+    {
+      "f": 1.5139,
+      "T_yr": 0.66,
+      "P_obs": 1.30525,
+      "P_mod": 0.01173,
+      "P_res": 1.55938,
+      "AR1_x": 17.6,
+      "cap_pct": -15.2,
+      "cls": "missing",
+      "label": "Unnamed 1.515 (3/2 yr?)"
+    },
+    {
+      "f": 1.563,
+      "T_yr": 0.64,
+      "P_obs": 0.33567,
+      "P_mod": 0.13529,
+      "P_res": 0.14197,
+      "AR1_x": 4.8,
+      "cap_pct": 53.7,
+      "cls": "matched",
+      "label": "Unnamed 1.563 /yr"
+    },
+    {
+      "f": 1.6582,
+      "T_yr": 0.6,
+      "P_obs": 0.32567,
+      "P_mod": 0.03841,
+      "P_res": 0.16218,
+      "AR1_x": 5.2,
+      "cap_pct": 43.8,
+      "cls": "matched",
+      "label": "Unnamed 1.658 /yr"
+    },
+    {
+      "f": 1.7827,
+      "T_yr": 0.56,
+      "P_obs": 0.66847,
+      "P_mod": 0.14452,
+      "P_res": 0.31734,
+      "AR1_x": 12.2,
+      "cap_pct": 46.8,
+      "cls": "matched",
+      "label": "Unnamed 1.783 /yr"
+    },
+    {
+      "f": 1.8809,
+      "T_yr": 0.53,
+      "P_obs": 0.35237,
+      "P_mod": 0.01432,
+      "P_res": 0.2722,
+      "AR1_x": 7.1,
+      "cap_pct": 15.8,
+      "cls": "missing",
+      "label": "Unnamed 1.881 /yr"
+    },
+    {
+      "f": 1.9292,
+      "T_yr": 0.52,
+      "P_obs": 0.45254,
+      "P_mod": 0.14139,
+      "P_res": 0.13867,
+      "AR1_x": 9.5,
+      "cap_pct": 61.4,
+      "cls": "matched",
+      "label": "Unnamed 1.929 /yr"
+    },
+    {
+      "f": 1.9636,
+      "T_yr": 0.51,
+      "P_obs": 0.24847,
+      "P_mod": 0.09709,
+      "P_res": 0.11554,
+      "AR1_x": 5.4,
+      "cap_pct": 55.9,
+      "cls": "matched",
+      "label": "Unnamed 1.964 /yr"
+    },
+    {
+      "f": 1.9915,
+      "T_yr": 0.5,
+      "P_obs": 0.43042,
+      "P_mod": 0.07747,
+      "P_res": 0.20379,
+      "AR1_x": 9.5,
+      "cap_pct": 42.1,
+      "cls": "matched",
+      "label": "Semi-Annual (2.000)"
+    },
+    {
+      "f": 2.1292,
+      "T_yr": 0.47,
+      "P_obs": 0.18804,
+      "P_mod": 0.01624,
+      "P_res": 0.19744,
+      "AR1_x": 4.7,
+      "cap_pct": -34.6,
+      "cls": "missing",
+      "label": "Unnamed 2.129 /yr"
+    }
+  ]
+}
