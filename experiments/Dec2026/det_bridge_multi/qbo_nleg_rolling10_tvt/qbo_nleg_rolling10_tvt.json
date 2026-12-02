@@ -1,0 +1,6332 @@
+{
+  "wall_time_s": 5161.2,
+  "summary": {
+    "QBO1": [
+      {
+        "window": "1955-1965",
+        "te_s": 1955,
+        "te_e": 1965,
+        "tvt": {
+          "slug": "QBO1_1955_M1_imp",
+          "family": "QBO1",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M1_imp",
+          "time_s": 49.0,
+          "kit_tr": 0.8915,
+          "kit_val": 0.2835,
+          "kit_test": -0.4525,
+          "kit30_test": -0.4525,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8915,
+              "val": 0.2835,
+              "test": -0.4525,
+              "rmse_sd": 2.233
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_1955_M3_imp",
+          "family": "QBO1",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M3_imp",
+          "time_s": 30.2,
+          "kit_tr": 0.9097,
+          "kit_val": -0.1675,
+          "kit_test": -0.0745,
+          "kit30_test": -0.0745,
+          "legs": {
+            "KIT30": {
+              "tr": 0.9097,
+              "val": -0.1675,
+              "test": -0.0745,
+              "rmse_sd": 1.489
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_1955_M1_imp",
+            "family": "QBO1",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M1_imp",
+            "time_s": 49.0,
+            "kit_tr": 0.8915,
+            "kit_val": 0.2835,
+            "kit_test": -0.4525,
+            "kit30_test": -0.4525,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8915,
+                "val": 0.2835,
+                "test": -0.4525,
+                "rmse_sd": 2.233
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1955_M3_neut",
+            "family": "QBO1",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_neut",
+            "time_s": 48.9,
+            "kit_tr": 0.8472,
+            "kit_val": -0.4909,
+            "kit_test": -0.1861,
+            "kit30_test": -0.1861,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8472,
+                "val": -0.4909,
+                "test": -0.1861,
+                "rmse_sd": 1.308
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1955_M3_imp",
+            "family": "QBO1",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_imp",
+            "time_s": 30.2,
+            "kit_tr": 0.9097,
+            "kit_val": -0.1675,
+            "kit_test": -0.0745,
+            "kit30_test": -0.0745,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9097,
+                "val": -0.1675,
+                "test": -0.0745,
+                "rmse_sd": 1.489
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1955_M4_imp",
+            "family": "QBO1",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M4_imp",
+            "time_s": 43.2,
+            "kit_tr": 0.9178,
+            "kit_val": -0.5513,
+            "kit_test": -0.4728,
+            "kit30_test": -0.4728,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9178,
+                "val": -0.5513,
+                "test": -0.4728,
+                "rmse_sd": 1.957
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1965-1975",
+        "te_s": 1965,
+        "te_e": 1975,
+        "tvt": {
+          "slug": "QBO1_1965_M3_imp",
+          "family": "QBO1",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_imp",
+          "time_s": 40.3,
+          "kit_tr": 0.9024,
+          "kit_val": 0.536,
+          "kit_test": 0.1476,
+          "kit30_test": 0.1476,
+          "legs": {
+            "KIT30": {
+              "tr": 0.9024,
+              "val": 0.536,
+              "test": 0.1476,
+              "rmse_sd": 1.553
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_1965_M3_imp",
+          "family": "QBO1",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_imp",
+          "time_s": 40.3,
+          "kit_tr": 0.9024,
+          "kit_val": 0.536,
+          "kit_test": 0.1476,
+          "kit30_test": 0.1476,
+          "legs": {
+            "KIT30": {
+              "tr": 0.9024,
+              "val": 0.536,
+              "test": 0.1476,
+              "rmse_sd": 1.553
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_1965_M1_imp",
+            "family": "QBO1",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M1_imp",
+            "time_s": 53.8,
+            "kit_tr": 0.8985,
+            "kit_val": -0.7176,
+            "kit_test": -0.2556,
+            "kit30_test": -0.2556,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8985,
+                "val": -0.7176,
+                "test": -0.2556,
+                "rmse_sd": 1.617
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1965_M3_neut",
+            "family": "QBO1",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_neut",
+            "time_s": 46.1,
+            "kit_tr": 0.867,
+            "kit_val": 0.1274,
+            "kit_test": -0.1616,
+            "kit30_test": -0.1616,
+            "legs": {
+              "KIT30": {
+                "tr": 0.867,
+                "val": 0.1274,
+                "test": -0.1616,
+                "rmse_sd": 1.359
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1965_M3_imp",
+            "family": "QBO1",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_imp",
+            "time_s": 40.3,
+            "kit_tr": 0.9024,
+            "kit_val": 0.536,
+            "kit_test": 0.1476,
+            "kit30_test": 0.1476,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9024,
+                "val": 0.536,
+                "test": 0.1476,
+                "rmse_sd": 1.553
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1965_M4_imp",
+            "family": "QBO1",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M4_imp",
+            "time_s": 43.7,
+            "kit_tr": 0.9125,
+            "kit_val": -0.423,
+            "kit_test": 0.2403,
+            "kit30_test": 0.2403,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9125,
+                "val": -0.423,
+                "test": 0.2403,
+                "rmse_sd": 1.708
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1975-1985",
+        "te_s": 1975,
+        "te_e": 1985,
+        "tvt": {
+          "slug": "QBO1_1975_M1_imp",
+          "family": "QBO1",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M1_imp",
+          "time_s": 48.5,
+          "kit_tr": 0.8978,
+          "kit_val": 0.5338,
+          "kit_test": -0.2146,
+          "kit30_test": -0.2146,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8978,
+              "val": 0.5338,
+              "test": -0.2146,
+              "rmse_sd": 1.866
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_1975_M3_imp",
+          "family": "QBO1",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M3_imp",
+          "time_s": 28.9,
+          "kit_tr": 0.9121,
+          "kit_val": 0.2709,
+          "kit_test": -0.0954,
+          "kit30_test": -0.0954,
+          "legs": {
+            "KIT30": {
+              "tr": 0.9121,
+              "val": 0.2709,
+              "test": -0.0954,
+              "rmse_sd": 1.621
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_1975_M1_imp",
+            "family": "QBO1",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M1_imp",
+            "time_s": 48.5,
+            "kit_tr": 0.8978,
+            "kit_val": 0.5338,
+            "kit_test": -0.2146,
+            "kit30_test": -0.2146,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8978,
+                "val": 0.5338,
+                "test": -0.2146,
+                "rmse_sd": 1.866
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1975_M3_neut",
+            "family": "QBO1",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_neut",
+            "time_s": 36.5,
+            "kit_tr": 0.852,
+            "kit_val": 0.3937,
+            "kit_test": 0.4999,
+            "kit30_test": 0.4999,
+            "legs": {
+              "KIT30": {
+                "tr": 0.852,
+                "val": 0.3937,
+                "test": 0.4999,
+                "rmse_sd": 1.023
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1975_M3_imp",
+            "family": "QBO1",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_imp",
+            "time_s": 28.9,
+            "kit_tr": 0.9121,
+            "kit_val": 0.2709,
+            "kit_test": -0.0954,
+            "kit30_test": -0.0954,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9121,
+                "val": 0.2709,
+                "test": -0.0954,
+                "rmse_sd": 1.621
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1975_M4_imp",
+            "family": "QBO1",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M4_imp",
+            "time_s": 40.2,
+            "kit_tr": 0.9026,
+            "kit_val": 0.1295,
+            "kit_test": 0.3829,
+            "kit30_test": 0.3829,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9026,
+                "val": 0.1295,
+                "test": 0.3829,
+                "rmse_sd": 1.338
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1985-1995",
+        "te_s": 1985,
+        "te_e": 1995,
+        "tvt": {
+          "slug": "QBO1_1985_M3_neut",
+          "family": "QBO1",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M3_neut",
+          "time_s": 52.5,
+          "kit_tr": 0.8238,
+          "kit_val": 0.2631,
+          "kit_test": 0.5025,
+          "kit30_test": 0.5025,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8238,
+              "val": 0.2631,
+              "test": 0.5025,
+              "rmse_sd": 0.955
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_1985_M3_imp",
+          "family": "QBO1",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M3_imp",
+          "time_s": 43.9,
+          "kit_tr": 0.8972,
+          "kit_val": 0.1067,
+          "kit_test": -0.1093,
+          "kit30_test": -0.1093,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8972,
+              "val": 0.1067,
+              "test": -0.1093,
+              "rmse_sd": 1.413
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_1985_M1_imp",
+            "family": "QBO1",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M1_imp",
+            "time_s": 61.3,
+            "kit_tr": 0.8932,
+            "kit_val": -0.5188,
+            "kit_test": -0.0647,
+            "kit30_test": -0.0647,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8932,
+                "val": -0.5188,
+                "test": -0.0647,
+                "rmse_sd": 1.359
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1985_M3_neut",
+            "family": "QBO1",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_neut",
+            "time_s": 52.5,
+            "kit_tr": 0.8238,
+            "kit_val": 0.2631,
+            "kit_test": 0.5025,
+            "kit30_test": 0.5025,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8238,
+                "val": 0.2631,
+                "test": 0.5025,
+                "rmse_sd": 0.955
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1985_M3_imp",
+            "family": "QBO1",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_imp",
+            "time_s": 43.9,
+            "kit_tr": 0.8972,
+            "kit_val": 0.1067,
+            "kit_test": -0.1093,
+            "kit30_test": -0.1093,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8972,
+                "val": 0.1067,
+                "test": -0.1093,
+                "rmse_sd": 1.413
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1985_M4_imp",
+            "family": "QBO1",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M4_imp",
+            "time_s": 46.3,
+            "kit_tr": 0.9054,
+            "kit_val": 0.2544,
+            "kit_test": -0.3154,
+            "kit30_test": -0.3154,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9054,
+                "val": 0.2544,
+                "test": -0.3154,
+                "rmse_sd": 1.943
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1995-2005",
+        "te_s": 1995,
+        "te_e": 2005,
+        "tvt": {
+          "slug": "QBO1_1995_M3_imp",
+          "family": "QBO1",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M3_imp",
+          "time_s": 37.6,
+          "kit_tr": 0.8828,
+          "kit_val": 0.4526,
+          "kit_test": -0.1305,
+          "kit30_test": -0.1305,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8828,
+              "val": 0.4526,
+              "test": -0.1305,
+              "rmse_sd": 1.582
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_1995_M3_imp",
+          "family": "QBO1",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M3_imp",
+          "time_s": 37.6,
+          "kit_tr": 0.8828,
+          "kit_val": 0.4526,
+          "kit_test": -0.1305,
+          "kit30_test": -0.1305,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8828,
+              "val": 0.4526,
+              "test": -0.1305,
+              "rmse_sd": 1.582
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_1995_M1_imp",
+            "family": "QBO1",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M1_imp",
+            "time_s": 43.4,
+            "kit_tr": 0.8782,
+            "kit_val": -0.1047,
+            "kit_test": 0.2613,
+            "kit30_test": 0.2613,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8782,
+                "val": -0.1047,
+                "test": 0.2613,
+                "rmse_sd": 1.111
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1995_M3_neut",
+            "family": "QBO1",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_neut",
+            "time_s": 32.9,
+            "kit_tr": 0.8564,
+            "kit_val": 0.2254,
+            "kit_test": 0.526,
+            "kit30_test": 0.526,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8564,
+                "val": 0.2254,
+                "test": 0.526,
+                "rmse_sd": 1.19
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1995_M3_imp",
+            "family": "QBO1",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_imp",
+            "time_s": 37.6,
+            "kit_tr": 0.8828,
+            "kit_val": 0.4526,
+            "kit_test": -0.1305,
+            "kit30_test": -0.1305,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8828,
+                "val": 0.4526,
+                "test": -0.1305,
+                "rmse_sd": 1.582
+              }
+            }
+          },
+          {
+            "slug": "QBO1_1995_M4_imp",
+            "family": "QBO1",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M4_imp",
+            "time_s": 57.3,
+            "kit_tr": 0.8979,
+            "kit_val": 0.1004,
+            "kit_test": -0.3407,
+            "kit30_test": -0.3407,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8979,
+                "val": 0.1004,
+                "test": -0.3407,
+                "rmse_sd": 1.728
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2005-2015",
+        "te_s": 2005,
+        "te_e": 2015,
+        "tvt": {
+          "slug": "QBO1_2005_M3_neut",
+          "family": "QBO1",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M3_neut",
+          "time_s": 28.4,
+          "kit_tr": 0.8641,
+          "kit_val": 0.3526,
+          "kit_test": -0.0629,
+          "kit30_test": -0.0629,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8641,
+              "val": 0.3526,
+              "test": -0.0629,
+              "rmse_sd": 1.487
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_2005_M3_imp",
+          "family": "QBO1",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M3_imp",
+          "time_s": 38.5,
+          "kit_tr": 0.9185,
+          "kit_val": 0.1572,
+          "kit_test": -0.1776,
+          "kit30_test": -0.1776,
+          "legs": {
+            "KIT30": {
+              "tr": 0.9185,
+              "val": 0.1572,
+              "test": -0.1776,
+              "rmse_sd": 1.41
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_2005_M1_imp",
+            "family": "QBO1",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M1_imp",
+            "time_s": 48.1,
+            "kit_tr": 0.8663,
+            "kit_val": -0.4306,
+            "kit_test": -0.2835,
+            "kit30_test": -0.2835,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8663,
+                "val": -0.4306,
+                "test": -0.2835,
+                "rmse_sd": 7.558
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2005_M3_neut",
+            "family": "QBO1",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_neut",
+            "time_s": 28.4,
+            "kit_tr": 0.8641,
+            "kit_val": 0.3526,
+            "kit_test": -0.0629,
+            "kit30_test": -0.0629,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8641,
+                "val": 0.3526,
+                "test": -0.0629,
+                "rmse_sd": 1.487
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2005_M3_imp",
+            "family": "QBO1",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_imp",
+            "time_s": 38.5,
+            "kit_tr": 0.9185,
+            "kit_val": 0.1572,
+            "kit_test": -0.1776,
+            "kit30_test": -0.1776,
+            "legs": {
+              "KIT30": {
+                "tr": 0.9185,
+                "val": 0.1572,
+                "test": -0.1776,
+                "rmse_sd": 1.41
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2005_M4_imp",
+            "family": "QBO1",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M4_imp",
+            "time_s": 42.1,
+            "kit_tr": 0.8892,
+            "kit_val": 0.2772,
+            "kit_test": -0.4541,
+            "kit30_test": -0.4541,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8892,
+                "val": 0.2772,
+                "test": -0.4541,
+                "rmse_sd": 2.358
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2015-2025",
+        "te_s": 2015,
+        "te_e": 2025,
+        "tvt": {
+          "slug": "QBO1_2015_M3_imp",
+          "family": "QBO1",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 55.3,
+          "kit_tr": 0.8977,
+          "kit_val": 0.195,
+          "kit_test": 0.1383,
+          "kit30_test": 0.1383,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8977,
+              "val": 0.195,
+              "test": 0.1383,
+              "rmse_sd": 1.4
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO1_2015_M3_imp",
+          "family": "QBO1",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 55.3,
+          "kit_tr": 0.8977,
+          "kit_val": 0.195,
+          "kit_test": 0.1383,
+          "kit30_test": 0.1383,
+          "legs": {
+            "KIT30": {
+              "tr": 0.8977,
+              "val": 0.195,
+              "test": 0.1383,
+              "rmse_sd": 1.4
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO1_2015_M1_imp",
+            "family": "QBO1",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M1_imp",
+            "time_s": 42.0,
+            "kit_tr": 0.8719,
+            "kit_val": 0.1646,
+            "kit_test": 0.1362,
+            "kit30_test": 0.1362,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8719,
+                "val": 0.1646,
+                "test": 0.1362,
+                "rmse_sd": 1.239
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2015_M3_neut",
+            "family": "QBO1",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_neut",
+            "time_s": 35.5,
+            "kit_tr": 0.8372,
+            "kit_val": 0.1816,
+            "kit_test": 0.1397,
+            "kit30_test": 0.1397,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8372,
+                "val": 0.1816,
+                "test": 0.1397,
+                "rmse_sd": 1.292
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2015_M3_imp",
+            "family": "QBO1",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_imp",
+            "time_s": 55.3,
+            "kit_tr": 0.8977,
+            "kit_val": 0.195,
+            "kit_test": 0.1383,
+            "kit30_test": 0.1383,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8977,
+                "val": 0.195,
+                "test": 0.1383,
+                "rmse_sd": 1.4
+              }
+            }
+          },
+          {
+            "slug": "QBO1_2015_M4_imp",
+            "family": "QBO1",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M4_imp",
+            "time_s": 37.7,
+            "kit_tr": 0.8921,
+            "kit_val": -0.4496,
+            "kit_test": 0.2134,
+            "kit30_test": 0.2134,
+            "legs": {
+              "KIT30": {
+                "tr": 0.8921,
+                "val": -0.4496,
+                "test": 0.2134,
+                "rmse_sd": 1.314
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "QBO6": [
+      {
+        "window": "1955-1965",
+        "te_s": 1955,
+        "te_e": 1965,
+        "tvt": {
+          "slug": "QBO6_1955_M3_neut",
+          "family": "QBO6",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M3_neut",
+          "time_s": 236.4,
+          "kit_tr": 0.688,
+          "kit_val": -0.0838,
+          "kit_test": 0.1429,
+          "kit30_test": 0.362,
+          "legs": {
+            "KIT70": {
+              "tr": 0.6365,
+              "val": -0.197,
+              "test": 0.1044,
+              "rmse_sd": 1.21
+            },
+            "KIT50": {
+              "tr": 0.6547,
+              "val": -0.1286,
+              "test": 0.0429,
+              "rmse_sd": 1.132
+            },
+            "KIT40": {
+              "tr": 0.7047,
+              "val": -0.0191,
+              "test": 0.2012,
+              "rmse_sd": 1.016
+            },
+            "KIT30": {
+              "tr": 0.7249,
+              "val": 0.2485,
+              "test": 0.362,
+              "rmse_sd": 0.936
+            },
+            "KIT20": {
+              "tr": 0.7136,
+              "val": -0.0948,
+              "test": 0.1596,
+              "rmse_sd": 1.003
+            },
+            "KIT15": {
+              "tr": 0.6938,
+              "val": -0.3116,
+              "test": -0.0128,
+              "rmse_sd": 1.126
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_1955_M3_imp",
+          "family": "QBO6",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M3_imp",
+          "time_s": 139.1,
+          "kit_tr": 0.7639,
+          "kit_val": -0.1729,
+          "kit_test": -0.2632,
+          "kit30_test": -0.1794,
+          "legs": {
+            "KIT70": {
+              "tr": 0.6776,
+              "val": -0.2986,
+              "test": -0.3562,
+              "rmse_sd": 1.459
+            },
+            "KIT50": {
+              "tr": 0.7162,
+              "val": 0.0235,
+              "test": -0.2411,
+              "rmse_sd": 1.372
+            },
+            "KIT40": {
+              "tr": 0.7876,
+              "val": 0.0874,
+              "test": -0.2124,
+              "rmse_sd": 1.397
+            },
+            "KIT30": {
+              "tr": 0.8048,
+              "val": -0.1906,
+              "test": -0.1794,
+              "rmse_sd": 1.436
+            },
+            "KIT20": {
+              "tr": 0.8136,
+              "val": -0.2717,
+              "test": -0.2473,
+              "rmse_sd": 1.381
+            },
+            "KIT15": {
+              "tr": 0.7836,
+              "val": -0.3872,
+              "test": -0.343,
+              "rmse_sd": 1.396
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_1955_M1_imp",
+            "family": "QBO6",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M1_imp",
+            "time_s": 211.9,
+            "kit_tr": 0.7591,
+            "kit_val": -0.2119,
+            "kit_test": -0.0359,
+            "kit30_test": -0.2995,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6884,
+                "val": -0.495,
+                "test": 0.1704,
+                "rmse_sd": 2.333
+              },
+              "KIT50": {
+                "tr": 0.7891,
+                "val": -0.1461,
+                "test": 0.1225,
+                "rmse_sd": 4.013
+              },
+              "KIT40": {
+                "tr": 0.8123,
+                "val": -0.0318,
+                "test": -0.0629,
+                "rmse_sd": 4.179
+              },
+              "KIT30": {
+                "tr": 0.7712,
+                "val": -0.0541,
+                "test": -0.2995,
+                "rmse_sd": 2.982
+              },
+              "KIT20": {
+                "tr": 0.7542,
+                "val": -0.1982,
+                "test": -0.2935,
+                "rmse_sd": 1.275
+              },
+              "KIT15": {
+                "tr": 0.7397,
+                "val": -0.3459,
+                "test": 0.1477,
+                "rmse_sd": 1.809
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1955_M3_neut",
+            "family": "QBO6",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_neut",
+            "time_s": 236.4,
+            "kit_tr": 0.688,
+            "kit_val": -0.0838,
+            "kit_test": 0.1429,
+            "kit30_test": 0.362,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6365,
+                "val": -0.197,
+                "test": 0.1044,
+                "rmse_sd": 1.21
+              },
+              "KIT50": {
+                "tr": 0.6547,
+                "val": -0.1286,
+                "test": 0.0429,
+                "rmse_sd": 1.132
+              },
+              "KIT40": {
+                "tr": 0.7047,
+                "val": -0.0191,
+                "test": 0.2012,
+                "rmse_sd": 1.016
+              },
+              "KIT30": {
+                "tr": 0.7249,
+                "val": 0.2485,
+                "test": 0.362,
+                "rmse_sd": 0.936
+              },
+              "KIT20": {
+                "tr": 0.7136,
+                "val": -0.0948,
+                "test": 0.1596,
+                "rmse_sd": 1.003
+              },
+              "KIT15": {
+                "tr": 0.6938,
+                "val": -0.3116,
+                "test": -0.0128,
+                "rmse_sd": 1.126
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1955_M3_imp",
+            "family": "QBO6",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_imp",
+            "time_s": 139.1,
+            "kit_tr": 0.7639,
+            "kit_val": -0.1729,
+            "kit_test": -0.2632,
+            "kit30_test": -0.1794,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6776,
+                "val": -0.2986,
+                "test": -0.3562,
+                "rmse_sd": 1.459
+              },
+              "KIT50": {
+                "tr": 0.7162,
+                "val": 0.0235,
+                "test": -0.2411,
+                "rmse_sd": 1.372
+              },
+              "KIT40": {
+                "tr": 0.7876,
+                "val": 0.0874,
+                "test": -0.2124,
+                "rmse_sd": 1.397
+              },
+              "KIT30": {
+                "tr": 0.8048,
+                "val": -0.1906,
+                "test": -0.1794,
+                "rmse_sd": 1.436
+              },
+              "KIT20": {
+                "tr": 0.8136,
+                "val": -0.2717,
+                "test": -0.2473,
+                "rmse_sd": 1.381
+              },
+              "KIT15": {
+                "tr": 0.7836,
+                "val": -0.3872,
+                "test": -0.343,
+                "rmse_sd": 1.396
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1955_M4_imp",
+            "family": "QBO6",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M4_imp",
+            "time_s": 168.3,
+            "kit_tr": 0.7904,
+            "kit_val": -0.4936,
+            "kit_test": 0.1251,
+            "kit30_test": 0.1471,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7448,
+                "val": -0.6887,
+                "test": 0.1058,
+                "rmse_sd": 1.073
+              },
+              "KIT50": {
+                "tr": 0.7957,
+                "val": -0.6355,
+                "test": 0.3001,
+                "rmse_sd": 0.993
+              },
+              "KIT40": {
+                "tr": 0.8142,
+                "val": -0.2491,
+                "test": 0.2679,
+                "rmse_sd": 1.044
+              },
+              "KIT30": {
+                "tr": 0.8181,
+                "val": -0.2151,
+                "test": 0.1471,
+                "rmse_sd": 1.065
+              },
+              "KIT20": {
+                "tr": 0.8,
+                "val": -0.533,
+                "test": -0.0325,
+                "rmse_sd": 0.969
+              },
+              "KIT15": {
+                "tr": 0.7695,
+                "val": -0.6405,
+                "test": -0.0379,
+                "rmse_sd": 0.938
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1965-1975",
+        "te_s": 1965,
+        "te_e": 1975,
+        "tvt": {
+          "slug": "QBO6_1965_M3_imp",
+          "family": "QBO6",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_imp",
+          "time_s": 170.4,
+          "kit_tr": 0.7888,
+          "kit_val": 0.4232,
+          "kit_test": 0.3882,
+          "kit30_test": 0.2302,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7677,
+              "val": 0.5104,
+              "test": 0.4065,
+              "rmse_sd": 1.437
+            },
+            "KIT50": {
+              "tr": 0.7672,
+              "val": 0.2854,
+              "test": 0.6483,
+              "rmse_sd": 0.908
+            },
+            "KIT40": {
+              "tr": 0.773,
+              "val": 0.3139,
+              "test": 0.5251,
+              "rmse_sd": 0.975
+            },
+            "KIT30": {
+              "tr": 0.7875,
+              "val": 0.3681,
+              "test": 0.2302,
+              "rmse_sd": 1.292
+            },
+            "KIT20": {
+              "tr": 0.8125,
+              "val": 0.5128,
+              "test": 0.2226,
+              "rmse_sd": 1.529
+            },
+            "KIT15": {
+              "tr": 0.8248,
+              "val": 0.5488,
+              "test": 0.2966,
+              "rmse_sd": 1.558
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_1965_M3_imp",
+          "family": "QBO6",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_imp",
+          "time_s": 170.4,
+          "kit_tr": 0.7888,
+          "kit_val": 0.4232,
+          "kit_test": 0.3882,
+          "kit30_test": 0.2302,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7677,
+              "val": 0.5104,
+              "test": 0.4065,
+              "rmse_sd": 1.437
+            },
+            "KIT50": {
+              "tr": 0.7672,
+              "val": 0.2854,
+              "test": 0.6483,
+              "rmse_sd": 0.908
+            },
+            "KIT40": {
+              "tr": 0.773,
+              "val": 0.3139,
+              "test": 0.5251,
+              "rmse_sd": 0.975
+            },
+            "KIT30": {
+              "tr": 0.7875,
+              "val": 0.3681,
+              "test": 0.2302,
+              "rmse_sd": 1.292
+            },
+            "KIT20": {
+              "tr": 0.8125,
+              "val": 0.5128,
+              "test": 0.2226,
+              "rmse_sd": 1.529
+            },
+            "KIT15": {
+              "tr": 0.8248,
+              "val": 0.5488,
+              "test": 0.2966,
+              "rmse_sd": 1.558
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_1965_M1_imp",
+            "family": "QBO6",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M1_imp",
+            "time_s": 152.8,
+            "kit_tr": 0.7718,
+            "kit_val": 0.2692,
+            "kit_test": -0.016,
+            "kit30_test": -0.2368,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7868,
+                "val": 0.7075,
+                "test": 0.1864,
+                "rmse_sd": 1.332
+              },
+              "KIT50": {
+                "tr": 0.7692,
+                "val": 0.594,
+                "test": -0.0798,
+                "rmse_sd": 1.533
+              },
+              "KIT40": {
+                "tr": 0.7202,
+                "val": 0.189,
+                "test": -0.2468,
+                "rmse_sd": 1.86
+              },
+              "KIT30": {
+                "tr": 0.7316,
+                "val": -0.4603,
+                "test": -0.2368,
+                "rmse_sd": 1.989
+              },
+              "KIT20": {
+                "tr": 0.8035,
+                "val": 0.1369,
+                "test": 0.0481,
+                "rmse_sd": 1.659
+              },
+              "KIT15": {
+                "tr": 0.8196,
+                "val": 0.4481,
+                "test": 0.2329,
+                "rmse_sd": 1.334
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1965_M3_neut",
+            "family": "QBO6",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_neut",
+            "time_s": 167.0,
+            "kit_tr": 0.6783,
+            "kit_val": 0.0636,
+            "kit_test": -0.1469,
+            "kit30_test": -0.3247,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6116,
+                "val": 0.4536,
+                "test": -0.2073,
+                "rmse_sd": 1.652
+              },
+              "KIT50": {
+                "tr": 0.5881,
+                "val": 0.4936,
+                "test": 0.2286,
+                "rmse_sd": 1.143
+              },
+              "KIT40": {
+                "tr": 0.6628,
+                "val": 0.2278,
+                "test": 0.2724,
+                "rmse_sd": 1.059
+              },
+              "KIT30": {
+                "tr": 0.7668,
+                "val": -0.466,
+                "test": -0.3247,
+                "rmse_sd": 1.459
+              },
+              "KIT20": {
+                "tr": 0.7544,
+                "val": -0.3804,
+                "test": -0.4607,
+                "rmse_sd": 1.825
+              },
+              "KIT15": {
+                "tr": 0.686,
+                "val": 0.0527,
+                "test": -0.39,
+                "rmse_sd": 1.848
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1965_M3_imp",
+            "family": "QBO6",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_imp",
+            "time_s": 170.4,
+            "kit_tr": 0.7888,
+            "kit_val": 0.4232,
+            "kit_test": 0.3882,
+            "kit30_test": 0.2302,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7677,
+                "val": 0.5104,
+                "test": 0.4065,
+                "rmse_sd": 1.437
+              },
+              "KIT50": {
+                "tr": 0.7672,
+                "val": 0.2854,
+                "test": 0.6483,
+                "rmse_sd": 0.908
+              },
+              "KIT40": {
+                "tr": 0.773,
+                "val": 0.3139,
+                "test": 0.5251,
+                "rmse_sd": 0.975
+              },
+              "KIT30": {
+                "tr": 0.7875,
+                "val": 0.3681,
+                "test": 0.2302,
+                "rmse_sd": 1.292
+              },
+              "KIT20": {
+                "tr": 0.8125,
+                "val": 0.5128,
+                "test": 0.2226,
+                "rmse_sd": 1.529
+              },
+              "KIT15": {
+                "tr": 0.8248,
+                "val": 0.5488,
+                "test": 0.2966,
+                "rmse_sd": 1.558
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1965_M4_imp",
+            "family": "QBO6",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M4_imp",
+            "time_s": 233.6,
+            "kit_tr": 0.8122,
+            "kit_val": 0.0995,
+            "kit_test": 0.1997,
+            "kit30_test": 0.0679,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7591,
+                "val": -0.0514,
+                "test": 0.3451,
+                "rmse_sd": 1.186
+              },
+              "KIT50": {
+                "tr": 0.7866,
+                "val": 0.154,
+                "test": 0.1679,
+                "rmse_sd": 1.195
+              },
+              "KIT40": {
+                "tr": 0.8094,
+                "val": 0.2063,
+                "test": -0.033,
+                "rmse_sd": 1.341
+              },
+              "KIT30": {
+                "tr": 0.8423,
+                "val": 0.1633,
+                "test": 0.0679,
+                "rmse_sd": 1.374
+              },
+              "KIT20": {
+                "tr": 0.8459,
+                "val": 0.0095,
+                "test": 0.3064,
+                "rmse_sd": 1.217
+              },
+              "KIT15": {
+                "tr": 0.8297,
+                "val": 0.1153,
+                "test": 0.3437,
+                "rmse_sd": 1.146
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1975-1985",
+        "te_s": 1975,
+        "te_e": 1985,
+        "tvt": {
+          "slug": "QBO6_1975_M4_imp",
+          "family": "QBO6",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M4_imp",
+          "time_s": 246.4,
+          "kit_tr": 0.8041,
+          "kit_val": 0.7295,
+          "kit_test": 0.3212,
+          "kit30_test": 0.1143,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7553,
+              "val": 0.7815,
+              "test": 0.5302,
+              "rmse_sd": 0.983
+            },
+            "KIT50": {
+              "tr": 0.8213,
+              "val": 0.7212,
+              "test": 0.3097,
+              "rmse_sd": 1.171
+            },
+            "KIT40": {
+              "tr": 0.7853,
+              "val": 0.6686,
+              "test": -0.0122,
+              "rmse_sd": 1.203
+            },
+            "KIT30": {
+              "tr": 0.7755,
+              "val": 0.6545,
+              "test": 0.1143,
+              "rmse_sd": 1.116
+            },
+            "KIT20": {
+              "tr": 0.8443,
+              "val": 0.7247,
+              "test": 0.4543,
+              "rmse_sd": 1.028
+            },
+            "KIT15": {
+              "tr": 0.8426,
+              "val": 0.8264,
+              "test": 0.5308,
+              "rmse_sd": 1.035
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_1975_M3_imp",
+          "family": "QBO6",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M3_imp",
+          "time_s": 160.4,
+          "kit_tr": 0.8036,
+          "kit_val": 0.5105,
+          "kit_test": 0.3758,
+          "kit30_test": 0.3065,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7581,
+              "val": 0.2933,
+              "test": 0.5252,
+              "rmse_sd": 0.877
+            },
+            "KIT50": {
+              "tr": 0.7885,
+              "val": 0.5052,
+              "test": 0.0598,
+              "rmse_sd": 1.151
+            },
+            "KIT40": {
+              "tr": 0.7933,
+              "val": 0.7311,
+              "test": -0.082,
+              "rmse_sd": 1.154
+            },
+            "KIT30": {
+              "tr": 0.8331,
+              "val": 0.651,
+              "test": 0.3065,
+              "rmse_sd": 1.026
+            },
+            "KIT20": {
+              "tr": 0.8356,
+              "val": 0.4823,
+              "test": 0.6838,
+              "rmse_sd": 0.742
+            },
+            "KIT15": {
+              "tr": 0.813,
+              "val": 0.4004,
+              "test": 0.7614,
+              "rmse_sd": 0.653
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_1975_M1_imp",
+            "family": "QBO6",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M1_imp",
+            "time_s": 102.1,
+            "kit_tr": 0.7724,
+            "kit_val": 0.1107,
+            "kit_test": 0.0137,
+            "kit30_test": -0.2657,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7415,
+                "val": 0.1637,
+                "test": 0.3986,
+                "rmse_sd": 1.057
+              },
+              "KIT50": {
+                "tr": 0.8138,
+                "val": 0.667,
+                "test": -0.0532,
+                "rmse_sd": 1.305
+              },
+              "KIT40": {
+                "tr": 0.7728,
+                "val": 0.6358,
+                "test": -0.5245,
+                "rmse_sd": 1.604
+              },
+              "KIT30": {
+                "tr": 0.7449,
+                "val": -0.1436,
+                "test": -0.2657,
+                "rmse_sd": 1.728
+              },
+              "KIT20": {
+                "tr": 0.7795,
+                "val": -0.3953,
+                "test": 0.1787,
+                "rmse_sd": 1.442
+              },
+              "KIT15": {
+                "tr": 0.7817,
+                "val": -0.2633,
+                "test": 0.3482,
+                "rmse_sd": 1.198
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1975_M3_neut",
+            "family": "QBO6",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_neut",
+            "time_s": 211.7,
+            "kit_tr": 0.6807,
+            "kit_val": 0.548,
+            "kit_test": 0.1963,
+            "kit30_test": 0.5348,
+            "legs": {
+              "KIT70": {
+                "tr": 0.5894,
+                "val": 0.4279,
+                "test": -0.0854,
+                "rmse_sd": 1.201
+              },
+              "KIT50": {
+                "tr": 0.7159,
+                "val": 0.3865,
+                "test": 0.4609,
+                "rmse_sd": 1.087
+              },
+              "KIT40": {
+                "tr": 0.7399,
+                "val": 0.4786,
+                "test": 0.6579,
+                "rmse_sd": 0.896
+              },
+              "KIT30": {
+                "tr": 0.711,
+                "val": 0.6842,
+                "test": 0.5348,
+                "rmse_sd": 0.993
+              },
+              "KIT20": {
+                "tr": 0.6588,
+                "val": 0.6896,
+                "test": -0.0194,
+                "rmse_sd": 1.231
+              },
+              "KIT15": {
+                "tr": 0.6691,
+                "val": 0.6212,
+                "test": -0.3707,
+                "rmse_sd": 1.3
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1975_M3_imp",
+            "family": "QBO6",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_imp",
+            "time_s": 160.4,
+            "kit_tr": 0.8036,
+            "kit_val": 0.5105,
+            "kit_test": 0.3758,
+            "kit30_test": 0.3065,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7581,
+                "val": 0.2933,
+                "test": 0.5252,
+                "rmse_sd": 0.877
+              },
+              "KIT50": {
+                "tr": 0.7885,
+                "val": 0.5052,
+                "test": 0.0598,
+                "rmse_sd": 1.151
+              },
+              "KIT40": {
+                "tr": 0.7933,
+                "val": 0.7311,
+                "test": -0.082,
+                "rmse_sd": 1.154
+              },
+              "KIT30": {
+                "tr": 0.8331,
+                "val": 0.651,
+                "test": 0.3065,
+                "rmse_sd": 1.026
+              },
+              "KIT20": {
+                "tr": 0.8356,
+                "val": 0.4823,
+                "test": 0.6838,
+                "rmse_sd": 0.742
+              },
+              "KIT15": {
+                "tr": 0.813,
+                "val": 0.4004,
+                "test": 0.7614,
+                "rmse_sd": 0.653
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1975_M4_imp",
+            "family": "QBO6",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M4_imp",
+            "time_s": 246.4,
+            "kit_tr": 0.8041,
+            "kit_val": 0.7295,
+            "kit_test": 0.3212,
+            "kit30_test": 0.1143,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7553,
+                "val": 0.7815,
+                "test": 0.5302,
+                "rmse_sd": 0.983
+              },
+              "KIT50": {
+                "tr": 0.8213,
+                "val": 0.7212,
+                "test": 0.3097,
+                "rmse_sd": 1.171
+              },
+              "KIT40": {
+                "tr": 0.7853,
+                "val": 0.6686,
+                "test": -0.0122,
+                "rmse_sd": 1.203
+              },
+              "KIT30": {
+                "tr": 0.7755,
+                "val": 0.6545,
+                "test": 0.1143,
+                "rmse_sd": 1.116
+              },
+              "KIT20": {
+                "tr": 0.8443,
+                "val": 0.7247,
+                "test": 0.4543,
+                "rmse_sd": 1.028
+              },
+              "KIT15": {
+                "tr": 0.8426,
+                "val": 0.8264,
+                "test": 0.5308,
+                "rmse_sd": 1.035
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1985-1995",
+        "te_s": 1985,
+        "te_e": 1995,
+        "tvt": {
+          "slug": "QBO6_1985_M4_imp",
+          "family": "QBO6",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M4_imp",
+          "time_s": 191.2,
+          "kit_tr": 0.784,
+          "kit_val": 0.5478,
+          "kit_test": 0.1015,
+          "kit30_test": -0.1364,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7057,
+              "val": 0.7009,
+              "test": 0.2299,
+              "rmse_sd": 1.047
+            },
+            "KIT50": {
+              "tr": 0.7376,
+              "val": 0.4928,
+              "test": 0.3821,
+              "rmse_sd": 1.071
+            },
+            "KIT40": {
+              "tr": 0.7947,
+              "val": 0.2927,
+              "test": 0.178,
+              "rmse_sd": 1.399
+            },
+            "KIT30": {
+              "tr": 0.8477,
+              "val": 0.4276,
+              "test": -0.1364,
+              "rmse_sd": 1.711
+            },
+            "KIT20": {
+              "tr": 0.8268,
+              "val": 0.6741,
+              "test": -0.155,
+              "rmse_sd": 1.544
+            },
+            "KIT15": {
+              "tr": 0.7913,
+              "val": 0.699,
+              "test": 0.1104,
+              "rmse_sd": 1.255
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_1985_M3_imp",
+          "family": "QBO6",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M3_imp",
+          "time_s": 167.1,
+          "kit_tr": 0.7955,
+          "kit_val": 0.1535,
+          "kit_test": 0.1298,
+          "kit30_test": -0.4714,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7169,
+              "val": 0.6904,
+              "test": 0.3553,
+              "rmse_sd": 1.121
+            },
+            "KIT50": {
+              "tr": 0.7997,
+              "val": 0.2367,
+              "test": 0.652,
+              "rmse_sd": 0.755
+            },
+            "KIT40": {
+              "tr": 0.805,
+              "val": -0.2249,
+              "test": 0.2168,
+              "rmse_sd": 1.014
+            },
+            "KIT30": {
+              "tr": 0.8019,
+              "val": -0.3857,
+              "test": -0.4714,
+              "rmse_sd": 1.508
+            },
+            "KIT20": {
+              "tr": 0.8255,
+              "val": 0.1729,
+              "test": -0.1443,
+              "rmse_sd": 1.603
+            },
+            "KIT15": {
+              "tr": 0.824,
+              "val": 0.4313,
+              "test": 0.1706,
+              "rmse_sd": 1.427
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_1985_M1_imp",
+            "family": "QBO6",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M1_imp",
+            "time_s": 176.9,
+            "kit_tr": 0.7444,
+            "kit_val": 0.356,
+            "kit_test": -0.082,
+            "kit30_test": -0.0745,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7339,
+                "val": 0.5553,
+                "test": 0.0195,
+                "rmse_sd": 2.056
+              },
+              "KIT50": {
+                "tr": 0.757,
+                "val": 0.4738,
+                "test": -0.1345,
+                "rmse_sd": 1.892
+              },
+              "KIT40": {
+                "tr": 0.723,
+                "val": 0.2083,
+                "test": -0.2004,
+                "rmse_sd": 1.447
+              },
+              "KIT30": {
+                "tr": 0.7086,
+                "val": -0.0663,
+                "test": -0.0745,
+                "rmse_sd": 1.213
+              },
+              "KIT20": {
+                "tr": 0.7521,
+                "val": 0.4114,
+                "test": -0.0274,
+                "rmse_sd": 1.761
+              },
+              "KIT15": {
+                "tr": 0.7918,
+                "val": 0.5534,
+                "test": -0.0749,
+                "rmse_sd": 2.101
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1985_M3_neut",
+            "family": "QBO6",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_neut",
+            "time_s": 166.1,
+            "kit_tr": 0.6633,
+            "kit_val": -0.1493,
+            "kit_test": -0.1907,
+            "kit30_test": -0.2109,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6566,
+                "val": 0.3665,
+                "test": -0.0592,
+                "rmse_sd": 1.451
+              },
+              "KIT50": {
+                "tr": 0.5786,
+                "val": 0.2311,
+                "test": -0.1308,
+                "rmse_sd": 1.093
+              },
+              "KIT40": {
+                "tr": 0.5716,
+                "val": -0.2895,
+                "test": -0.0795,
+                "rmse_sd": 1.666
+              },
+              "KIT30": {
+                "tr": 0.6796,
+                "val": -0.5533,
+                "test": -0.2109,
+                "rmse_sd": 2.55
+              },
+              "KIT20": {
+                "tr": 0.7607,
+                "val": -0.4494,
+                "test": -0.3251,
+                "rmse_sd": 2.467
+              },
+              "KIT15": {
+                "tr": 0.7326,
+                "val": -0.2014,
+                "test": -0.3389,
+                "rmse_sd": 1.992
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1985_M3_imp",
+            "family": "QBO6",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_imp",
+            "time_s": 167.1,
+            "kit_tr": 0.7955,
+            "kit_val": 0.1535,
+            "kit_test": 0.1298,
+            "kit30_test": -0.4714,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7169,
+                "val": 0.6904,
+                "test": 0.3553,
+                "rmse_sd": 1.121
+              },
+              "KIT50": {
+                "tr": 0.7997,
+                "val": 0.2367,
+                "test": 0.652,
+                "rmse_sd": 0.755
+              },
+              "KIT40": {
+                "tr": 0.805,
+                "val": -0.2249,
+                "test": 0.2168,
+                "rmse_sd": 1.014
+              },
+              "KIT30": {
+                "tr": 0.8019,
+                "val": -0.3857,
+                "test": -0.4714,
+                "rmse_sd": 1.508
+              },
+              "KIT20": {
+                "tr": 0.8255,
+                "val": 0.1729,
+                "test": -0.1443,
+                "rmse_sd": 1.603
+              },
+              "KIT15": {
+                "tr": 0.824,
+                "val": 0.4313,
+                "test": 0.1706,
+                "rmse_sd": 1.427
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1985_M4_imp",
+            "family": "QBO6",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M4_imp",
+            "time_s": 191.2,
+            "kit_tr": 0.784,
+            "kit_val": 0.5478,
+            "kit_test": 0.1015,
+            "kit30_test": -0.1364,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7057,
+                "val": 0.7009,
+                "test": 0.2299,
+                "rmse_sd": 1.047
+              },
+              "KIT50": {
+                "tr": 0.7376,
+                "val": 0.4928,
+                "test": 0.3821,
+                "rmse_sd": 1.071
+              },
+              "KIT40": {
+                "tr": 0.7947,
+                "val": 0.2927,
+                "test": 0.178,
+                "rmse_sd": 1.399
+              },
+              "KIT30": {
+                "tr": 0.8477,
+                "val": 0.4276,
+                "test": -0.1364,
+                "rmse_sd": 1.711
+              },
+              "KIT20": {
+                "tr": 0.8268,
+                "val": 0.6741,
+                "test": -0.155,
+                "rmse_sd": 1.544
+              },
+              "KIT15": {
+                "tr": 0.7913,
+                "val": 0.699,
+                "test": 0.1104,
+                "rmse_sd": 1.255
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1995-2005",
+        "te_s": 1995,
+        "te_e": 2005,
+        "tvt": {
+          "slug": "QBO6_1995_M3_imp",
+          "family": "QBO6",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M3_imp",
+          "time_s": 164.5,
+          "kit_tr": 0.7976,
+          "kit_val": 0.4107,
+          "kit_test": 0.1823,
+          "kit30_test": -0.0882,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7129,
+              "val": 0.4702,
+              "test": 0.4395,
+              "rmse_sd": 0.767
+            },
+            "KIT50": {
+              "tr": 0.8018,
+              "val": 0.3944,
+              "test": 0.2272,
+              "rmse_sd": 1.101
+            },
+            "KIT40": {
+              "tr": 0.839,
+              "val": 0.2732,
+              "test": 0.0141,
+              "rmse_sd": 1.316
+            },
+            "KIT30": {
+              "tr": 0.8428,
+              "val": 0.383,
+              "test": -0.0882,
+              "rmse_sd": 1.457
+            },
+            "KIT20": {
+              "tr": 0.8051,
+              "val": 0.4737,
+              "test": 0.1896,
+              "rmse_sd": 1.213
+            },
+            "KIT15": {
+              "tr": 0.7842,
+              "val": 0.4697,
+              "test": 0.3114,
+              "rmse_sd": 1.075
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_1995_M3_imp",
+          "family": "QBO6",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M3_imp",
+          "time_s": 164.5,
+          "kit_tr": 0.7976,
+          "kit_val": 0.4107,
+          "kit_test": 0.1823,
+          "kit30_test": -0.0882,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7129,
+              "val": 0.4702,
+              "test": 0.4395,
+              "rmse_sd": 0.767
+            },
+            "KIT50": {
+              "tr": 0.8018,
+              "val": 0.3944,
+              "test": 0.2272,
+              "rmse_sd": 1.101
+            },
+            "KIT40": {
+              "tr": 0.839,
+              "val": 0.2732,
+              "test": 0.0141,
+              "rmse_sd": 1.316
+            },
+            "KIT30": {
+              "tr": 0.8428,
+              "val": 0.383,
+              "test": -0.0882,
+              "rmse_sd": 1.457
+            },
+            "KIT20": {
+              "tr": 0.8051,
+              "val": 0.4737,
+              "test": 0.1896,
+              "rmse_sd": 1.213
+            },
+            "KIT15": {
+              "tr": 0.7842,
+              "val": 0.4697,
+              "test": 0.3114,
+              "rmse_sd": 1.075
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_1995_M1_imp",
+            "family": "QBO6",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M1_imp",
+            "time_s": 148.3,
+            "kit_tr": 0.7463,
+            "kit_val": 0.0716,
+            "kit_test": -0.137,
+            "kit30_test": 0.0193,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7217,
+                "val": 0.148,
+                "test": -0.2555,
+                "rmse_sd": 3.78
+              },
+              "KIT50": {
+                "tr": 0.6938,
+                "val": 0.4355,
+                "test": -0.2872,
+                "rmse_sd": 3.244
+              },
+              "KIT40": {
+                "tr": 0.6581,
+                "val": 0.3418,
+                "test": 0.0018,
+                "rmse_sd": 1.459
+              },
+              "KIT30": {
+                "tr": 0.7461,
+                "val": -0.2694,
+                "test": 0.0193,
+                "rmse_sd": 1.934
+              },
+              "KIT20": {
+                "tr": 0.8328,
+                "val": -0.1621,
+                "test": -0.1464,
+                "rmse_sd": 3.641
+              },
+              "KIT15": {
+                "tr": 0.8255,
+                "val": -0.064,
+                "test": -0.1543,
+                "rmse_sd": 4.226
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1995_M3_neut",
+            "family": "QBO6",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_neut",
+            "time_s": 210.4,
+            "kit_tr": 0.6667,
+            "kit_val": -0.1405,
+            "kit_test": 0.3093,
+            "kit30_test": 0.6846,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6916,
+                "val": -0.2959,
+                "test": 0.1188,
+                "rmse_sd": 0.963
+              },
+              "KIT50": {
+                "tr": 0.6479,
+                "val": -0.0298,
+                "test": 0.2168,
+                "rmse_sd": 1.045
+              },
+              "KIT40": {
+                "tr": 0.5986,
+                "val": 0.1809,
+                "test": 0.4112,
+                "rmse_sd": 0.915
+              },
+              "KIT30": {
+                "tr": 0.5971,
+                "val": 0.0931,
+                "test": 0.6846,
+                "rmse_sd": 0.792
+              },
+              "KIT20": {
+                "tr": 0.7054,
+                "val": -0.3983,
+                "test": 0.2948,
+                "rmse_sd": 1.062
+              },
+              "KIT15": {
+                "tr": 0.7593,
+                "val": -0.3929,
+                "test": 0.1296,
+                "rmse_sd": 1.197
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1995_M3_imp",
+            "family": "QBO6",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_imp",
+            "time_s": 164.5,
+            "kit_tr": 0.7976,
+            "kit_val": 0.4107,
+            "kit_test": 0.1823,
+            "kit30_test": -0.0882,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7129,
+                "val": 0.4702,
+                "test": 0.4395,
+                "rmse_sd": 0.767
+              },
+              "KIT50": {
+                "tr": 0.8018,
+                "val": 0.3944,
+                "test": 0.2272,
+                "rmse_sd": 1.101
+              },
+              "KIT40": {
+                "tr": 0.839,
+                "val": 0.2732,
+                "test": 0.0141,
+                "rmse_sd": 1.316
+              },
+              "KIT30": {
+                "tr": 0.8428,
+                "val": 0.383,
+                "test": -0.0882,
+                "rmse_sd": 1.457
+              },
+              "KIT20": {
+                "tr": 0.8051,
+                "val": 0.4737,
+                "test": 0.1896,
+                "rmse_sd": 1.213
+              },
+              "KIT15": {
+                "tr": 0.7842,
+                "val": 0.4697,
+                "test": 0.3114,
+                "rmse_sd": 1.075
+              }
+            }
+          },
+          {
+            "slug": "QBO6_1995_M4_imp",
+            "family": "QBO6",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M4_imp",
+            "time_s": 191.6,
+            "kit_tr": 0.8257,
+            "kit_val": -0.0292,
+            "kit_test": 0.4867,
+            "kit30_test": 0.2597,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7625,
+                "val": 0.1738,
+                "test": 0.6734,
+                "rmse_sd": 0.644
+              },
+              "KIT50": {
+                "tr": 0.8183,
+                "val": -0.2801,
+                "test": 0.617,
+                "rmse_sd": 0.809
+              },
+              "KIT40": {
+                "tr": 0.8401,
+                "val": -0.3559,
+                "test": 0.4617,
+                "rmse_sd": 0.939
+              },
+              "KIT30": {
+                "tr": 0.8704,
+                "val": -0.1276,
+                "test": 0.2597,
+                "rmse_sd": 1.099
+              },
+              "KIT20": {
+                "tr": 0.8426,
+                "val": 0.2067,
+                "test": 0.3737,
+                "rmse_sd": 1.039
+              },
+              "KIT15": {
+                "tr": 0.8205,
+                "val": 0.2076,
+                "test": 0.5344,
+                "rmse_sd": 0.909
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2005-2015",
+        "te_s": 2005,
+        "te_e": 2015,
+        "tvt": {
+          "slug": "QBO6_2005_M4_imp",
+          "family": "QBO6",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M4_imp",
+          "time_s": 113.3,
+          "kit_tr": 0.7641,
+          "kit_val": 0.3119,
+          "kit_test": 0.0407,
+          "kit30_test": -0.1517,
+          "legs": {
+            "KIT70": {
+              "tr": 0.6831,
+              "val": 0.1795,
+              "test": 0.2868,
+              "rmse_sd": 1.025
+            },
+            "KIT50": {
+              "tr": 0.7441,
+              "val": 0.4534,
+              "test": 0.0517,
+              "rmse_sd": 1.103
+            },
+            "KIT40": {
+              "tr": 0.7995,
+              "val": 0.4908,
+              "test": -0.2594,
+              "rmse_sd": 1.381
+            },
+            "KIT30": {
+              "tr": 0.8325,
+              "val": 0.2709,
+              "test": -0.1517,
+              "rmse_sd": 1.459
+            },
+            "KIT20": {
+              "tr": 0.7884,
+              "val": 0.2099,
+              "test": 0.1351,
+              "rmse_sd": 1.305
+            },
+            "KIT15": {
+              "tr": 0.7368,
+              "val": 0.2668,
+              "test": 0.1818,
+              "rmse_sd": 1.239
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_2005_M3_imp",
+          "family": "QBO6",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M3_imp",
+          "time_s": 173.7,
+          "kit_tr": 0.795,
+          "kit_val": -0.0859,
+          "kit_test": 0.246,
+          "kit30_test": 0.4427,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7532,
+              "val": -0.0055,
+              "test": 0.1277,
+              "rmse_sd": 1.194
+            },
+            "KIT50": {
+              "tr": 0.7431,
+              "val": -0.3856,
+              "test": 0.1426,
+              "rmse_sd": 1.001
+            },
+            "KIT40": {
+              "tr": 0.7577,
+              "val": -0.4337,
+              "test": 0.4037,
+              "rmse_sd": 0.962
+            },
+            "KIT30": {
+              "tr": 0.8349,
+              "val": 0.0069,
+              "test": 0.4427,
+              "rmse_sd": 1.151
+            },
+            "KIT20": {
+              "tr": 0.8588,
+              "val": 0.1273,
+              "test": 0.2467,
+              "rmse_sd": 1.407
+            },
+            "KIT15": {
+              "tr": 0.8225,
+              "val": 0.1753,
+              "test": 0.1127,
+              "rmse_sd": 1.439
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_2005_M1_imp",
+            "family": "QBO6",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M1_imp",
+            "time_s": 162.8,
+            "kit_tr": 0.7834,
+            "kit_val": -0.0587,
+            "kit_test": -0.097,
+            "kit30_test": -0.0741,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7503,
+                "val": -0.1987,
+                "test": -0.0553,
+                "rmse_sd": 1.97
+              },
+              "KIT50": {
+                "tr": 0.7123,
+                "val": -0.2981,
+                "test": -0.1415,
+                "rmse_sd": 1.212
+              },
+              "KIT40": {
+                "tr": 0.7362,
+                "val": 0.15,
+                "test": -0.0428,
+                "rmse_sd": 1.877
+              },
+              "KIT30": {
+                "tr": 0.8203,
+                "val": 0.1346,
+                "test": -0.0741,
+                "rmse_sd": 3.005
+              },
+              "KIT20": {
+                "tr": 0.8541,
+                "val": 0.0494,
+                "test": -0.1024,
+                "rmse_sd": 3.078
+              },
+              "KIT15": {
+                "tr": 0.8273,
+                "val": -0.1891,
+                "test": -0.1659,
+                "rmse_sd": 2.689
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2005_M3_neut",
+            "family": "QBO6",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_neut",
+            "time_s": 175.2,
+            "kit_tr": 0.7064,
+            "kit_val": 0.2421,
+            "kit_test": 0.225,
+            "kit30_test": 0.3538,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6538,
+                "val": 0.2219,
+                "test": 0.0734,
+                "rmse_sd": 1.057
+              },
+              "KIT50": {
+                "tr": 0.6816,
+                "val": -0.38,
+                "test": 0.5092,
+                "rmse_sd": 0.821
+              },
+              "KIT40": {
+                "tr": 0.6877,
+                "val": -0.1639,
+                "test": 0.6664,
+                "rmse_sd": 0.762
+              },
+              "KIT30": {
+                "tr": 0.7132,
+                "val": 0.6225,
+                "test": 0.3538,
+                "rmse_sd": 1.072
+              },
+              "KIT20": {
+                "tr": 0.7551,
+                "val": 0.6762,
+                "test": -0.1068,
+                "rmse_sd": 1.351
+              },
+              "KIT15": {
+                "tr": 0.7473,
+                "val": 0.4761,
+                "test": -0.1463,
+                "rmse_sd": 1.359
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2005_M3_imp",
+            "family": "QBO6",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_imp",
+            "time_s": 173.7,
+            "kit_tr": 0.795,
+            "kit_val": -0.0859,
+            "kit_test": 0.246,
+            "kit30_test": 0.4427,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7532,
+                "val": -0.0055,
+                "test": 0.1277,
+                "rmse_sd": 1.194
+              },
+              "KIT50": {
+                "tr": 0.7431,
+                "val": -0.3856,
+                "test": 0.1426,
+                "rmse_sd": 1.001
+              },
+              "KIT40": {
+                "tr": 0.7577,
+                "val": -0.4337,
+                "test": 0.4037,
+                "rmse_sd": 0.962
+              },
+              "KIT30": {
+                "tr": 0.8349,
+                "val": 0.0069,
+                "test": 0.4427,
+                "rmse_sd": 1.151
+              },
+              "KIT20": {
+                "tr": 0.8588,
+                "val": 0.1273,
+                "test": 0.2467,
+                "rmse_sd": 1.407
+              },
+              "KIT15": {
+                "tr": 0.8225,
+                "val": 0.1753,
+                "test": 0.1127,
+                "rmse_sd": 1.439
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2005_M4_imp",
+            "family": "QBO6",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M4_imp",
+            "time_s": 113.3,
+            "kit_tr": 0.7641,
+            "kit_val": 0.3119,
+            "kit_test": 0.0407,
+            "kit30_test": -0.1517,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6831,
+                "val": 0.1795,
+                "test": 0.2868,
+                "rmse_sd": 1.025
+              },
+              "KIT50": {
+                "tr": 0.7441,
+                "val": 0.4534,
+                "test": 0.0517,
+                "rmse_sd": 1.103
+              },
+              "KIT40": {
+                "tr": 0.7995,
+                "val": 0.4908,
+                "test": -0.2594,
+                "rmse_sd": 1.381
+              },
+              "KIT30": {
+                "tr": 0.8325,
+                "val": 0.2709,
+                "test": -0.1517,
+                "rmse_sd": 1.459
+              },
+              "KIT20": {
+                "tr": 0.7884,
+                "val": 0.2099,
+                "test": 0.1351,
+                "rmse_sd": 1.305
+              },
+              "KIT15": {
+                "tr": 0.7368,
+                "val": 0.2668,
+                "test": 0.1818,
+                "rmse_sd": 1.239
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2015-2025",
+        "te_s": 2015,
+        "te_e": 2025,
+        "tvt": {
+          "slug": "QBO6_2015_M3_imp",
+          "family": "QBO6",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 125.9,
+          "kit_tr": 0.8122,
+          "kit_val": 0.2981,
+          "kit_test": -0.1052,
+          "kit30_test": -0.1397,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7364,
+              "val": 0.4236,
+              "test": -0.0029,
+              "rmse_sd": 1.294
+            },
+            "KIT50": {
+              "tr": 0.7823,
+              "val": 0.4117,
+              "test": -0.011,
+              "rmse_sd": 1.177
+            },
+            "KIT40": {
+              "tr": 0.8119,
+              "val": 0.1062,
+              "test": -0.1293,
+              "rmse_sd": 1.258
+            },
+            "KIT30": {
+              "tr": 0.862,
+              "val": 0.0166,
+              "test": -0.1397,
+              "rmse_sd": 1.408
+            },
+            "KIT20": {
+              "tr": 0.863,
+              "val": 0.3181,
+              "test": -0.1502,
+              "rmse_sd": 1.382
+            },
+            "KIT15": {
+              "tr": 0.8175,
+              "val": 0.5122,
+              "test": -0.1981,
+              "rmse_sd": 1.306
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO6_2015_M3_imp",
+          "family": "QBO6",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 125.9,
+          "kit_tr": 0.8122,
+          "kit_val": 0.2981,
+          "kit_test": -0.1052,
+          "kit30_test": -0.1397,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7364,
+              "val": 0.4236,
+              "test": -0.0029,
+              "rmse_sd": 1.294
+            },
+            "KIT50": {
+              "tr": 0.7823,
+              "val": 0.4117,
+              "test": -0.011,
+              "rmse_sd": 1.177
+            },
+            "KIT40": {
+              "tr": 0.8119,
+              "val": 0.1062,
+              "test": -0.1293,
+              "rmse_sd": 1.258
+            },
+            "KIT30": {
+              "tr": 0.862,
+              "val": 0.0166,
+              "test": -0.1397,
+              "rmse_sd": 1.408
+            },
+            "KIT20": {
+              "tr": 0.863,
+              "val": 0.3181,
+              "test": -0.1502,
+              "rmse_sd": 1.382
+            },
+            "KIT15": {
+              "tr": 0.8175,
+              "val": 0.5122,
+              "test": -0.1981,
+              "rmse_sd": 1.306
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO6_2015_M1_imp",
+            "family": "QBO6",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M1_imp",
+            "time_s": 216.2,
+            "kit_tr": 0.7966,
+            "kit_val": -0.2499,
+            "kit_test": 0.2414,
+            "kit30_test": 0.2966,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7684,
+                "val": -0.3672,
+                "test": 0.2204,
+                "rmse_sd": 1.234
+              },
+              "KIT50": {
+                "tr": 0.8133,
+                "val": -0.2753,
+                "test": 0.1565,
+                "rmse_sd": 1.118
+              },
+              "KIT40": {
+                "tr": 0.7872,
+                "val": 0.2506,
+                "test": 0.2749,
+                "rmse_sd": 0.985
+              },
+              "KIT30": {
+                "tr": 0.7992,
+                "val": 0.0366,
+                "test": 0.2966,
+                "rmse_sd": 1.1
+              },
+              "KIT20": {
+                "tr": 0.8079,
+                "val": -0.5147,
+                "test": 0.2954,
+                "rmse_sd": 1.152
+              },
+              "KIT15": {
+                "tr": 0.8034,
+                "val": -0.6291,
+                "test": 0.2047,
+                "rmse_sd": 1.183
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2015_M3_neut",
+            "family": "QBO6",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_neut",
+            "time_s": 165.9,
+            "kit_tr": 0.7165,
+            "kit_val": -0.0231,
+            "kit_test": 0.1198,
+            "kit30_test": -0.0048,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6767,
+                "val": 0.0623,
+                "test": 0.1404,
+                "rmse_sd": 1.257
+              },
+              "KIT50": {
+                "tr": 0.7167,
+                "val": 0.1389,
+                "test": 0.2246,
+                "rmse_sd": 1.075
+              },
+              "KIT40": {
+                "tr": 0.7042,
+                "val": 0.3225,
+                "test": 0.1448,
+                "rmse_sd": 1.103
+              },
+              "KIT30": {
+                "tr": 0.7237,
+                "val": -0.0411,
+                "test": -0.0048,
+                "rmse_sd": 1.311
+              },
+              "KIT20": {
+                "tr": 0.7391,
+                "val": -0.3653,
+                "test": 0.0051,
+                "rmse_sd": 1.321
+              },
+              "KIT15": {
+                "tr": 0.7386,
+                "val": -0.2557,
+                "test": 0.2087,
+                "rmse_sd": 1.141
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2015_M3_imp",
+            "family": "QBO6",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_imp",
+            "time_s": 125.9,
+            "kit_tr": 0.8122,
+            "kit_val": 0.2981,
+            "kit_test": -0.1052,
+            "kit30_test": -0.1397,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7364,
+                "val": 0.4236,
+                "test": -0.0029,
+                "rmse_sd": 1.294
+              },
+              "KIT50": {
+                "tr": 0.7823,
+                "val": 0.4117,
+                "test": -0.011,
+                "rmse_sd": 1.177
+              },
+              "KIT40": {
+                "tr": 0.8119,
+                "val": 0.1062,
+                "test": -0.1293,
+                "rmse_sd": 1.258
+              },
+              "KIT30": {
+                "tr": 0.862,
+                "val": 0.0166,
+                "test": -0.1397,
+                "rmse_sd": 1.408
+              },
+              "KIT20": {
+                "tr": 0.863,
+                "val": 0.3181,
+                "test": -0.1502,
+                "rmse_sd": 1.382
+              },
+              "KIT15": {
+                "tr": 0.8175,
+                "val": 0.5122,
+                "test": -0.1981,
+                "rmse_sd": 1.306
+              }
+            }
+          },
+          {
+            "slug": "QBO6_2015_M4_imp",
+            "family": "QBO6",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M4_imp",
+            "time_s": 162.3,
+            "kit_tr": 0.8157,
+            "kit_val": 0.0352,
+            "kit_test": 0.3457,
+            "kit30_test": 0.3933,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7655,
+                "val": 0.1939,
+                "test": 0.2664,
+                "rmse_sd": 1.235
+              },
+              "KIT50": {
+                "tr": 0.8132,
+                "val": 0.11,
+                "test": 0.2519,
+                "rmse_sd": 1.162
+              },
+              "KIT40": {
+                "tr": 0.8134,
+                "val": 0.1003,
+                "test": 0.3766,
+                "rmse_sd": 1.038
+              },
+              "KIT30": {
+                "tr": 0.8215,
+                "val": 0.0207,
+                "test": 0.3933,
+                "rmse_sd": 1.189
+              },
+              "KIT20": {
+                "tr": 0.844,
+                "val": -0.1506,
+                "test": 0.4604,
+                "rmse_sd": 1.206
+              },
+              "KIT15": {
+                "tr": 0.8365,
+                "val": -0.0632,
+                "test": 0.3258,
+                "rmse_sd": 1.277
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "QBO9": [
+      {
+        "window": "1955-1965",
+        "te_s": 1955,
+        "te_e": 1965,
+        "tvt": {
+          "slug": "QBO9_1955_M3_neut",
+          "family": "QBO9",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M3_neut",
+          "time_s": 507.2,
+          "kit_tr": 0.6793,
+          "kit_val": 0.5158,
+          "kit_test": 0.1963,
+          "kit30_test": 0.0915,
+          "legs": {
+            "KIT70": {
+              "tr": 0.6043,
+              "val": 0.7215,
+              "test": 0.2863,
+              "rmse_sd": 1.053
+            },
+            "KIT50": {
+              "tr": 0.6212,
+              "val": 0.4848,
+              "test": 0.2538,
+              "rmse_sd": 0.967
+            },
+            "KIT40": {
+              "tr": 0.7133,
+              "val": 0.0267,
+              "test": 0.2035,
+              "rmse_sd": 0.973
+            },
+            "KIT30": {
+              "tr": 0.7785,
+              "val": 0.3256,
+              "test": 0.0915,
+              "rmse_sd": 1.065
+            },
+            "KIT20": {
+              "tr": 0.7149,
+              "val": 0.721,
+              "test": 0.1402,
+              "rmse_sd": 1.015
+            },
+            "KIT15": {
+              "tr": 0.6438,
+              "val": 0.8149,
+              "test": 0.2027,
+              "rmse_sd": 0.971
+            },
+            "ERA30": {
+              "tr": 0.7422,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA50": {
+              "tr": 0.6214,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA70": {
+              "tr": 0.6156,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_1955_M3_imp",
+          "family": "QBO9",
+          "window": "1955-1965",
+          "te_s": 1955,
+          "te_e": 1965,
+          "va_s": 1965,
+          "va_e": 1970,
+          "cand": "M3_imp",
+          "time_s": 468.8,
+          "kit_tr": 0.7522,
+          "kit_val": 0.3748,
+          "kit_test": -0.0386,
+          "kit30_test": -0.2178,
+          "legs": {
+            "KIT70": {
+              "tr": 0.692,
+              "val": 0.4485,
+              "test": 0.1342,
+              "rmse_sd": 1.084
+            },
+            "KIT50": {
+              "tr": 0.7945,
+              "val": 0.7788,
+              "test": 0.2147,
+              "rmse_sd": 0.993
+            },
+            "KIT40": {
+              "tr": 0.8062,
+              "val": 0.6433,
+              "test": 0.0003,
+              "rmse_sd": 1.2
+            },
+            "KIT30": {
+              "tr": 0.7452,
+              "val": 0.1173,
+              "test": -0.2178,
+              "rmse_sd": 1.402
+            },
+            "KIT20": {
+              "tr": 0.7369,
+              "val": -0.0228,
+              "test": -0.2452,
+              "rmse_sd": 1.245
+            },
+            "KIT15": {
+              "tr": 0.7385,
+              "val": 0.2835,
+              "test": -0.1176,
+              "rmse_sd": 1.066
+            },
+            "ERA30": {
+              "tr": 0.7341,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA50": {
+              "tr": 0.7676,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA70": {
+              "tr": 0.6706,
+              "val": null,
+              "test": null,
+              "rmse_sd": null
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_1955_M1_imp",
+            "family": "QBO9",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M1_imp",
+            "time_s": 372.4,
+            "kit_tr": 0.7409,
+            "kit_val": 0.2552,
+            "kit_test": 0.417,
+            "kit30_test": 0.431,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6807,
+                "val": 0.5155,
+                "test": 0.4626,
+                "rmse_sd": 0.985
+              },
+              "KIT50": {
+                "tr": 0.7211,
+                "val": -0.2515,
+                "test": 0.2965,
+                "rmse_sd": 1.166
+              },
+              "KIT40": {
+                "tr": 0.7655,
+                "val": -0.271,
+                "test": 0.3629,
+                "rmse_sd": 1.389
+              },
+              "KIT30": {
+                "tr": 0.7881,
+                "val": 0.134,
+                "test": 0.431,
+                "rmse_sd": 1.47
+              },
+              "KIT20": {
+                "tr": 0.7562,
+                "val": 0.6715,
+                "test": 0.473,
+                "rmse_sd": 1.138
+              },
+              "KIT15": {
+                "tr": 0.7337,
+                "val": 0.7325,
+                "test": 0.4763,
+                "rmse_sd": 0.934
+              },
+              "ERA30": {
+                "tr": 0.768,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.7398,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6731,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1955_M3_neut",
+            "family": "QBO9",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_neut",
+            "time_s": 507.2,
+            "kit_tr": 0.6793,
+            "kit_val": 0.5158,
+            "kit_test": 0.1963,
+            "kit30_test": 0.0915,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6043,
+                "val": 0.7215,
+                "test": 0.2863,
+                "rmse_sd": 1.053
+              },
+              "KIT50": {
+                "tr": 0.6212,
+                "val": 0.4848,
+                "test": 0.2538,
+                "rmse_sd": 0.967
+              },
+              "KIT40": {
+                "tr": 0.7133,
+                "val": 0.0267,
+                "test": 0.2035,
+                "rmse_sd": 0.973
+              },
+              "KIT30": {
+                "tr": 0.7785,
+                "val": 0.3256,
+                "test": 0.0915,
+                "rmse_sd": 1.065
+              },
+              "KIT20": {
+                "tr": 0.7149,
+                "val": 0.721,
+                "test": 0.1402,
+                "rmse_sd": 1.015
+              },
+              "KIT15": {
+                "tr": 0.6438,
+                "val": 0.8149,
+                "test": 0.2027,
+                "rmse_sd": 0.971
+              },
+              "ERA30": {
+                "tr": 0.7422,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.6214,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6156,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1955_M3_imp",
+            "family": "QBO9",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M3_imp",
+            "time_s": 468.8,
+            "kit_tr": 0.7522,
+            "kit_val": 0.3748,
+            "kit_test": -0.0386,
+            "kit30_test": -0.2178,
+            "legs": {
+              "KIT70": {
+                "tr": 0.692,
+                "val": 0.4485,
+                "test": 0.1342,
+                "rmse_sd": 1.084
+              },
+              "KIT50": {
+                "tr": 0.7945,
+                "val": 0.7788,
+                "test": 0.2147,
+                "rmse_sd": 0.993
+              },
+              "KIT40": {
+                "tr": 0.8062,
+                "val": 0.6433,
+                "test": 0.0003,
+                "rmse_sd": 1.2
+              },
+              "KIT30": {
+                "tr": 0.7452,
+                "val": 0.1173,
+                "test": -0.2178,
+                "rmse_sd": 1.402
+              },
+              "KIT20": {
+                "tr": 0.7369,
+                "val": -0.0228,
+                "test": -0.2452,
+                "rmse_sd": 1.245
+              },
+              "KIT15": {
+                "tr": 0.7385,
+                "val": 0.2835,
+                "test": -0.1176,
+                "rmse_sd": 1.066
+              },
+              "ERA30": {
+                "tr": 0.7341,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.7676,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6706,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1955_M4_imp",
+            "family": "QBO9",
+            "window": "1955-1965",
+            "te_s": 1955,
+            "te_e": 1965,
+            "va_s": 1965,
+            "va_e": 1970,
+            "cand": "M4_imp",
+            "time_s": 638.0,
+            "kit_tr": 0.7781,
+            "kit_val": 0.0416,
+            "kit_test": 0.0766,
+            "kit30_test": 0.3723,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7516,
+                "val": 0.4191,
+                "test": -0.2924,
+                "rmse_sd": 1.531
+              },
+              "KIT50": {
+                "tr": 0.8193,
+                "val": 0.3732,
+                "test": 0.3282,
+                "rmse_sd": 1.122
+              },
+              "KIT40": {
+                "tr": 0.8239,
+                "val": -0.1215,
+                "test": 0.5606,
+                "rmse_sd": 0.967
+              },
+              "KIT30": {
+                "tr": 0.7911,
+                "val": -0.577,
+                "test": 0.3723,
+                "rmse_sd": 1.168
+              },
+              "KIT20": {
+                "tr": 0.7342,
+                "val": -0.0648,
+                "test": -0.1332,
+                "rmse_sd": 1.428
+              },
+              "KIT15": {
+                "tr": 0.7485,
+                "val": 0.2206,
+                "test": -0.3757,
+                "rmse_sd": 1.504
+              },
+              "ERA30": {
+                "tr": 0.7837,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.7898,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.7289,
+                "val": null,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1965-1975",
+        "te_s": 1965,
+        "te_e": 1975,
+        "tvt": {
+          "slug": "QBO9_1965_M3_neut",
+          "family": "QBO9",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_neut",
+          "time_s": 653.4,
+          "kit_tr": 0.6912,
+          "kit_val": 0.5256,
+          "kit_test": 0.034,
+          "kit30_test": -0.1656,
+          "legs": {
+            "KIT70": {
+              "tr": 0.659,
+              "val": 0.2641,
+              "test": 0.1527,
+              "rmse_sd": 1.274
+            },
+            "KIT50": {
+              "tr": 0.6942,
+              "val": 0.4609,
+              "test": 0.3215,
+              "rmse_sd": 1.022
+            },
+            "KIT40": {
+              "tr": 0.6942,
+              "val": 0.732,
+              "test": 0.0847,
+              "rmse_sd": 1.119
+            },
+            "KIT30": {
+              "tr": 0.6967,
+              "val": 0.7459,
+              "test": -0.1656,
+              "rmse_sd": 1.265
+            },
+            "KIT20": {
+              "tr": 0.7015,
+              "val": 0.5237,
+              "test": -0.134,
+              "rmse_sd": 1.397
+            },
+            "KIT15": {
+              "tr": 0.7017,
+              "val": 0.4272,
+              "test": -0.0555,
+              "rmse_sd": 1.385
+            },
+            "ERA30": {
+              "tr": 0.6631,
+              "val": 0.7156,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA50": {
+              "tr": 0.6911,
+              "val": 0.2775,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA70": {
+              "tr": 0.6477,
+              "val": -0.2423,
+              "test": null,
+              "rmse_sd": null
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_1965_M3_imp",
+          "family": "QBO9",
+          "window": "1965-1975",
+          "te_s": 1965,
+          "te_e": 1975,
+          "va_s": 1975,
+          "va_e": 1980,
+          "cand": "M3_imp",
+          "time_s": 617.3,
+          "kit_tr": 0.7762,
+          "kit_val": 0.3068,
+          "kit_test": 0.2907,
+          "kit30_test": 0.023,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7408,
+              "val": 0.4978,
+              "test": 0.5056,
+              "rmse_sd": 1.088
+            },
+            "KIT50": {
+              "tr": 0.7963,
+              "val": -0.1695,
+              "test": 0.4708,
+              "rmse_sd": 0.954
+            },
+            "KIT40": {
+              "tr": 0.8093,
+              "val": -0.1267,
+              "test": 0.2231,
+              "rmse_sd": 1.134
+            },
+            "KIT30": {
+              "tr": 0.8033,
+              "val": 0.3854,
+              "test": 0.023,
+              "rmse_sd": 1.288
+            },
+            "KIT20": {
+              "tr": 0.7623,
+              "val": 0.6688,
+              "test": 0.1786,
+              "rmse_sd": 1.263
+            },
+            "KIT15": {
+              "tr": 0.7455,
+              "val": 0.5847,
+              "test": 0.3429,
+              "rmse_sd": 1.153
+            },
+            "ERA30": {
+              "tr": 0.7575,
+              "val": 0.6715,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA50": {
+              "tr": 0.7656,
+              "val": -0.3064,
+              "test": null,
+              "rmse_sd": null
+            },
+            "ERA70": {
+              "tr": 0.6767,
+              "val": -0.2586,
+              "test": null,
+              "rmse_sd": null
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_1965_M1_imp",
+            "family": "QBO9",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M1_imp",
+            "time_s": 528.4,
+            "kit_tr": 0.766,
+            "kit_val": 0.3783,
+            "kit_test": -0.1544,
+            "kit30_test": -0.2701,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7228,
+                "val": 0.6615,
+                "test": -0.1905,
+                "rmse_sd": 2.188
+              },
+              "KIT50": {
+                "tr": 0.712,
+                "val": 0.2271,
+                "test": 0.2279,
+                "rmse_sd": 1.281
+              },
+              "KIT40": {
+                "tr": 0.7498,
+                "val": -0.4575,
+                "test": 0.1248,
+                "rmse_sd": 2.898
+              },
+              "KIT30": {
+                "tr": 0.822,
+                "val": 0.2268,
+                "test": -0.2701,
+                "rmse_sd": 4.484
+              },
+              "KIT20": {
+                "tr": 0.8245,
+                "val": 0.7587,
+                "test": -0.416,
+                "rmse_sd": 4.247
+              },
+              "KIT15": {
+                "tr": 0.7649,
+                "val": 0.8533,
+                "test": -0.4023,
+                "rmse_sd": 3.298
+              },
+              "ERA30": {
+                "tr": 0.7763,
+                "val": -0.2469,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.6643,
+                "val": 0.2659,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6519,
+                "val": 0.0807,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1965_M3_neut",
+            "family": "QBO9",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_neut",
+            "time_s": 653.4,
+            "kit_tr": 0.6912,
+            "kit_val": 0.5256,
+            "kit_test": 0.034,
+            "kit30_test": -0.1656,
+            "legs": {
+              "KIT70": {
+                "tr": 0.659,
+                "val": 0.2641,
+                "test": 0.1527,
+                "rmse_sd": 1.274
+              },
+              "KIT50": {
+                "tr": 0.6942,
+                "val": 0.4609,
+                "test": 0.3215,
+                "rmse_sd": 1.022
+              },
+              "KIT40": {
+                "tr": 0.6942,
+                "val": 0.732,
+                "test": 0.0847,
+                "rmse_sd": 1.119
+              },
+              "KIT30": {
+                "tr": 0.6967,
+                "val": 0.7459,
+                "test": -0.1656,
+                "rmse_sd": 1.265
+              },
+              "KIT20": {
+                "tr": 0.7015,
+                "val": 0.5237,
+                "test": -0.134,
+                "rmse_sd": 1.397
+              },
+              "KIT15": {
+                "tr": 0.7017,
+                "val": 0.4272,
+                "test": -0.0555,
+                "rmse_sd": 1.385
+              },
+              "ERA30": {
+                "tr": 0.6631,
+                "val": 0.7156,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.6911,
+                "val": 0.2775,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6477,
+                "val": -0.2423,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1965_M3_imp",
+            "family": "QBO9",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M3_imp",
+            "time_s": 617.3,
+            "kit_tr": 0.7762,
+            "kit_val": 0.3068,
+            "kit_test": 0.2907,
+            "kit30_test": 0.023,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7408,
+                "val": 0.4978,
+                "test": 0.5056,
+                "rmse_sd": 1.088
+              },
+              "KIT50": {
+                "tr": 0.7963,
+                "val": -0.1695,
+                "test": 0.4708,
+                "rmse_sd": 0.954
+              },
+              "KIT40": {
+                "tr": 0.8093,
+                "val": -0.1267,
+                "test": 0.2231,
+                "rmse_sd": 1.134
+              },
+              "KIT30": {
+                "tr": 0.8033,
+                "val": 0.3854,
+                "test": 0.023,
+                "rmse_sd": 1.288
+              },
+              "KIT20": {
+                "tr": 0.7623,
+                "val": 0.6688,
+                "test": 0.1786,
+                "rmse_sd": 1.263
+              },
+              "KIT15": {
+                "tr": 0.7455,
+                "val": 0.5847,
+                "test": 0.3429,
+                "rmse_sd": 1.153
+              },
+              "ERA30": {
+                "tr": 0.7575,
+                "val": 0.6715,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.7656,
+                "val": -0.3064,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.6767,
+                "val": -0.2586,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1965_M4_imp",
+            "family": "QBO9",
+            "window": "1965-1975",
+            "te_s": 1965,
+            "te_e": 1975,
+            "va_s": 1975,
+            "va_e": 1980,
+            "cand": "M4_imp",
+            "time_s": 588.1,
+            "kit_tr": 0.7904,
+            "kit_val": -0.092,
+            "kit_test": 0.0487,
+            "kit30_test": 0.2251,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7276,
+                "val": 0.1714,
+                "test": -0.1219,
+                "rmse_sd": 1.501
+              },
+              "KIT50": {
+                "tr": 0.7324,
+                "val": -0.1582,
+                "test": -0.0462,
+                "rmse_sd": 1.325
+              },
+              "KIT40": {
+                "tr": 0.7846,
+                "val": -0.5496,
+                "test": 0.17,
+                "rmse_sd": 1.188
+              },
+              "KIT30": {
+                "tr": 0.8503,
+                "val": -0.3821,
+                "test": 0.2251,
+                "rmse_sd": 1.197
+              },
+              "KIT20": {
+                "tr": 0.8498,
+                "val": 0.1104,
+                "test": 0.0966,
+                "rmse_sd": 1.377
+              },
+              "KIT15": {
+                "tr": 0.7978,
+                "val": 0.2559,
+                "test": -0.0313,
+                "rmse_sd": 1.438
+              },
+              "ERA30": {
+                "tr": 0.8368,
+                "val": 0.7625,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA50": {
+                "tr": 0.7154,
+                "val": 0.6128,
+                "test": null,
+                "rmse_sd": null
+              },
+              "ERA70": {
+                "tr": 0.66,
+                "val": 0.3227,
+                "test": null,
+                "rmse_sd": null
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1975-1985",
+        "te_s": 1975,
+        "te_e": 1985,
+        "tvt": {
+          "slug": "QBO9_1975_M4_imp",
+          "family": "QBO9",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M4_imp",
+          "time_s": 482.3,
+          "kit_tr": 0.786,
+          "kit_val": 0.5213,
+          "kit_test": 0.1828,
+          "kit30_test": 0.305,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7618,
+              "val": 0.7889,
+              "test": 0.1804,
+              "rmse_sd": 1.271
+            },
+            "KIT50": {
+              "tr": 0.7771,
+              "val": 0.5544,
+              "test": -0.1972,
+              "rmse_sd": 1.465
+            },
+            "KIT40": {
+              "tr": 0.7595,
+              "val": 0.5912,
+              "test": -0.2699,
+              "rmse_sd": 1.318
+            },
+            "KIT30": {
+              "tr": 0.7852,
+              "val": 0.4581,
+              "test": 0.305,
+              "rmse_sd": 1.133
+            },
+            "KIT20": {
+              "tr": 0.8227,
+              "val": 0.3275,
+              "test": 0.5791,
+              "rmse_sd": 0.973
+            },
+            "KIT15": {
+              "tr": 0.8097,
+              "val": 0.4078,
+              "test": 0.4997,
+              "rmse_sd": 1.047
+            },
+            "ERA30": {
+              "tr": 0.7963,
+              "val": 0.4255,
+              "test": 0.2682,
+              "rmse_sd": 1.523
+            },
+            "ERA50": {
+              "tr": 0.7639,
+              "val": 0.4742,
+              "test": -0.0984,
+              "rmse_sd": 1.275
+            },
+            "ERA70": {
+              "tr": 0.7168,
+              "val": 0.54,
+              "test": 0.2672,
+              "rmse_sd": 1.226
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_1975_M3_imp",
+          "family": "QBO9",
+          "window": "1975-1985",
+          "te_s": 1975,
+          "te_e": 1985,
+          "va_s": 1985,
+          "va_e": 1990,
+          "cand": "M3_imp",
+          "time_s": 416.0,
+          "kit_tr": 0.7857,
+          "kit_val": -0.1722,
+          "kit_test": -0.0768,
+          "kit30_test": -0.2254,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7143,
+              "val": -0.1521,
+              "test": 0.1595,
+              "rmse_sd": 1.184
+            },
+            "KIT50": {
+              "tr": 0.783,
+              "val": 0.2487,
+              "test": -0.0682,
+              "rmse_sd": 1.355
+            },
+            "KIT40": {
+              "tr": 0.8174,
+              "val": 0.1307,
+              "test": -0.2291,
+              "rmse_sd": 1.479
+            },
+            "KIT30": {
+              "tr": 0.8264,
+              "val": -0.3928,
+              "test": -0.2254,
+              "rmse_sd": 1.564
+            },
+            "KIT20": {
+              "tr": 0.7964,
+              "val": -0.5046,
+              "test": -0.0906,
+              "rmse_sd": 1.422
+            },
+            "KIT15": {
+              "tr": 0.7768,
+              "val": -0.3632,
+              "test": -0.0068,
+              "rmse_sd": 1.319
+            },
+            "ERA30": {
+              "tr": 0.7979,
+              "val": -0.2588,
+              "test": -0.6322,
+              "rmse_sd": 1.997
+            },
+            "ERA50": {
+              "tr": 0.7579,
+              "val": 0.4114,
+              "test": -0.1059,
+              "rmse_sd": 1.623
+            },
+            "ERA70": {
+              "tr": 0.6475,
+              "val": 0.4579,
+              "test": 0.2717,
+              "rmse_sd": 1.304
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_1975_M1_imp",
+            "family": "QBO9",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M1_imp",
+            "time_s": 484.4,
+            "kit_tr": 0.7529,
+            "kit_val": -0.0653,
+            "kit_test": 0.2034,
+            "kit30_test": 0.128,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7292,
+                "val": -0.0668,
+                "test": 0.3197,
+                "rmse_sd": 1.306
+              },
+              "KIT50": {
+                "tr": 0.7883,
+                "val": 0.4356,
+                "test": 0.0516,
+                "rmse_sd": 1.465
+              },
+              "KIT40": {
+                "tr": 0.7423,
+                "val": 0.3948,
+                "test": -0.187,
+                "rmse_sd": 1.327
+              },
+              "KIT30": {
+                "tr": 0.7262,
+                "val": -0.2582,
+                "test": 0.128,
+                "rmse_sd": 1.258
+              },
+              "KIT20": {
+                "tr": 0.7649,
+                "val": -0.4633,
+                "test": 0.4532,
+                "rmse_sd": 1.193
+              },
+              "KIT15": {
+                "tr": 0.7667,
+                "val": -0.4339,
+                "test": 0.4552,
+                "rmse_sd": 1.255
+              },
+              "ERA30": {
+                "tr": 0.7092,
+                "val": -0.3092,
+                "test": -0.0228,
+                "rmse_sd": 1.685
+              },
+              "ERA50": {
+                "tr": 0.7483,
+                "val": 0.4511,
+                "test": 0.1612,
+                "rmse_sd": 1.383
+              },
+              "ERA70": {
+                "tr": 0.7063,
+                "val": 0.0946,
+                "test": 0.298,
+                "rmse_sd": 1.343
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1975_M3_neut",
+            "family": "QBO9",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_neut",
+            "time_s": 541.8,
+            "kit_tr": 0.7226,
+            "kit_val": 0.4632,
+            "kit_test": 0.1831,
+            "kit30_test": 0.0499,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6183,
+                "val": 0.6468,
+                "test": 0.4325,
+                "rmse_sd": 0.931
+              },
+              "KIT50": {
+                "tr": 0.7518,
+                "val": 0.6849,
+                "test": -0.0366,
+                "rmse_sd": 1.271
+              },
+              "KIT40": {
+                "tr": 0.7911,
+                "val": 0.5364,
+                "test": -0.2715,
+                "rmse_sd": 1.349
+              },
+              "KIT30": {
+                "tr": 0.78,
+                "val": 0.2617,
+                "test": 0.0499,
+                "rmse_sd": 1.181
+              },
+              "KIT20": {
+                "tr": 0.7071,
+                "val": 0.1631,
+                "test": 0.4352,
+                "rmse_sd": 0.933
+              },
+              "KIT15": {
+                "tr": 0.6874,
+                "val": 0.4861,
+                "test": 0.4891,
+                "rmse_sd": 0.892
+              },
+              "ERA30": {
+                "tr": 0.761,
+                "val": 0.0067,
+                "test": -0.1732,
+                "rmse_sd": 1.493
+              },
+              "ERA50": {
+                "tr": 0.7264,
+                "val": 0.6444,
+                "test": -0.0045,
+                "rmse_sd": 1.258
+              },
+              "ERA70": {
+                "tr": 0.6297,
+                "val": 0.5912,
+                "test": 0.3512,
+                "rmse_sd": 1.047
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1975_M3_imp",
+            "family": "QBO9",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M3_imp",
+            "time_s": 416.0,
+            "kit_tr": 0.7857,
+            "kit_val": -0.1722,
+            "kit_test": -0.0768,
+            "kit30_test": -0.2254,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7143,
+                "val": -0.1521,
+                "test": 0.1595,
+                "rmse_sd": 1.184
+              },
+              "KIT50": {
+                "tr": 0.783,
+                "val": 0.2487,
+                "test": -0.0682,
+                "rmse_sd": 1.355
+              },
+              "KIT40": {
+                "tr": 0.8174,
+                "val": 0.1307,
+                "test": -0.2291,
+                "rmse_sd": 1.479
+              },
+              "KIT30": {
+                "tr": 0.8264,
+                "val": -0.3928,
+                "test": -0.2254,
+                "rmse_sd": 1.564
+              },
+              "KIT20": {
+                "tr": 0.7964,
+                "val": -0.5046,
+                "test": -0.0906,
+                "rmse_sd": 1.422
+              },
+              "KIT15": {
+                "tr": 0.7768,
+                "val": -0.3632,
+                "test": -0.0068,
+                "rmse_sd": 1.319
+              },
+              "ERA30": {
+                "tr": 0.7979,
+                "val": -0.2588,
+                "test": -0.6322,
+                "rmse_sd": 1.997
+              },
+              "ERA50": {
+                "tr": 0.7579,
+                "val": 0.4114,
+                "test": -0.1059,
+                "rmse_sd": 1.623
+              },
+              "ERA70": {
+                "tr": 0.6475,
+                "val": 0.4579,
+                "test": 0.2717,
+                "rmse_sd": 1.304
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1975_M4_imp",
+            "family": "QBO9",
+            "window": "1975-1985",
+            "te_s": 1975,
+            "te_e": 1985,
+            "va_s": 1985,
+            "va_e": 1990,
+            "cand": "M4_imp",
+            "time_s": 482.3,
+            "kit_tr": 0.786,
+            "kit_val": 0.5213,
+            "kit_test": 0.1828,
+            "kit30_test": 0.305,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7618,
+                "val": 0.7889,
+                "test": 0.1804,
+                "rmse_sd": 1.271
+              },
+              "KIT50": {
+                "tr": 0.7771,
+                "val": 0.5544,
+                "test": -0.1972,
+                "rmse_sd": 1.465
+              },
+              "KIT40": {
+                "tr": 0.7595,
+                "val": 0.5912,
+                "test": -0.2699,
+                "rmse_sd": 1.318
+              },
+              "KIT30": {
+                "tr": 0.7852,
+                "val": 0.4581,
+                "test": 0.305,
+                "rmse_sd": 1.133
+              },
+              "KIT20": {
+                "tr": 0.8227,
+                "val": 0.3275,
+                "test": 0.5791,
+                "rmse_sd": 0.973
+              },
+              "KIT15": {
+                "tr": 0.8097,
+                "val": 0.4078,
+                "test": 0.4997,
+                "rmse_sd": 1.047
+              },
+              "ERA30": {
+                "tr": 0.7963,
+                "val": 0.4255,
+                "test": 0.2682,
+                "rmse_sd": 1.523
+              },
+              "ERA50": {
+                "tr": 0.7639,
+                "val": 0.4742,
+                "test": -0.0984,
+                "rmse_sd": 1.275
+              },
+              "ERA70": {
+                "tr": 0.7168,
+                "val": 0.54,
+                "test": 0.2672,
+                "rmse_sd": 1.226
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1985-1995",
+        "te_s": 1985,
+        "te_e": 1995,
+        "tvt": {
+          "slug": "QBO9_1985_M4_imp",
+          "family": "QBO9",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M4_imp",
+          "time_s": 570.2,
+          "kit_tr": 0.774,
+          "kit_val": 0.4357,
+          "kit_test": 0.075,
+          "kit30_test": -0.385,
+          "legs": {
+            "KIT70": {
+              "tr": 0.6954,
+              "val": 0.8336,
+              "test": 0.4913,
+              "rmse_sd": 0.875
+            },
+            "KIT50": {
+              "tr": 0.7925,
+              "val": 0.6047,
+              "test": 0.2457,
+              "rmse_sd": 1.03
+            },
+            "KIT40": {
+              "tr": 0.8058,
+              "val": 0.157,
+              "test": -0.2733,
+              "rmse_sd": 1.491
+            },
+            "KIT30": {
+              "tr": 0.7904,
+              "val": -0.0098,
+              "test": -0.385,
+              "rmse_sd": 1.829
+            },
+            "KIT20": {
+              "tr": 0.782,
+              "val": 0.3706,
+              "test": 0.0079,
+              "rmse_sd": 1.565
+            },
+            "KIT15": {
+              "tr": 0.778,
+              "val": 0.6579,
+              "test": 0.3635,
+              "rmse_sd": 1.158
+            },
+            "ERA30": {
+              "tr": 0.8377,
+              "val": 0.0166,
+              "test": -0.3192,
+              "rmse_sd": 1.827
+            },
+            "ERA50": {
+              "tr": 0.7673,
+              "val": 0.5944,
+              "test": 0.2159,
+              "rmse_sd": 1.08
+            },
+            "ERA70": {
+              "tr": 0.6359,
+              "val": 0.6831,
+              "test": 0.5812,
+              "rmse_sd": 0.86
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_1985_M3_imp",
+          "family": "QBO9",
+          "window": "1985-1995",
+          "te_s": 1985,
+          "te_e": 1995,
+          "va_s": 1995,
+          "va_e": 2000,
+          "cand": "M3_imp",
+          "time_s": 425.6,
+          "kit_tr": 0.7584,
+          "kit_val": 0.2793,
+          "kit_test": 0.2033,
+          "kit30_test": -0.4308,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7111,
+              "val": 0.4636,
+              "test": 0.4867,
+              "rmse_sd": 1.165
+            },
+            "KIT50": {
+              "tr": 0.8237,
+              "val": 0.1203,
+              "test": 0.641,
+              "rmse_sd": 1.006
+            },
+            "KIT40": {
+              "tr": 0.8366,
+              "val": -0.0535,
+              "test": 0.2427,
+              "rmse_sd": 1.322
+            },
+            "KIT30": {
+              "tr": 0.7499,
+              "val": 0.2245,
+              "test": -0.4308,
+              "rmse_sd": 1.662
+            },
+            "KIT20": {
+              "tr": 0.702,
+              "val": 0.4342,
+              "test": -0.0356,
+              "rmse_sd": 1.588
+            },
+            "KIT15": {
+              "tr": 0.7269,
+              "val": 0.487,
+              "test": 0.3156,
+              "rmse_sd": 1.423
+            },
+            "ERA30": {
+              "tr": 0.7847,
+              "val": 0.2217,
+              "test": -0.3126,
+              "rmse_sd": 1.599
+            },
+            "ERA50": {
+              "tr": 0.8023,
+              "val": 0.0773,
+              "test": 0.5791,
+              "rmse_sd": 1.201
+            },
+            "ERA70": {
+              "tr": 0.6864,
+              "val": 0.2821,
+              "test": 0.5873,
+              "rmse_sd": 1.074
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_1985_M1_imp",
+            "family": "QBO9",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M1_imp",
+            "time_s": 463.6,
+            "kit_tr": 0.7768,
+            "kit_val": 0.1037,
+            "kit_test": 0.1016,
+            "kit30_test": 0.0309,
+            "legs": {
+              "KIT70": {
+                "tr": 0.755,
+                "val": 0.743,
+                "test": 0.0369,
+                "rmse_sd": 1.395
+              },
+              "KIT50": {
+                "tr": 0.7861,
+                "val": 0.2297,
+                "test": 0.2439,
+                "rmse_sd": 1.087
+              },
+              "KIT40": {
+                "tr": 0.7802,
+                "val": -0.3073,
+                "test": 0.3395,
+                "rmse_sd": 0.921
+              },
+              "KIT30": {
+                "tr": 0.7702,
+                "val": -0.6375,
+                "test": 0.0309,
+                "rmse_sd": 1.159
+              },
+              "KIT20": {
+                "tr": 0.7817,
+                "val": 0.1032,
+                "test": -0.0184,
+                "rmse_sd": 1.481
+              },
+              "KIT15": {
+                "tr": 0.7874,
+                "val": 0.4913,
+                "test": -0.0234,
+                "rmse_sd": 1.576
+              },
+              "ERA30": {
+                "tr": 0.8258,
+                "val": -0.4967,
+                "test": 0.1743,
+                "rmse_sd": 1.045
+              },
+              "ERA50": {
+                "tr": 0.7809,
+                "val": 0.2076,
+                "test": 0.1799,
+                "rmse_sd": 1.216
+              },
+              "ERA70": {
+                "tr": 0.6769,
+                "val": 0.55,
+                "test": 0.1422,
+                "rmse_sd": 1.308
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1985_M3_neut",
+            "family": "QBO9",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_neut",
+            "time_s": 483.4,
+            "kit_tr": 0.6228,
+            "kit_val": 0.3792,
+            "kit_test": -0.0232,
+            "kit30_test": 0.6019,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6292,
+                "val": 0.3097,
+                "test": -0.3685,
+                "rmse_sd": 1.62
+              },
+              "KIT50": {
+                "tr": 0.6001,
+                "val": 0.6033,
+                "test": -0.1669,
+                "rmse_sd": 1.44
+              },
+              "KIT40": {
+                "tr": 0.5837,
+                "val": 0.6686,
+                "test": 0.2967,
+                "rmse_sd": 1.042
+              },
+              "KIT30": {
+                "tr": 0.6046,
+                "val": 0.6247,
+                "test": 0.6019,
+                "rmse_sd": 0.773
+              },
+              "KIT20": {
+                "tr": 0.6484,
+                "val": 0.1106,
+                "test": -0.1575,
+                "rmse_sd": 1.364
+              },
+              "KIT15": {
+                "tr": 0.6707,
+                "val": -0.0415,
+                "test": -0.3451,
+                "rmse_sd": 1.566
+              },
+              "ERA30": {
+                "tr": 0.7455,
+                "val": 0.5,
+                "test": 0.4008,
+                "rmse_sd": 0.986
+              },
+              "ERA50": {
+                "tr": 0.6568,
+                "val": 0.5229,
+                "test": -0.08,
+                "rmse_sd": 1.302
+              },
+              "ERA70": {
+                "tr": 0.6093,
+                "val": 0.4656,
+                "test": -0.4056,
+                "rmse_sd": 1.699
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1985_M3_imp",
+            "family": "QBO9",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M3_imp",
+            "time_s": 425.6,
+            "kit_tr": 0.7584,
+            "kit_val": 0.2793,
+            "kit_test": 0.2033,
+            "kit30_test": -0.4308,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7111,
+                "val": 0.4636,
+                "test": 0.4867,
+                "rmse_sd": 1.165
+              },
+              "KIT50": {
+                "tr": 0.8237,
+                "val": 0.1203,
+                "test": 0.641,
+                "rmse_sd": 1.006
+              },
+              "KIT40": {
+                "tr": 0.8366,
+                "val": -0.0535,
+                "test": 0.2427,
+                "rmse_sd": 1.322
+              },
+              "KIT30": {
+                "tr": 0.7499,
+                "val": 0.2245,
+                "test": -0.4308,
+                "rmse_sd": 1.662
+              },
+              "KIT20": {
+                "tr": 0.702,
+                "val": 0.4342,
+                "test": -0.0356,
+                "rmse_sd": 1.588
+              },
+              "KIT15": {
+                "tr": 0.7269,
+                "val": 0.487,
+                "test": 0.3156,
+                "rmse_sd": 1.423
+              },
+              "ERA30": {
+                "tr": 0.7847,
+                "val": 0.2217,
+                "test": -0.3126,
+                "rmse_sd": 1.599
+              },
+              "ERA50": {
+                "tr": 0.8023,
+                "val": 0.0773,
+                "test": 0.5791,
+                "rmse_sd": 1.201
+              },
+              "ERA70": {
+                "tr": 0.6864,
+                "val": 0.2821,
+                "test": 0.5873,
+                "rmse_sd": 1.074
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1985_M4_imp",
+            "family": "QBO9",
+            "window": "1985-1995",
+            "te_s": 1985,
+            "te_e": 1995,
+            "va_s": 1995,
+            "va_e": 2000,
+            "cand": "M4_imp",
+            "time_s": 570.2,
+            "kit_tr": 0.774,
+            "kit_val": 0.4357,
+            "kit_test": 0.075,
+            "kit30_test": -0.385,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6954,
+                "val": 0.8336,
+                "test": 0.4913,
+                "rmse_sd": 0.875
+              },
+              "KIT50": {
+                "tr": 0.7925,
+                "val": 0.6047,
+                "test": 0.2457,
+                "rmse_sd": 1.03
+              },
+              "KIT40": {
+                "tr": 0.8058,
+                "val": 0.157,
+                "test": -0.2733,
+                "rmse_sd": 1.491
+              },
+              "KIT30": {
+                "tr": 0.7904,
+                "val": -0.0098,
+                "test": -0.385,
+                "rmse_sd": 1.829
+              },
+              "KIT20": {
+                "tr": 0.782,
+                "val": 0.3706,
+                "test": 0.0079,
+                "rmse_sd": 1.565
+              },
+              "KIT15": {
+                "tr": 0.778,
+                "val": 0.6579,
+                "test": 0.3635,
+                "rmse_sd": 1.158
+              },
+              "ERA30": {
+                "tr": 0.8377,
+                "val": 0.0166,
+                "test": -0.3192,
+                "rmse_sd": 1.827
+              },
+              "ERA50": {
+                "tr": 0.7673,
+                "val": 0.5944,
+                "test": 0.2159,
+                "rmse_sd": 1.08
+              },
+              "ERA70": {
+                "tr": 0.6359,
+                "val": 0.6831,
+                "test": 0.5812,
+                "rmse_sd": 0.86
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "1995-2005",
+        "te_s": 1995,
+        "te_e": 2005,
+        "tvt": {
+          "slug": "QBO9_1995_M4_imp",
+          "family": "QBO9",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M4_imp",
+          "time_s": 456.2,
+          "kit_tr": 0.7622,
+          "kit_val": 0.4691,
+          "kit_test": 0.3145,
+          "kit30_test": 0.3102,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7051,
+              "val": 0.4199,
+              "test": 0.4195,
+              "rmse_sd": 0.825
+            },
+            "KIT50": {
+              "tr": 0.7704,
+              "val": 0.5562,
+              "test": 0.065,
+              "rmse_sd": 1.261
+            },
+            "KIT40": {
+              "tr": 0.7899,
+              "val": 0.5031,
+              "test": 0.0874,
+              "rmse_sd": 1.235
+            },
+            "KIT30": {
+              "tr": 0.7974,
+              "val": 0.5169,
+              "test": 0.3102,
+              "rmse_sd": 1.067
+            },
+            "KIT20": {
+              "tr": 0.7689,
+              "val": 0.4809,
+              "test": 0.489,
+              "rmse_sd": 0.934
+            },
+            "KIT15": {
+              "tr": 0.7413,
+              "val": 0.3376,
+              "test": 0.516,
+              "rmse_sd": 0.899
+            },
+            "ERA30": {
+              "tr": 0.8323,
+              "val": 0.5185,
+              "test": 0.2866,
+              "rmse_sd": 1.07
+            },
+            "ERA50": {
+              "tr": 0.7857,
+              "val": 0.6006,
+              "test": 0.034,
+              "rmse_sd": 1.448
+            },
+            "ERA70": {
+              "tr": 0.7191,
+              "val": 0.4561,
+              "test": 0.2079,
+              "rmse_sd": 1.198
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_1995_M3_imp",
+          "family": "QBO9",
+          "window": "1995-2005",
+          "te_s": 1995,
+          "te_e": 2005,
+          "va_s": 2005,
+          "va_e": 2010,
+          "cand": "M3_imp",
+          "time_s": 376.6,
+          "kit_tr": 0.7823,
+          "kit_val": 0.0185,
+          "kit_test": 0.3674,
+          "kit30_test": -0.0236,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7478,
+              "val": 0.4458,
+              "test": 0.5253,
+              "rmse_sd": 0.845
+            },
+            "KIT50": {
+              "tr": 0.7218,
+              "val": -0.0164,
+              "test": 0.4649,
+              "rmse_sd": 1.005
+            },
+            "KIT40": {
+              "tr": 0.7558,
+              "val": -0.2494,
+              "test": 0.2832,
+              "rmse_sd": 1.105
+            },
+            "KIT30": {
+              "tr": 0.8201,
+              "val": -0.3921,
+              "test": -0.0236,
+              "rmse_sd": 1.221
+            },
+            "KIT20": {
+              "tr": 0.834,
+              "val": -0.0389,
+              "test": 0.353,
+              "rmse_sd": 1.043
+            },
+            "KIT15": {
+              "tr": 0.8143,
+              "val": 0.3623,
+              "test": 0.6017,
+              "rmse_sd": 0.868
+            },
+            "ERA30": {
+              "tr": 0.8398,
+              "val": -0.3541,
+              "test": 0.0075,
+              "rmse_sd": 1.17
+            },
+            "ERA50": {
+              "tr": 0.7542,
+              "val": -0.0517,
+              "test": 0.3784,
+              "rmse_sd": 1.176
+            },
+            "ERA70": {
+              "tr": 0.7087,
+              "val": 0.2385,
+              "test": 0.3015,
+              "rmse_sd": 1.168
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_1995_M1_imp",
+            "family": "QBO9",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M1_imp",
+            "time_s": 542.4,
+            "kit_tr": 0.7574,
+            "kit_val": 0.2036,
+            "kit_test": -0.0428,
+            "kit30_test": -0.0824,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7488,
+                "val": 0.5225,
+                "test": 0.1334,
+                "rmse_sd": 1.1
+              },
+              "KIT50": {
+                "tr": 0.7534,
+                "val": 0.4062,
+                "test": -0.0822,
+                "rmse_sd": 1.189
+              },
+              "KIT40": {
+                "tr": 0.7543,
+                "val": -0.3173,
+                "test": -0.2504,
+                "rmse_sd": 1.194
+              },
+              "KIT30": {
+                "tr": 0.7479,
+                "val": -0.22,
+                "test": -0.0824,
+                "rmse_sd": 1.319
+              },
+              "KIT20": {
+                "tr": 0.7605,
+                "val": 0.3597,
+                "test": 0.018,
+                "rmse_sd": 1.406
+              },
+              "KIT15": {
+                "tr": 0.7796,
+                "val": 0.4706,
+                "test": 0.0065,
+                "rmse_sd": 1.415
+              },
+              "ERA30": {
+                "tr": 0.7478,
+                "val": -0.2369,
+                "test": -0.0657,
+                "rmse_sd": 1.279
+              },
+              "ERA50": {
+                "tr": 0.7451,
+                "val": 0.3662,
+                "test": -0.1154,
+                "rmse_sd": 1.285
+              },
+              "ERA70": {
+                "tr": 0.727,
+                "val": 0.4286,
+                "test": 0.1063,
+                "rmse_sd": 1.165
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1995_M3_neut",
+            "family": "QBO9",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_neut",
+            "time_s": 458.9,
+            "kit_tr": 0.604,
+            "kit_val": -0.2153,
+            "kit_test": 0.2705,
+            "kit30_test": 0.6682,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6086,
+                "val": -0.2629,
+                "test": 0.144,
+                "rmse_sd": 0.938
+              },
+              "KIT50": {
+                "tr": 0.6706,
+                "val": -0.3543,
+                "test": 0.0364,
+                "rmse_sd": 1.15
+              },
+              "KIT40": {
+                "tr": 0.6352,
+                "val": -0.0056,
+                "test": 0.1445,
+                "rmse_sd": 1.041
+              },
+              "KIT30": {
+                "tr": 0.5236,
+                "val": 0.0751,
+                "test": 0.6682,
+                "rmse_sd": 0.797
+              },
+              "KIT20": {
+                "tr": 0.5538,
+                "val": -0.3136,
+                "test": 0.4327,
+                "rmse_sd": 0.957
+              },
+              "KIT15": {
+                "tr": 0.632,
+                "val": -0.4307,
+                "test": 0.1973,
+                "rmse_sd": 1.151
+              },
+              "ERA30": {
+                "tr": 0.5609,
+                "val": -0.0366,
+                "test": 0.4036,
+                "rmse_sd": 0.902
+              },
+              "ERA50": {
+                "tr": 0.7629,
+                "val": -0.4546,
+                "test": 0.0329,
+                "rmse_sd": 1.288
+              },
+              "ERA70": {
+                "tr": 0.6539,
+                "val": -0.3079,
+                "test": 0.1292,
+                "rmse_sd": 1.193
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1995_M3_imp",
+            "family": "QBO9",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M3_imp",
+            "time_s": 376.6,
+            "kit_tr": 0.7823,
+            "kit_val": 0.0185,
+            "kit_test": 0.3674,
+            "kit30_test": -0.0236,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7478,
+                "val": 0.4458,
+                "test": 0.5253,
+                "rmse_sd": 0.845
+              },
+              "KIT50": {
+                "tr": 0.7218,
+                "val": -0.0164,
+                "test": 0.4649,
+                "rmse_sd": 1.005
+              },
+              "KIT40": {
+                "tr": 0.7558,
+                "val": -0.2494,
+                "test": 0.2832,
+                "rmse_sd": 1.105
+              },
+              "KIT30": {
+                "tr": 0.8201,
+                "val": -0.3921,
+                "test": -0.0236,
+                "rmse_sd": 1.221
+              },
+              "KIT20": {
+                "tr": 0.834,
+                "val": -0.0389,
+                "test": 0.353,
+                "rmse_sd": 1.043
+              },
+              "KIT15": {
+                "tr": 0.8143,
+                "val": 0.3623,
+                "test": 0.6017,
+                "rmse_sd": 0.868
+              },
+              "ERA30": {
+                "tr": 0.8398,
+                "val": -0.3541,
+                "test": 0.0075,
+                "rmse_sd": 1.17
+              },
+              "ERA50": {
+                "tr": 0.7542,
+                "val": -0.0517,
+                "test": 0.3784,
+                "rmse_sd": 1.176
+              },
+              "ERA70": {
+                "tr": 0.7087,
+                "val": 0.2385,
+                "test": 0.3015,
+                "rmse_sd": 1.168
+              }
+            }
+          },
+          {
+            "slug": "QBO9_1995_M4_imp",
+            "family": "QBO9",
+            "window": "1995-2005",
+            "te_s": 1995,
+            "te_e": 2005,
+            "va_s": 2005,
+            "va_e": 2010,
+            "cand": "M4_imp",
+            "time_s": 456.2,
+            "kit_tr": 0.7622,
+            "kit_val": 0.4691,
+            "kit_test": 0.3145,
+            "kit30_test": 0.3102,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7051,
+                "val": 0.4199,
+                "test": 0.4195,
+                "rmse_sd": 0.825
+              },
+              "KIT50": {
+                "tr": 0.7704,
+                "val": 0.5562,
+                "test": 0.065,
+                "rmse_sd": 1.261
+              },
+              "KIT40": {
+                "tr": 0.7899,
+                "val": 0.5031,
+                "test": 0.0874,
+                "rmse_sd": 1.235
+              },
+              "KIT30": {
+                "tr": 0.7974,
+                "val": 0.5169,
+                "test": 0.3102,
+                "rmse_sd": 1.067
+              },
+              "KIT20": {
+                "tr": 0.7689,
+                "val": 0.4809,
+                "test": 0.489,
+                "rmse_sd": 0.934
+              },
+              "KIT15": {
+                "tr": 0.7413,
+                "val": 0.3376,
+                "test": 0.516,
+                "rmse_sd": 0.899
+              },
+              "ERA30": {
+                "tr": 0.8323,
+                "val": 0.5185,
+                "test": 0.2866,
+                "rmse_sd": 1.07
+              },
+              "ERA50": {
+                "tr": 0.7857,
+                "val": 0.6006,
+                "test": 0.034,
+                "rmse_sd": 1.448
+              },
+              "ERA70": {
+                "tr": 0.7191,
+                "val": 0.4561,
+                "test": 0.2079,
+                "rmse_sd": 1.198
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2005-2015",
+        "te_s": 2005,
+        "te_e": 2015,
+        "tvt": {
+          "slug": "QBO9_2005_M4_imp",
+          "family": "QBO9",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M4_imp",
+          "time_s": 549.0,
+          "kit_tr": 0.7952,
+          "kit_val": 0.507,
+          "kit_test": 0.0831,
+          "kit30_test": 0.1841,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7723,
+              "val": 0.311,
+              "test": 0.034,
+              "rmse_sd": 1.108
+            },
+            "KIT50": {
+              "tr": 0.8343,
+              "val": 0.3982,
+              "test": -0.1557,
+              "rmse_sd": 1.255
+            },
+            "KIT40": {
+              "tr": 0.8354,
+              "val": 0.5997,
+              "test": -0.0472,
+              "rmse_sd": 1.344
+            },
+            "KIT30": {
+              "tr": 0.8086,
+              "val": 0.6154,
+              "test": 0.1841,
+              "rmse_sd": 1.265
+            },
+            "KIT20": {
+              "tr": 0.7658,
+              "val": 0.5904,
+              "test": 0.3083,
+              "rmse_sd": 1.102
+            },
+            "KIT15": {
+              "tr": 0.7547,
+              "val": 0.5273,
+              "test": 0.1749,
+              "rmse_sd": 1.137
+            },
+            "ERA30": {
+              "tr": 0.8393,
+              "val": 0.5584,
+              "test": 0.1294,
+              "rmse_sd": 1.442
+            },
+            "ERA50": {
+              "tr": 0.8078,
+              "val": 0.3315,
+              "test": -0.2263,
+              "rmse_sd": 1.49
+            },
+            "ERA70": {
+              "tr": 0.7782,
+              "val": 0.3476,
+              "test": -0.0698,
+              "rmse_sd": 1.244
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_2005_M3_imp",
+          "family": "QBO9",
+          "window": "2005-2015",
+          "te_s": 2005,
+          "te_e": 2015,
+          "va_s": 2015,
+          "va_e": 2020,
+          "cand": "M3_imp",
+          "time_s": 259.5,
+          "kit_tr": 0.7725,
+          "kit_val": 0.367,
+          "kit_test": 0.2889,
+          "kit30_test": 0.3736,
+          "legs": {
+            "KIT70": {
+              "tr": 0.712,
+              "val": 0.3872,
+              "test": 0.2165,
+              "rmse_sd": 1.127
+            },
+            "KIT50": {
+              "tr": 0.7116,
+              "val": -0.0705,
+              "test": 0.2598,
+              "rmse_sd": 0.897
+            },
+            "KIT40": {
+              "tr": 0.7563,
+              "val": -0.1884,
+              "test": 0.151,
+              "rmse_sd": 1.109
+            },
+            "KIT30": {
+              "tr": 0.8243,
+              "val": 0.5331,
+              "test": 0.3736,
+              "rmse_sd": 1.259
+            },
+            "KIT20": {
+              "tr": 0.8371,
+              "val": 0.7848,
+              "test": 0.4163,
+              "rmse_sd": 1.315
+            },
+            "KIT15": {
+              "tr": 0.7938,
+              "val": 0.7558,
+              "test": 0.3162,
+              "rmse_sd": 1.313
+            },
+            "ERA30": {
+              "tr": 0.845,
+              "val": 0.426,
+              "test": 0.3695,
+              "rmse_sd": 1.334
+            },
+            "ERA50": {
+              "tr": 0.752,
+              "val": -0.1137,
+              "test": 0.1543,
+              "rmse_sd": 0.968
+            },
+            "ERA70": {
+              "tr": 0.7388,
+              "val": 0.3293,
+              "test": 0.1568,
+              "rmse_sd": 1.074
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_2005_M1_imp",
+            "family": "QBO9",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M1_imp",
+            "time_s": 466.8,
+            "kit_tr": 0.7291,
+            "kit_val": 0.0972,
+            "kit_test": -0.1203,
+            "kit30_test": -0.43,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6401,
+                "val": -0.0689,
+                "test": 0.0045,
+                "rmse_sd": 1.145
+              },
+              "KIT50": {
+                "tr": 0.6476,
+                "val": -0.181,
+                "test": -0.1836,
+                "rmse_sd": 1.514
+              },
+              "KIT40": {
+                "tr": 0.733,
+                "val": 0.0815,
+                "test": -0.4704,
+                "rmse_sd": 1.897
+              },
+              "KIT30": {
+                "tr": 0.8331,
+                "val": 0.2814,
+                "test": -0.43,
+                "rmse_sd": 1.872
+              },
+              "KIT20": {
+                "tr": 0.81,
+                "val": 0.3214,
+                "test": 0.0848,
+                "rmse_sd": 1.321
+              },
+              "KIT15": {
+                "tr": 0.7106,
+                "val": 0.1487,
+                "test": 0.2728,
+                "rmse_sd": 1.118
+              },
+              "ERA30": {
+                "tr": 0.8591,
+                "val": 0.2585,
+                "test": -0.4243,
+                "rmse_sd": 1.99
+              },
+              "ERA50": {
+                "tr": 0.6666,
+                "val": -0.1604,
+                "test": -0.2393,
+                "rmse_sd": 1.68
+              },
+              "ERA70": {
+                "tr": 0.675,
+                "val": 0.0284,
+                "test": 0.0656,
+                "rmse_sd": 1.203
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2005_M3_neut",
+            "family": "QBO9",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_neut",
+            "time_s": 457.7,
+            "kit_tr": 0.6989,
+            "kit_val": 0.308,
+            "kit_test": 0.2507,
+            "kit30_test": 0.3442,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6435,
+                "val": 0.2569,
+                "test": 0.1497,
+                "rmse_sd": 1.023
+              },
+              "KIT50": {
+                "tr": 0.6813,
+                "val": -0.2764,
+                "test": 0.5468,
+                "rmse_sd": 0.793
+              },
+              "KIT40": {
+                "tr": 0.688,
+                "val": -0.0188,
+                "test": 0.6906,
+                "rmse_sd": 0.736
+              },
+              "KIT30": {
+                "tr": 0.714,
+                "val": 0.6714,
+                "test": 0.3442,
+                "rmse_sd": 1.066
+              },
+              "KIT20": {
+                "tr": 0.7425,
+                "val": 0.7036,
+                "test": -0.1159,
+                "rmse_sd": 1.336
+              },
+              "KIT15": {
+                "tr": 0.7244,
+                "val": 0.5115,
+                "test": -0.1113,
+                "rmse_sd": 1.32
+              },
+              "ERA30": {
+                "tr": 0.7462,
+                "val": 0.6503,
+                "test": 0.4101,
+                "rmse_sd": 1.065
+              },
+              "ERA50": {
+                "tr": 0.757,
+                "val": -0.2451,
+                "test": 0.497,
+                "rmse_sd": 0.886
+              },
+              "ERA70": {
+                "tr": 0.7115,
+                "val": 0.2395,
+                "test": 0.1501,
+                "rmse_sd": 1.142
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2005_M3_imp",
+            "family": "QBO9",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M3_imp",
+            "time_s": 259.5,
+            "kit_tr": 0.7725,
+            "kit_val": 0.367,
+            "kit_test": 0.2889,
+            "kit30_test": 0.3736,
+            "legs": {
+              "KIT70": {
+                "tr": 0.712,
+                "val": 0.3872,
+                "test": 0.2165,
+                "rmse_sd": 1.127
+              },
+              "KIT50": {
+                "tr": 0.7116,
+                "val": -0.0705,
+                "test": 0.2598,
+                "rmse_sd": 0.897
+              },
+              "KIT40": {
+                "tr": 0.7563,
+                "val": -0.1884,
+                "test": 0.151,
+                "rmse_sd": 1.109
+              },
+              "KIT30": {
+                "tr": 0.8243,
+                "val": 0.5331,
+                "test": 0.3736,
+                "rmse_sd": 1.259
+              },
+              "KIT20": {
+                "tr": 0.8371,
+                "val": 0.7848,
+                "test": 0.4163,
+                "rmse_sd": 1.315
+              },
+              "KIT15": {
+                "tr": 0.7938,
+                "val": 0.7558,
+                "test": 0.3162,
+                "rmse_sd": 1.313
+              },
+              "ERA30": {
+                "tr": 0.845,
+                "val": 0.426,
+                "test": 0.3695,
+                "rmse_sd": 1.334
+              },
+              "ERA50": {
+                "tr": 0.752,
+                "val": -0.1137,
+                "test": 0.1543,
+                "rmse_sd": 0.968
+              },
+              "ERA70": {
+                "tr": 0.7388,
+                "val": 0.3293,
+                "test": 0.1568,
+                "rmse_sd": 1.074
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2005_M4_imp",
+            "family": "QBO9",
+            "window": "2005-2015",
+            "te_s": 2005,
+            "te_e": 2015,
+            "va_s": 2015,
+            "va_e": 2020,
+            "cand": "M4_imp",
+            "time_s": 549.0,
+            "kit_tr": 0.7952,
+            "kit_val": 0.507,
+            "kit_test": 0.0831,
+            "kit30_test": 0.1841,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7723,
+                "val": 0.311,
+                "test": 0.034,
+                "rmse_sd": 1.108
+              },
+              "KIT50": {
+                "tr": 0.8343,
+                "val": 0.3982,
+                "test": -0.1557,
+                "rmse_sd": 1.255
+              },
+              "KIT40": {
+                "tr": 0.8354,
+                "val": 0.5997,
+                "test": -0.0472,
+                "rmse_sd": 1.344
+              },
+              "KIT30": {
+                "tr": 0.8086,
+                "val": 0.6154,
+                "test": 0.1841,
+                "rmse_sd": 1.265
+              },
+              "KIT20": {
+                "tr": 0.7658,
+                "val": 0.5904,
+                "test": 0.3083,
+                "rmse_sd": 1.102
+              },
+              "KIT15": {
+                "tr": 0.7547,
+                "val": 0.5273,
+                "test": 0.1749,
+                "rmse_sd": 1.137
+              },
+              "ERA30": {
+                "tr": 0.8393,
+                "val": 0.5584,
+                "test": 0.1294,
+                "rmse_sd": 1.442
+              },
+              "ERA50": {
+                "tr": 0.8078,
+                "val": 0.3315,
+                "test": -0.2263,
+                "rmse_sd": 1.49
+              },
+              "ERA70": {
+                "tr": 0.7782,
+                "val": 0.3476,
+                "test": -0.0698,
+                "rmse_sd": 1.244
+              }
+            }
+          }
+        ]
+      },
+      {
+        "window": "2015-2025",
+        "te_s": 2015,
+        "te_e": 2025,
+        "tvt": {
+          "slug": "QBO9_2015_M3_imp",
+          "family": "QBO9",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 413.6,
+          "kit_tr": 0.7978,
+          "kit_val": 0.3172,
+          "kit_test": -0.1924,
+          "kit30_test": -0.2477,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7484,
+              "val": 0.323,
+              "test": -0.182,
+              "rmse_sd": 1.319
+            },
+            "KIT50": {
+              "tr": 0.8053,
+              "val": 0.2622,
+              "test": -0.0951,
+              "rmse_sd": 1.169
+            },
+            "KIT40": {
+              "tr": 0.8433,
+              "val": 0.1871,
+              "test": -0.0999,
+              "rmse_sd": 1.164
+            },
+            "KIT30": {
+              "tr": 0.8353,
+              "val": 0.2465,
+              "test": -0.2477,
+              "rmse_sd": 1.319
+            },
+            "KIT20": {
+              "tr": 0.7818,
+              "val": 0.4272,
+              "test": -0.2259,
+              "rmse_sd": 1.27
+            },
+            "KIT15": {
+              "tr": 0.7728,
+              "val": 0.457,
+              "test": -0.3038,
+              "rmse_sd": 1.224
+            },
+            "ERA30": {
+              "tr": 0.8442,
+              "val": 0.2651,
+              "test": -0.2993,
+              "rmse_sd": 1.338
+            },
+            "ERA50": {
+              "tr": 0.8223,
+              "val": 0.1959,
+              "test": -0.0773,
+              "rmse_sd": 1.245
+            },
+            "ERA70": {
+              "tr": 0.7156,
+              "val": 0.1944,
+              "test": -0.1078,
+              "rmse_sd": 1.354
+            }
+          }
+        },
+        "m3_imp": {
+          "slug": "QBO9_2015_M3_imp",
+          "family": "QBO9",
+          "window": "2015-2025",
+          "te_s": 2015,
+          "te_e": 2025,
+          "va_s": 2010,
+          "va_e": 2015,
+          "cand": "M3_imp",
+          "time_s": 413.6,
+          "kit_tr": 0.7978,
+          "kit_val": 0.3172,
+          "kit_test": -0.1924,
+          "kit30_test": -0.2477,
+          "legs": {
+            "KIT70": {
+              "tr": 0.7484,
+              "val": 0.323,
+              "test": -0.182,
+              "rmse_sd": 1.319
+            },
+            "KIT50": {
+              "tr": 0.8053,
+              "val": 0.2622,
+              "test": -0.0951,
+              "rmse_sd": 1.169
+            },
+            "KIT40": {
+              "tr": 0.8433,
+              "val": 0.1871,
+              "test": -0.0999,
+              "rmse_sd": 1.164
+            },
+            "KIT30": {
+              "tr": 0.8353,
+              "val": 0.2465,
+              "test": -0.2477,
+              "rmse_sd": 1.319
+            },
+            "KIT20": {
+              "tr": 0.7818,
+              "val": 0.4272,
+              "test": -0.2259,
+              "rmse_sd": 1.27
+            },
+            "KIT15": {
+              "tr": 0.7728,
+              "val": 0.457,
+              "test": -0.3038,
+              "rmse_sd": 1.224
+            },
+            "ERA30": {
+              "tr": 0.8442,
+              "val": 0.2651,
+              "test": -0.2993,
+              "rmse_sd": 1.338
+            },
+            "ERA50": {
+              "tr": 0.8223,
+              "val": 0.1959,
+              "test": -0.0773,
+              "rmse_sd": 1.245
+            },
+            "ERA70": {
+              "tr": 0.7156,
+              "val": 0.1944,
+              "test": -0.1078,
+              "rmse_sd": 1.354
+            }
+          }
+        },
+        "all_cands": [
+          {
+            "slug": "QBO9_2015_M1_imp",
+            "family": "QBO9",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M1_imp",
+            "time_s": 375.8,
+            "kit_tr": 0.7773,
+            "kit_val": 0.2075,
+            "kit_test": 0.371,
+            "kit30_test": 0.4636,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7303,
+                "val": -0.0259,
+                "test": 0.3438,
+                "rmse_sd": 1.16
+              },
+              "KIT50": {
+                "tr": 0.7776,
+                "val": 0.3618,
+                "test": 0.4034,
+                "rmse_sd": 0.964
+              },
+              "KIT40": {
+                "tr": 0.7954,
+                "val": 0.5929,
+                "test": 0.416,
+                "rmse_sd": 1.124
+              },
+              "KIT30": {
+                "tr": 0.8155,
+                "val": 0.5234,
+                "test": 0.4636,
+                "rmse_sd": 1.454
+              },
+              "KIT20": {
+                "tr": 0.786,
+                "val": -0.0133,
+                "test": 0.407,
+                "rmse_sd": 1.459
+              },
+              "KIT15": {
+                "tr": 0.7589,
+                "val": -0.1939,
+                "test": 0.192,
+                "rmse_sd": 1.447
+              },
+              "ERA30": {
+                "tr": 0.8225,
+                "val": 0.4699,
+                "test": 0.4563,
+                "rmse_sd": 1.486
+              },
+              "ERA50": {
+                "tr": 0.7937,
+                "val": 0.3324,
+                "test": 0.3355,
+                "rmse_sd": 1.08
+              },
+              "ERA70": {
+                "tr": 0.736,
+                "val": 0.0546,
+                "test": 0.4754,
+                "rmse_sd": 0.975
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2015_M3_neut",
+            "family": "QBO9",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_neut",
+            "time_s": 384.4,
+            "kit_tr": 0.7063,
+            "kit_val": -0.0302,
+            "kit_test": 0.1527,
+            "kit30_test": 0.0102,
+            "legs": {
+              "KIT70": {
+                "tr": 0.6549,
+                "val": 0.0138,
+                "test": 0.1861,
+                "rmse_sd": 1.204
+              },
+              "KIT50": {
+                "tr": 0.7184,
+                "val": 0.1416,
+                "test": 0.2498,
+                "rmse_sd": 1.046
+              },
+              "KIT40": {
+                "tr": 0.7154,
+                "val": 0.3569,
+                "test": 0.1452,
+                "rmse_sd": 1.101
+              },
+              "KIT30": {
+                "tr": 0.724,
+                "val": -0.0127,
+                "test": 0.0102,
+                "rmse_sd": 1.301
+              },
+              "KIT20": {
+                "tr": 0.7131,
+                "val": -0.3896,
+                "test": 0.0543,
+                "rmse_sd": 1.265
+              },
+              "KIT15": {
+                "tr": 0.7117,
+                "val": -0.2914,
+                "test": 0.2709,
+                "rmse_sd": 1.072
+              },
+              "ERA30": {
+                "tr": 0.7166,
+                "val": 0.0678,
+                "test": 0.0084,
+                "rmse_sd": 1.236
+              },
+              "ERA50": {
+                "tr": 0.7787,
+                "val": 0.1136,
+                "test": 0.2127,
+                "rmse_sd": 1.108
+              },
+              "ERA70": {
+                "tr": 0.7342,
+                "val": 0.0629,
+                "test": 0.1945,
+                "rmse_sd": 1.147
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2015_M3_imp",
+            "family": "QBO9",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M3_imp",
+            "time_s": 413.6,
+            "kit_tr": 0.7978,
+            "kit_val": 0.3172,
+            "kit_test": -0.1924,
+            "kit30_test": -0.2477,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7484,
+                "val": 0.323,
+                "test": -0.182,
+                "rmse_sd": 1.319
+              },
+              "KIT50": {
+                "tr": 0.8053,
+                "val": 0.2622,
+                "test": -0.0951,
+                "rmse_sd": 1.169
+              },
+              "KIT40": {
+                "tr": 0.8433,
+                "val": 0.1871,
+                "test": -0.0999,
+                "rmse_sd": 1.164
+              },
+              "KIT30": {
+                "tr": 0.8353,
+                "val": 0.2465,
+                "test": -0.2477,
+                "rmse_sd": 1.319
+              },
+              "KIT20": {
+                "tr": 0.7818,
+                "val": 0.4272,
+                "test": -0.2259,
+                "rmse_sd": 1.27
+              },
+              "KIT15": {
+                "tr": 0.7728,
+                "val": 0.457,
+                "test": -0.3038,
+                "rmse_sd": 1.224
+              },
+              "ERA30": {
+                "tr": 0.8442,
+                "val": 0.2651,
+                "test": -0.2993,
+                "rmse_sd": 1.338
+              },
+              "ERA50": {
+                "tr": 0.8223,
+                "val": 0.1959,
+                "test": -0.0773,
+                "rmse_sd": 1.245
+              },
+              "ERA70": {
+                "tr": 0.7156,
+                "val": 0.1944,
+                "test": -0.1078,
+                "rmse_sd": 1.354
+              }
+            }
+          },
+          {
+            "slug": "QBO9_2015_M4_imp",
+            "family": "QBO9",
+            "window": "2015-2025",
+            "te_s": 2015,
+            "te_e": 2025,
+            "va_s": 2010,
+            "va_e": 2015,
+            "cand": "M4_imp",
+            "time_s": 479.6,
+            "kit_tr": 0.8157,
+            "kit_val": 0.0327,
+            "kit_test": 0.0102,
+            "kit30_test": -0.0019,
+            "legs": {
+              "KIT70": {
+                "tr": 0.7892,
+                "val": 0.2413,
+                "test": 0.0479,
+                "rmse_sd": 1.182
+              },
+              "KIT50": {
+                "tr": 0.8491,
+                "val": 0.1803,
+                "test": -0.29,
+                "rmse_sd": 1.281
+              },
+              "KIT40": {
+                "tr": 0.8483,
+                "val": 0.011,
+                "test": -0.2946,
+                "rmse_sd": 1.392
+              },
+              "KIT30": {
+                "tr": 0.8374,
+                "val": -0.0052,
+                "test": -0.0019,
+                "rmse_sd": 1.339
+              },
+              "KIT20": {
+                "tr": 0.7946,
+                "val": -0.1064,
+                "test": 0.2427,
+                "rmse_sd": 1.075
+              },
+              "KIT15": {
+                "tr": 0.7756,
+                "val": -0.125,
+                "test": 0.3572,
+                "rmse_sd": 0.914
+              },
+              "ERA30": {
+                "tr": 0.8533,
+                "val": -0.0559,
+                "test": -0.1342,
+                "rmse_sd": 1.437
+              },
+              "ERA50": {
+                "tr": 0.8535,
+                "val": 0.134,
+                "test": -0.2496,
+                "rmse_sd": 1.381
+              },
+              "ERA70": {
+                "tr": 0.7662,
+                "val": 0.2538,
+                "test": -0.1963,
+                "rmse_sd": 1.224
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
