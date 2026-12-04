@@ -29,7 +29,7 @@ By defining a **Beltrami flow condition** where the fluid velocity field $\mathb
 | **Field Curl / Density** | Current Density $\mathbf{J} = \nabla \times \mathbf{B}$ | Vorticity Vector $\boldsymbol{\omega} = \nabla \times \mathbf{u}$ |
 | **Invariant Boundary** | Iso-Pressure Surface $p(\psi) = \text{const}$ | Potential Vorticity / Thermocline Surface $\Psi = \text{const}$ |
 | **Field Pitch / Winding** | Rotational Transform $\iota = \frac{d\psi_{\text{pol}}}{d\psi_{\text{tor}}}$ | Phase Winding Ratio $\iota = \frac{\omega_{\text{poloidal}}}{\omega_{\text{toroidal}}}$ |
-| **Conserved Quantity** | Magnetic Helicity $H_M = \int \mathbf{A} \cdot \mathbf{B} \, dV$ | Kinematic/Potential Helicity $H_K = \int \mathbf{u} \cdot \boldsymbol{\omega} \, dV$ |
+| **Conserved Quantity** | Magnetic Helicity $`H_M = \int \mathbf{A} \cdot \mathbf{B} \, dV`$ | Kinematic/Potential Helicity $`H_K = \int \mathbf{u} \cdot \boldsymbol{\omega} \, dV`$ |
 
 ---
 

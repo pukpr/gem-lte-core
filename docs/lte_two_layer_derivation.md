@@ -19,7 +19,7 @@ Worked numbers come from the Dec2026 champion fit `experiments/Dec2026/baltic_07
 
 With $t$ in decimal years:
 
-$$
+```math
 \boxed{\;
 \begin{aligned}
 f(t) &= \sum_{k} a_k \cos\!\big(\Theta_k(t)+\phi_k\big) \;-\; s\sum_k a_k\nu_k \sin\!\big(\Theta_k(t)+\phi_k\big)
@@ -36,9 +36,9 @@ y(t) &= \sum_{j} A_j \sin\!\big(2\pi m_j\tilde F(t)+\varphi_j\big) + k_0\tilde F
 \hat y(t) &= y(t) - r\,y(t-\tau),\qquad \tau = 12\text{ months}
 &&\text{delayed reflection (IR)}
 \end{aligned}\;}
-$$
+```
 
-The windings are $m = \{m_1,\dots,m_{NM}\}\cup\{m_{NM}\,h : h\in\texttt{harm}\}$. In the champion
+The windings are $`m = \{m_1,\dots,m_{NM}\}\cup\{m_{NM}\,h : h\in\texttt{harm}\}`$. In the champion
 fit, $m_{1..3} = (0.2114, -0.0493, -0.2009)$ and $\texttt{harm} = (2,3,4,6,10,15,8,24,20,19)$.
 
 Code parameter names: $\delta_A,\delta_B,m_0 =$ `delA`, `asym`, `delB`; $\epsilon,\mu =$ `ma`, `mp`;
@@ -63,7 +63,7 @@ $g' = g(\rho_2-\rho_1)/\rho_2$.
 
 **Equations.** Linearized, hydrostatic and Boussinesq:
 
-$$
+```math
 \begin{aligned}
 \partial_t\mathbf u_1 + f_c\,\hat z\times\mathbf u_1 &= -g\nabla\eta + \mathbf G(t,\mathbf x) \\
 \partial_t\mathbf u_2 + f_c\,\hat z\times\mathbf u_2 &= -g\nabla\eta - g'\nabla\xi + \mathbf G(t,\mathbf x)\\
@@ -71,29 +71,29 @@ $$
 \partial_t\xi + h_2\nabla\!\cdot\mathbf u_2 &= 0
 \end{aligned}
 \tag{1}
-$$
+```
 
 $\mathbf G$ is the external body force per unit mass. It is the same in both layers to leading order,
 and it has two parts.
 - **Tidal potential gradient:** $-\nabla V_{\rm tide}$.
 - **Euler force from length-of-day variations.** In a frame rotating at
   $\Omega(t)=\Omega_0+\delta\Omega(t)$, a parcel on the equator feels an extra zonal force
-  $-a\,\dot{\delta\Omega}$, where $a$ is Earth's radius. This force is uniform along the equator.
+  $`-a\,\dot{\delta\Omega}`$, where $a$ is Earth's radius. This force is uniform along the equator.
   The zonal tides that drive $\delta\Omega$ are the long-period lunar terms Mf, Mm, Mt and their
   nodal sidebands, which are what the POLY tiers parameterize. This is why the forcing is anchored
   to measured dLOD (`Calibrate_dLOD`, and the `REFINE_LAM` prior).
 
 ## 2. Vertical modes: barotropic and baroclinic
 
-Substitute $\mathbf u_\ell = \mathbf U\,\psi_\ell$ and $\eta,\xi\propto\psi$ into (1). This gives a
+Substitute $`\mathbf u_\ell = \mathbf U\,\psi_\ell`$ and $\eta,\xi\propto\psi$ into (1). This gives a
 2×2 eigenproblem whose eigenvalues are the gravity-wave speeds $c_n^2 = g h_n$:
 
-$$
+```math
 c^4 - gH\,c^2 + g\,g'\,h_1h_2\;=\;0
 \;\;\Longrightarrow\;\;
 c_0^2\simeq gH,\qquad c_1^2\simeq g'\frac{h_1h_2}{H}\quad (g'\ll g).
 \tag{2}
-$$
+```
 
 The two modes:
 - **Barotropic** ($n=0$): $\mathbf u_1\approx\mathbf u_2$, and the surface moves.
@@ -105,12 +105,12 @@ The two modes:
 Each mode satisfies the single-layer Laplace tidal equations (LTE) with its own equivalent depth
 $h_n = c_n^2/g$:
 
-$$
+```math
 \partial_t u_n - \beta y\, v_n = -g\,\partial_x\eta_n + G^{(n)}_x,\quad
 \partial_t v_n + \beta y\, u_n = -g\,\partial_y\eta_n + G^{(n)}_y,\quad
 \partial_t\eta_n + h_n\nabla\!\cdot\mathbf u_n = 0 .
 \tag{3}
-$$
+```
 
 **How the forcing projects onto the modes.** With a flat bottom, a depth-uniform $\mathbf G$
 projects almost entirely onto $n=0$. The baroclinic mode is therefore driven indirectly, through
@@ -129,7 +129,7 @@ depends on how stratified and shallow the thermocline is at the time.
 ## 3. Barotropic mode: quasi-static, so it tracks the forcing
 
 **Assumption A1 (scale separation).** The barotropic mode crosses the basin in
-$L/c_0 \sim 1.5\times10^7\,\mathrm{m}/200\,\mathrm{m\,s^{-1}} \approx 1$ day. That is far shorter
+$`L/c_0 \sim 1.5\times10^7\,\mathrm{m}/200\,\mathrm{m\,s^{-1}} \approx 1`$ day. That is far shorter
 than the periods of the zonal tides (9–27 days, and nodal terms of years). The barotropic mode is
 therefore in equilibrium with the forcing: $\mathbf u_0(t)\propto f(t)$, the instantaneous zonal
 tidal and Euler forcing.
@@ -152,9 +152,9 @@ shallowest and least stratified, and during the boreal-spring persistence barrie
 $\gamma$ is a comb of impulses, one per year at month $m_0$ plus a secondary impulse six months
 later:
 
-$$
+```math
 \gamma(t)=\sum_{n}\Big[\delta_A\,\delta(t-n-m_0/12)+\delta_B\,\delta\big(t-n-(m_0+6)/12\big)\Big].
-$$
+```
 
 This is `Impulse_Delta`. One consequence matters for everything downstream: the baroclinic mode
 sees the tide only once or twice a year, so every tidal line arrives at its aliased frequency. For
@@ -165,10 +165,10 @@ The baroclinic interface integrates what it receives. Projecting (3) onto the ba
 interior structure gives a single amplitude equation for the accumulated displacement $F$. It
 includes linear (Rayleigh) damping $\epsilon$ and bottom/interfacial Coulomb friction $\mu$:
 
-$$
+```math
 \dot F = f(t)\,\gamma(t) - \epsilon F - \mu\,\mathrm{sgn}F .
 \tag{5}
-$$
+```
 
 Discretized at the monthly step, (5) is exactly the `IIR` integrator:
 `y[i] = x[i] + (1-ma)·y[i-1] - copysign(mp, y[i-1])`. In the champion fit
@@ -176,7 +176,7 @@ $\epsilon\approx1.2\times10^{-5}$ per month. In other words, $F$ is very nearly 
 retains forcing history over the whole record. This is why the code calls it a manifold: it is the
 slow coordinate along which the basin is pushed.
 
-## 5. Basin standing modes and the $\sin(k\,F)$ response
+## 5. Basin standing modes and the $`\sin(k\,F)`$ response
 
 This is the step that makes the model nonlinear in $F$. It follows the closed-form solution in
 *Mathematical Geoenergy*, Chapter 12, Part 1 (`pukpr/gem/tex/GEM_Chap12.tex`, eqs. 12-1 to 12-14).
@@ -188,21 +188,21 @@ At $\varphi\to0$ the small-angle approximation removes the Coriolis terms, $2\Om
 Take $\partial_t$ of the continuity equation and substitute both momentum equations. This turns (3)
 into a forced wave equation in longitude $\lambda$ and latitude $\varphi$:
 
-$$
+```math
 a^2\,\partial_t^2\zeta_n - c_n^2\big(\partial_\lambda^2+\partial_\varphi^2\big)\zeta_n
 = \tfrac{c_n^2}{g}\,\big(\partial_\lambda^2+\partial_\varphi^2\big)U .
 \tag{6}
-$$
+```
 
 The basin enters through the longitude. A closed basin of angular width $\Delta\lambda$ separates
-as $\zeta_n=\sum_s X_s(\lambda)\,Z_{n,s}(\varphi,t)$. The $X_s$ are its zonal standing waves:
+as $`\zeta_n=\sum_s X_s(\lambda)\,Z_{n,s}(\varphi,t)`$. The $X_s$ are its zonal standing waves:
 $X_s''=-s^2X_s$ with $s=\pi\nu/\Delta\lambda$ for $\nu=1,2,\dots$; this is the chapter's $SW(s)$.
 Each pair $(n,s)$ then has a meridional equation of Sturm–Liouville form,
 
-$$
+```math
 \partial_\varphi^2 Z + A_{n,s}\,Z = 0 .
 \tag{7}
-$$
+```
 
 The separation constant $A_{n,s}$ combines the zonal wavenumber $s$ with the mode's equivalent depth.
 **For a given forcing, $A$ scales as $1/c_n^2$**, because $c_n^2$ multiplies the spatial operator
@@ -216,23 +216,23 @@ counterpart of the meridional excursions seen in tropical instability waves. A s
 fixed relative to the moving fluid therefore samples $Z$ at $\varphi(t)$. Under the chain rule
 $\partial_\varphi=\dot\varphi^{-1}\partial_t$, equation (7) becomes the chapter's 12-12:
 
-$$
+```math
 A\,\zeta(t)+\frac{1}{\dot\varphi}\frac{d}{dt}\!\left(\frac{\dot\zeta}{\dot\varphi}\right)=0
 \quad\Longleftrightarrow\quad
 \dot\varphi\,\ddot\zeta-\ddot\varphi\,\dot\zeta+A\,\dot\varphi^{3}\zeta=0 .
 \tag{8}
-$$
+```
 
 The solution is
 
-$$
+```math
 \zeta(t)=\sin\!\big(\sqrt{A}\,\varphi(t)+\theta_0\big).
 \tag{9}
-$$
+```
 
 Substituting (9) into the right-hand form of (8) shows that it holds **for any differentiable
-$\varphi(t)$**. With $\dot\zeta=\sqrt A\,\dot\varphi\cos$ and
-$\ddot\zeta=\sqrt A\,\ddot\varphi\cos-A\dot\varphi^2\sin$:
+$\varphi(t)$**. With $`\dot\zeta=\sqrt A\,\dot\varphi\cos`$ and
+$`\ddot\zeta=\sqrt A\,\ddot\varphi\cos-A\dot\varphi^2\sin`$:
 - the $\ddot\varphi$ terms cancel,
 - and the $A\dot\varphi^3$ terms cancel.
 
@@ -245,11 +245,11 @@ The chapter chose a zero-mean periodic wiggle, $\varphi=\sum_i k_i\sin\omega_i t
 current model sets $\varphi\propto F(t)$, the gated, integrated forcing of section 4. Then (9),
 summed over the separated modes and read at station $\mathbf x_0$, gives
 
-$$
+```math
 \zeta(\mathbf x_0,t)=\sum_{n,s} X_s(\lambda_0)\,\hat Z_{n,s}\,
 \sin\!\big(\underbrace{\sqrt{A_{n,s}}\,\kappa_0}_{2\pi m_j}F(t)+\theta_{n,s}\big).
 \tag{10}
-$$
+```
 
 $\kappa_0$ converts units of $F$ to radians of latitude. Equation (10) is the LTE response term
 $\sum_j A_j\sin(2\pi m_jF+\varphi_j)$. Four properties follow.
@@ -261,7 +261,7 @@ $\sum_j A_j\sin(2\pi m_jF+\varphi_j)$. Four properties follow.
   Fourier series of one curve $g(\theta)$ (`WINDING_HARMONICS_DERIVATION.md` §5–7).
 - **The two-layer split falls out.** Since $\sqrt{A}\propto 1/c_n$, the same $F$ winds the
   baroclinic mode about $c_0/c_1\sim10^2$ times faster than the barotropic one. The barotropic
-  family therefore has $\sqrt{A}\,\kappa_0F\ll1$, so $\sin\approx$ its argument, and it appears as
+  family therefore has $`\sqrt{A}\,\kappa_0F\ll1`$, so $\sin\approx$ its argument, and it appears as
   the linear $k_0F$ column. The fitted sine windings are baroclinic.
 - **The amplitude and phase depend on the station; the windings do not.** $A_j$ carries
   $X_s(\lambda_0)$, and the phase carries $\theta_{n,s}$ and the station's position. This is why a
@@ -333,12 +333,12 @@ At finite amplitude the conversion (4) depends on the mode's current phase: a de
 the east boundary converts differently from a shallow one. The displacement rate therefore picks up
 a periodic dependence on that phase:
 
-$$
+```math
 \dot\varphi = \kappa_0\dot F\,\big[1 + \alpha\, \Pi'(\kappa \varphi)\big]
 \;\Rightarrow\;
 \tilde F = F + a\sin 2\pi\kappa F + b\cos 2\pi\kappa F + (\text{2nd harmonic}) .
 \tag{11}
-$$
+```
 
 (11) is `Apply_Bessel`, with $\kappa$ = `besk` ≈ 0.2006 in the champion fit, close to the base
 winding $m_1=0.2114$. Substituting $\tilde F$ into (10) and expanding with Jacobi–Anger,
@@ -358,10 +358,10 @@ $L\approx1.5\times10^7$ m and $c_1\approx2.5$ m/s, the Kelvin leg takes about 2 
 $\ell=1$ Rossby leg about 7. The total is 9–12 months, which the code sets to one year (`IR_LAG`,
 default 12). This is the delayed-oscillator term:
 
-$$
+```math
 \hat y(t)=y(t)-r\,y(t-\tau).
 \tag{12}
-$$
+```
 
 The code can fit (12) in two ways.
 - **Compensated (default).** The data are pre-whitened as $D + rD(t-\tau)$, an approximation to
@@ -402,13 +402,13 @@ regression columns. `Regression_Factors` solves for them by least squares, with 
 | Separated eigenvalues $(n,s)$; $\sqrt A\propto1/c_n$ | — | `NM` free windings plus harmonics; $k_0F$ as the $m\to0$ limit | `NM`, `harm`, column 2 |
 | Station position in the basin | — | per-leg $A_j,\varphi_j$ | `LEGS`, `LEG_WINDINGS` |
 | Conversion depending on the pattern's phase | finite amplitude | $\tilde F$, eq. (11) | `Apply_Bessel` (`impA`, `impB`, `besk`, `offs`, `bg`) |
-| Western-boundary reflection with delay | delayed oscillator | $y - r\,y(t-\tau)$ | `IR`, `IR_LAG`, `IR_SIDE`, `UNCOMPENSATED` |
+| Western-boundary reflection with delay | delayed oscillator | $`y - r\,y(t-\tau)`$ | `IR`, `IR_LAG`, `IR_SIDE`, `UNCOMPENSATED` |
 | Direct seasonal forcing and secular drift | — | annual, semiannual, trend, accel | regression columns |
 
 A1 and A2 are scale and seasonality assumptions that can be checked against ocean data; for
 example, the ORAS5 20 °C isotherm depth tests in `docs/enso_subsurface_d20.py`.
 
-The $\sin(\sqrt A\,F)$ form is derived (Chapter 12), and it solves (8) exactly for any
+The $`\sin(\sqrt A\,F)`$ form is derived (Chapter 12), and it solves (8) exactly for any
 differentiable $F$. The approximation is A3: the adiabatic, small-angle reduction that leads to (8).
 A3 holds when $F$ is gradual, which the fitted arch is. It predicts that the two limbs of the arch,
 folded on the same $\theta$, give the same $g(\theta)$ (§5d).
