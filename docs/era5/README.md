@@ -31,6 +31,7 @@ reproduce them (table below). The 1987b–1988 downloads stalled in the CDS queu
 | `qbo_gate_model.py` | equinox sample-and-hold of the draconic factor (Meeus ephemeris): does it produce the observed column-wide QBO timing gate? mixed-gating fit + lunar-phase control |
 | `qbo_spectral_fit.py` | QBO model (equinox-impulsed draconic → leaky integrator → sin(kL+d) → response) fitted ONLY to the amplitude spectrum; time domain generated for visual comparison |
 | `seam_test.py` | jumps by UTC hour and lunar M2 amplitude by UTC hour (assimilation-window test) → `seam_test.png/.json` |
+| `wind_ringing_sidebands.py` | comprehensive 1999–2016 atmospheric wind ringing & diurnal/semidiurnal sideband anatomy (`sp`, `u70–u10`, `v70–v10`: seasonal `±h/±2h`, QBO `±q`, lunar `M2/N2/O1`, `±MSf` seam comb) → `wind_ringing_sidebands.json`, `wind_ringing_spectra.png`, `wind_diurnal_semidiurnal_sidebands.png` |
 
 Method: cos(lat)-weighted 20S–20N mean p(t, lon). Its wavenumber-1 coefficient is c(t) = ⟨p e^{-i lon}⟩.
 The time FFT of the complex c(t) separates eastward waves (negative numpy frequency) from westward ones; a synthetic test
@@ -428,3 +429,37 @@ Meridional wind v:
 Fixed 2026-10-26: the lunar perigee rate was entered as 1/8847 d⁻¹ instead of 1/3232.6 d⁻¹ (8.85 yr). That moved Mm,
 Q1, N2 and L2 by ~1–2 Rayleigh bins (N2 SNR 6.3 → 7.0, Q1 4.8 → 3.4 after the fix); Mf, MSf, M2, O1 and K1 do not
 depend on it.
+
+---
+
+## Ringing of Atmospheric Winds & Diurnal/Semidiurnal Sideband Anatomy (`wind_ringing_sidebands.py`, 2026-12-03)
+
+Extending the surface-pressure sideband and ringing audit to all **18 years (`1999–2016`, `157,788` hourly steps)** of tropical (`20°S–20°N`) ERA5 stratospheric zonal (`u70, u50, u30, u10`) and meridional (`v70, v50, v30, v10`) winds separates **four distinct physical vs. artifactual regimes** across altitude:
+
+### 1. Vertical Structure of Atmospheric "Ringing" Modes (`wind_ringing_spectra.png`)
+- **Surface-trapped Lamb & Kelvin modes weaken aloft**: In `sp` (`k=1 E`), the `32.4 h` Kelvin mode (`53.5×` background) and `9.4 h` Lamb/gravity mode are razor-sharp. In `u70–u10`, the barotropic `9.4 h` Lamb mode vanishes and the `33 h` Kelvin peak broadens into the stratospheric Kelvin continuum (`0.3–0.8 cpd`, ~3–8 d).
+- **Stratospheric Mixed Rossby–Gravity (MRG / Yanai) ringing dominates `v` aloft**: While `sp` (`k=1 W`) exhibits the classical `4.84 d` Rossby normal mode (`5.2×`), meridional winds `v70 → v10` develop a broad, high-energy **MRG / Yanai ringing band at `0.28–0.40 cpd` (`2.5–3.6 d`)** that grows by >2 orders of magnitude from `70` to `10 hPa` right beside the diurnal `S1` spike.
+
+![Ringing of Atmospheric Winds Spectra](wind_ringing_spectra.png)
+
+### 2. Diurnal (`S1`, `k=1 W`) & Semidiurnal (`S2`, `k=2 W`) Sideband Anatomy (`wind_diurnal_semidiurnal_sidebands.png`)
+
+| Field | `S1` | `P1` / `K1` | `S1-2h` / `S1+2h` | **`S1-q` / `S1+q`** | `S2` | `T2` / `R2` / `K2` | **`S2-q` / `S2+q`** | **`M2` / `N2`** | **`M2-q` / `M2+q`** | `M2/S2` | `N2/M2` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `sp` | 721.5 | 33.0 / 8.2 | 18.3 / 37.2 | 5.0 / 0.8 | 584.6 | 39.0 / 9.6 / 34.0 | 2.5 / 3.5 | 55.3 / 13.4 | 0.5 / 1.2 | 0.050 | 0.156 |
+| `u70` | 118.2 | 15.7 / 11.4 | 19.6 / 4.1 | **13.8** / 4.9 | 264.7 | 14.9 / 8.4 / 18.0 | **6.5 / 6.7** | 28.0 / 7.3 | 0.9 / 1.5 | 0.067 | 0.193 |
+| `u50` | 83.5 | 11.7 / 8.7 | 25.1 / 5.5 | **16.5 / 10.0** | 307.3 | 22.2 / 5.6 / 13.8 | **7.9 / 13.1** | 45.0 / 7.1 | **3.6 / 3.2** | 0.075 | 0.170 |
+| `u30` | 79.4 | 11.9 / 5.9 | 13.3 / 3.6 | **6.7 / 12.9** | 259.9 | 24.7 / 5.0 / 13.3 | **13.2 / 12.0** | 62.0 / 11.7 | **4.8 / 3.6** | 0.088 | 0.199 |
+| `u10` | 89.6 | 7.3 / 0.9 | 22.4 / 5.4 | **14.8 / 5.1** | 214.5 | 29.8 / 8.0 / 12.6 | **11.4 / 11.7** | **66.1 / 16.5** | **4.9 / 4.6** | **0.132** | **0.207** |
+| `v70` | 23.5 | **49.5 / 33.9** | 7.1 / 1.8 | 3.5 / 3.6 | 19.1 | 11.1 / 14.2 / 3.8 | 1.3 / 1.4 | 1.5 / 1.4 | 0.4 / 0.6 | 0.073 | — |
+| `v50` | 13.6 | **76.6 / 52.3** | 7.5 / 3.8 | 5.1 / 5.3 | 27.0 | 16.4 / 22.4 / 3.5 | 1.9 / 2.2 | 0.8 / 0.2 | 0.6 / 1.6 | 0.019 | — |
+| `v30` | 4.6 | **50.9 / 43.8** | 0.2 / 3.9 | **6.5** / 1.3 | 29.7 | **31.9 / 25.8** / 5.8 | 1.6 / 1.7 | 3.4 / 1.6 | 0.2 / 1.1 | 0.070 | — |
+| `v10` | 31.4 | **49.9 / 39.8** | 1.9 / 4.6 | 3.3 / 5.2 | 22.9 | **40.5 / 26.9** / 7.2 | 1.4 / 0.6 | **6.9** / 1.4 | 0.5 / 0.9 | 0.160 | 0.147 |
+
+*(Values are amplitude/noise SNR from joint LS over 1999–2016; `q = 0.4219 cpy = 1/2.370 yr` is the QBO/draconic carrier.)*
+
+- **Direct QBO Sideband Modulation (`±q`) of Diurnal, Semidiurnal, and Lunar Wind Tides**: Absent at the surface (`sp`: `S2 ± q = 2.5–3.5×`, `M2 ± q = 0.5–1.2×`), QBO sidebands surge throughout the QBO stratosphere: **`S1 ± q` reaches `13.8–16.5×`** (and flips upper/lower dominance across altitude `u50: 16.5/10.0 → u30: 6.7/12.9 → u10: 14.8/5.1`, mirroring the `2 ± q` descent-interferometer flip in `qbo_sideband_descent.py`), **`S2 ± q` reaches `11.4–13.2×`**, and even the **lunar `M2` wind tide develops symmetric `M2 ± q` sidebands rising monotonically to `4.9× / 4.6×` at `10 hPa`**.
+- **Genuine Upward-Propagating Lunar Wind Tides (`M2` & `N2`) vs. Vanishing 4D-Var Seam Comb**: In `u` (`k=2 W`), `M2/S2` grows **2.6×** from `0.050` at `sp` to **`0.132` at `u10`** (`SNR = 66.1×`), and lunar-perigee `N2` grows to **`16.5×` at `u10`** with `N2/M2 = 0.17–0.21` matching the exact gravitational equilibrium (`0.191`). Simultaneously, the eastward `k=1` even-harmonic `S_{2n} ± MSf` 4D-Var seam comb (`MS4 = 17.6×`, `S6-MSf = 13.7×` in `sp`) **collapses to noise (`≤ 2.0×`) at every wind level `70–10 hPa`**, and the per-UTC-hour `M2` amplitude at `10 hPa` shows **no sharp `09|10` or `21|22` UTC sawtooth reset** (`0.90–1.15×`).
+- **Seasonal Sideband Dominance in Stratospheric Winds**: Meridional diurnal wind `v30` is dominated `10:1` by its seasonal sidebands (`P1 = 50.9×`, `K1 = 43.8×` vs. `S1 = 4.6×`), and `v10` semidiurnal `T2` (`40.5×`) & `R2` (`26.9×`) exceed `S2` (`22.9×`), reflecting solstice-peaking cross-equatorial tidal flow. In zonal wind `u`, the lower semiannual diurnal sideband `S1 − 2h` (`13.3–25.1×`) is `3–5×` larger than `S1 + 2h` (`3.6–5.5×`).
+
+![Diurnal and Semidiurnal Sideband Anatomy in ERA5 Winds](wind_diurnal_semidiurnal_sidebands.png)
