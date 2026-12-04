@@ -1,0 +1,147 @@
+{
+  "wwv_validation_1980_2023": {
+    "WWV_Tilt (East - West Slosh)": {
+      "r_lag0": 0.4629,
+      "r_best": 0.4695,
+      "obs_leads_months": -1
+    },
+    "WWV_East (155W - 80W)": {
+      "r_lag0": 0.6965,
+      "r_best": 0.7136,
+      "obs_leads_months": 1
+    },
+    "WWV_West (120E - 155W)": {
+      "r_lag0": -0.4436,
+      "r_best": 0.1358,
+      "obs_leads_months": 9
+    },
+    "WWV_Total (120E - 80W)": {
+      "r_lag0": 0.0856,
+      "r_best": 0.4917,
+      "obs_leads_months": 7
+    }
+  },
+  "tao_moorings_0N": [
+    {
+      "lon": 137.0,
+      "label": "137\u00b0E",
+      "n_months": 134,
+      "mean_tao_m": 180.7,
+      "mean_model_m": 174.4,
+      "std_tao_m": 18.7,
+      "std_model_m": 10.8,
+      "r_anom": -0.229,
+      "rmse_anom_m": 23.7
+    },
+    {
+      "lon": 147.0,
+      "label": "147\u00b0E",
+      "n_months": 243,
+      "mean_tao_m": 180.6,
+      "mean_model_m": 166.9,
+      "std_tao_m": 17.9,
+      "std_model_m": 12.0,
+      "r_anom": -0.2851,
+      "rmse_anom_m": 24.2
+    },
+    {
+      "lon": 156.0,
+      "label": "156\u00b0E",
+      "n_months": 334,
+      "mean_tao_m": 172.0,
+      "mean_model_m": 159.8,
+      "std_tao_m": 17.6,
+      "std_model_m": 11.7,
+      "r_anom": -0.4458,
+      "rmse_anom_m": 25.2
+    },
+    {
+      "lon": 165.0,
+      "label": "165\u00b0E",
+      "n_months": 354,
+      "mean_tao_m": 168.4,
+      "mean_model_m": 152.4,
+      "std_tao_m": 17.6,
+      "std_model_m": 11.9,
+      "r_anom": -0.4857,
+      "rmse_anom_m": 25.6
+    },
+    {
+      "lon": 180.0,
+      "label": "180\u00b0",
+      "n_months": 286,
+      "mean_tao_m": 165.5,
+      "mean_model_m": 139.7,
+      "std_tao_m": 15.8,
+      "std_model_m": 12.2,
+      "r_anom": -0.3096,
+      "rmse_anom_m": 22.8
+    },
+    {
+      "lon": 190.0,
+      "label": "170\u00b0W",
+      "n_months": 325,
+      "mean_tao_m": 156.5,
+      "mean_model_m": 130.9,
+      "std_tao_m": 15.6,
+      "std_model_m": 13.0,
+      "r_anom": -0.0632,
+      "rmse_anom_m": 20.9
+    },
+    {
+      "lon": 205.0,
+      "label": "155\u00b0W",
+      "n_months": 323,
+      "mean_tao_m": 135.6,
+      "mean_model_m": 117.4,
+      "std_tao_m": 19.1,
+      "std_model_m": 14.8,
+      "r_anom": 0.3442,
+      "rmse_anom_m": 19.8
+    },
+    {
+      "lon": 220.0,
+      "label": "140\u00b0W",
+      "n_months": 399,
+      "mean_tao_m": 105.4,
+      "mean_model_m": 103.5,
+      "std_tao_m": 21.7,
+      "std_model_m": 15.4,
+      "r_anom": 0.4933,
+      "rmse_anom_m": 19.5
+    },
+    {
+      "lon": 235.0,
+      "label": "125\u00b0W",
+      "n_months": 311,
+      "mean_tao_m": 72.6,
+      "mean_model_m": 89.2,
+      "std_tao_m": 24.4,
+      "std_model_m": 16.1,
+      "r_anom": 0.6355,
+      "rmse_anom_m": 18.8
+    },
+    {
+      "lon": 250.0,
+      "label": "110\u00b0W",
+      "n_months": 399,
+      "mean_tao_m": 50.7,
+      "mean_model_m": 74.7,
+      "std_tao_m": 23.2,
+      "std_model_m": 15.9,
+      "r_anom": 0.6385,
+      "rmse_anom_m": 17.9
+    },
+    {
+      "lon": 265.0,
+      "label": "95\u00b0W",
+      "n_months": 229,
+      "mean_tao_m": 40.7,
+      "mean_model_m": 60.0,
+      "std_tao_m": 24.0,
+      "std_model_m": 16.7,
+      "r_anom": 0.6861,
+      "rmse_anom_m": 17.5
+    }
+  ]
+}

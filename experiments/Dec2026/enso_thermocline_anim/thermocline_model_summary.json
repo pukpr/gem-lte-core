@@ -1,0 +1,76 @@
+{
+  "model_source": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/det_bridge_multi/pac5_iode_rolling10_tvt/PAC5_IODE_1880_polish",
+  "gamma_rad_per_basin": 1.5,
+  "alpha_h_m_per_C": 30.0,
+  "n_winding_modes": 27,
+  "span_years": [
+    1950.0,
+    2023.0
+  ],
+  "fps": 24,
+  "duration_seconds": 73.0,
+  "corr_vs_lte_model_1950_2023": {
+    "NINO4": 0.7957,
+    "NINO3.4": 0.8539,
+    "NINO3": 0.8672,
+    "NINO1+2": 0.8758
+  },
+  "corr_vs_obs_1950_2023": {
+    "NINO4": 0.6478,
+    "NINO3.4": 0.7454,
+    "NINO3": 0.7254,
+    "NINO1+2": 0.623
+  },
+  "top_modes_by_spatial_amp": [
+    {
+      "k_winding": 0.8453,
+      "kappa_spatial_rad": 1.2679,
+      "spatial_amp": 0.5094
+    },
+    {
+      "k_winding": 0.4184,
+      "kappa_spatial_rad": 0.6276,
+      "spatial_amp": 0.4638
+    },
+    {
+      "k_winding": 0.2908,
+      "kappa_spatial_rad": 0.4362,
+      "spatial_amp": 0.3338
+    },
+    {
+      "k_winding": 1.8159,
+      "kappa_spatial_rad": 2.7239,
+      "spatial_amp": 0.2837
+    },
+    {
+      "k_winding": 3.3515,
+      "kappa_spatial_rad": 5.0273,
+      "spatial_amp": 0.2767
+    },
+    {
+      "k_winding": 1.2553,
+      "kappa_spatial_rad": 1.8829,
+      "spatial_amp": 0.2419
+    },
+    {
+      "k_winding": 1.6762,
+      "kappa_spatial_rad": 2.5143,
+      "spatial_amp": 0.2253
+    },
+    {
+      "k_winding": 2.2335,
+      "kappa_spatial_rad": 3.3503,
+      "spatial_amp": 0.1986
+    },
+    {
+      "k_winding": 0.9763,
+      "kappa_spatial_rad": 1.4645,
+      "spatial_amp": 0.1531
+    },
+    {
+      "k_winding": 1.1168,
+      "kappa_spatial_rad": 1.6752,
+      "spatial_amp": 0.151
+    }
+  ]
+}
