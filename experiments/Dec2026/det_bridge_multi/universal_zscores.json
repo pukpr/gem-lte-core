@@ -1,0 +1,463 @@
+{
+  "master_index_1d": [
+    {
+      "label": "QBO9 (30 hPa)",
+      "span": "1955\u20132025",
+      "n_months": 840,
+      "r_raw": 0.182,
+      "pearson_dt": {
+        "obs": 0.188,
+        "null_mean": 0.0018,
+        "null_sd": 0.1568,
+        "z": 1.19,
+        "p": 0.1294
+      },
+      "dtw_w2": {
+        "obs": 0.4621,
+        "null_mean": 0.3369,
+        "null_sd": 0.1467,
+        "z": 0.85,
+        "p": 0.2438
+      },
+      "phoneme_w2": {
+        "obs": 0.2352,
+        "null_mean": 0.15,
+        "null_sd": 0.091,
+        "z": 0.94,
+        "p": 0.2139
+      },
+      "gabor_coh": {
+        "obs": 0.1386,
+        "null_mean": 0.0011,
+        "null_sd": 0.1201,
+        "z": 1.15,
+        "p": 0.1343
+      }
+    },
+    {
+      "label": "ENSO NINO3.4 (PAC5+IODE)",
+      "span": "1880\u20132020",
+      "n_months": 1680,
+      "r_raw": 0.3386,
+      "pearson_dt": {
+        "obs": 0.2848,
+        "null_mean": -0.0074,
+        "null_sd": 0.0692,
+        "z": 4.22,
+        "p": 0.005
+      },
+      "dtw_w2": {
+        "obs": 0.5076,
+        "null_mean": 0.2619,
+        "null_sd": 0.0685,
+        "z": 3.59,
+        "p": 0.005
+      },
+      "phoneme_w2": {
+        "obs": 0.222,
+        "null_mean": 0.0947,
+        "null_sd": 0.04,
+        "z": 3.18,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.1496,
+        "null_mean": -0.0039,
+        "null_sd": 0.052,
+        "z": 2.95,
+        "p": 0.01
+      }
+    },
+    {
+      "label": "ENSO NINO4 (PAC5+IODE)",
+      "span": "1880\u20132020",
+      "n_months": 1680,
+      "r_raw": 0.3736,
+      "pearson_dt": {
+        "obs": 0.3333,
+        "null_mean": -0.0017,
+        "null_sd": 0.0698,
+        "z": 4.8,
+        "p": 0.005
+      },
+      "dtw_w2": {
+        "obs": 0.532,
+        "null_mean": 0.2544,
+        "null_sd": 0.0688,
+        "z": 4.03,
+        "p": 0.005
+      },
+      "phoneme_w2": {
+        "obs": 0.2396,
+        "null_mean": 0.0832,
+        "null_sd": 0.0397,
+        "z": 3.94,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.1482,
+        "null_mean": -0.0017,
+        "null_sd": 0.0523,
+        "z": 2.87,
+        "p": 0.01
+      }
+    },
+    {
+      "label": "AMO (AMO+TNA2, detrended)",
+      "span": "1880\u20132020",
+      "n_months": 1675,
+      "r_raw": 0.0709,
+      "pearson_dt": {
+        "obs": 0.0665,
+        "null_mean": 0.0017,
+        "null_sd": 0.1535,
+        "z": 0.42,
+        "p": 0.3781
+      },
+      "dtw_w2": {
+        "obs": 0.3094,
+        "null_mean": 0.2627,
+        "null_sd": 0.1484,
+        "z": 0.31,
+        "p": 0.408
+      },
+      "phoneme_w2": {
+        "obs": 0.0743,
+        "null_mean": 0.0684,
+        "null_sd": 0.0928,
+        "z": 0.06,
+        "p": 0.4577
+      },
+      "gabor_coh": {
+        "obs": 0.0753,
+        "null_mean": -0.0004,
+        "null_sd": 0.0528,
+        "z": 1.43,
+        "p": 0.0597
+      }
+    },
+    {
+      "label": "NAO (NAO6 Family)",
+      "span": "1880\u20132020",
+      "n_months": 1672,
+      "r_raw": 0.3135,
+      "pearson_dt": {
+        "obs": 0.3138,
+        "null_mean": 0.0048,
+        "null_sd": 0.0822,
+        "z": 3.76,
+        "p": 0.005
+      },
+      "dtw_w2": {
+        "obs": 0.4851,
+        "null_mean": 0.2303,
+        "null_sd": 0.0812,
+        "z": 3.14,
+        "p": 0.01
+      },
+      "phoneme_w2": {
+        "obs": 0.2741,
+        "null_mean": 0.0839,
+        "null_sd": 0.0484,
+        "z": 3.93,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.2167,
+        "null_mean": -0.0011,
+        "null_sd": 0.0538,
+        "z": 4.05,
+        "p": 0.005
+      }
+    },
+    {
+      "label": "Baltic MSL (BAL4 Modest)",
+      "span": "1880\u20132020",
+      "n_months": 1679,
+      "r_raw": 0.1374,
+      "pearson_dt": {
+        "obs": 0.1477,
+        "null_mean": -0.0045,
+        "null_sd": 0.0537,
+        "z": 2.84,
+        "p": 0.005
+      },
+      "dtw_w2": {
+        "obs": 0.3868,
+        "null_mean": 0.3322,
+        "null_sd": 0.0507,
+        "z": 1.08,
+        "p": 0.1542
+      },
+      "phoneme_w2": {
+        "obs": 0.3203,
+        "null_mean": 0.1423,
+        "null_sd": 0.0298,
+        "z": 5.97,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.1179,
+        "null_mean": -0.0028,
+        "null_sd": 0.05,
+        "z": 2.42,
+        "p": 0.0199
+      }
+    },
+    {
+      "label": "Baltic MSL (BAL2+KaplanSST)",
+      "span": "1880\u20132020",
+      "n_months": 1679,
+      "r_raw": 0.0945,
+      "pearson_dt": {
+        "obs": 0.0964,
+        "null_mean": 0.0013,
+        "null_sd": 0.0556,
+        "z": 1.71,
+        "p": 0.0498
+      },
+      "dtw_w2": {
+        "obs": 0.4539,
+        "null_mean": 0.3735,
+        "null_sd": 0.0509,
+        "z": 1.58,
+        "p": 0.0647
+      },
+      "phoneme_w2": {
+        "obs": 0.2592,
+        "null_mean": 0.1589,
+        "null_sd": 0.0313,
+        "z": 3.2,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.0789,
+        "null_mean": 0.0014,
+        "null_sd": 0.0607,
+        "z": 1.28,
+        "p": 0.1194
+      }
+    },
+    {
+      "label": "AO (1leg)",
+      "span": "1960\u20132020",
+      "n_months": 720,
+      "r_raw": 0.0557,
+      "pearson_dt": {
+        "obs": 0.0379,
+        "null_mean": -0.0004,
+        "null_sd": 0.0426,
+        "z": 0.9,
+        "p": 0.1692
+      },
+      "dtw_w2": {
+        "obs": 0.4775,
+        "null_mean": 0.4497,
+        "null_sd": 0.0359,
+        "z": 0.77,
+        "p": 0.2189
+      },
+      "phoneme_w2": {
+        "obs": 0.2272,
+        "null_mean": 0.1785,
+        "null_sd": 0.0305,
+        "z": 1.6,
+        "p": 0.0498
+      },
+      "gabor_coh": {
+        "obs": 0.0908,
+        "null_mean": -0.0018,
+        "null_sd": 0.0545,
+        "z": 1.7,
+        "p": 0.0498
+      }
+    },
+    {
+      "label": "PNA (2leg)",
+      "span": "1960\u20132020",
+      "n_months": 718,
+      "r_raw": 0.0958,
+      "pearson_dt": {
+        "obs": 0.1279,
+        "null_mean": 0.001,
+        "null_sd": 0.0501,
+        "z": 2.53,
+        "p": 0.005
+      },
+      "dtw_w2": {
+        "obs": 0.4626,
+        "null_mean": 0.4436,
+        "null_sd": 0.0415,
+        "z": 0.46,
+        "p": 0.3134
+      },
+      "phoneme_w2": {
+        "obs": 0.2539,
+        "null_mean": 0.1547,
+        "null_sd": 0.0359,
+        "z": 2.76,
+        "p": 0.0199
+      },
+      "gabor_coh": {
+        "obs": 0.0796,
+        "null_mean": -0.0008,
+        "null_sd": 0.0732,
+        "z": 1.1,
+        "p": 0.1443
+      }
+    },
+    {
+      "label": "SAM (2leg)",
+      "span": "1960\u20132020",
+      "n_months": 718,
+      "r_raw": 0.154,
+      "pearson_dt": {
+        "obs": 0.0982,
+        "null_mean": 0.0006,
+        "null_sd": 0.0448,
+        "z": 2.18,
+        "p": 0.0149
+      },
+      "dtw_w2": {
+        "obs": 0.5028,
+        "null_mean": 0.4537,
+        "null_sd": 0.0374,
+        "z": 1.31,
+        "p": 0.1194
+      },
+      "phoneme_w2": {
+        "obs": 0.2527,
+        "null_mean": 0.1601,
+        "null_sd": 0.0348,
+        "z": 2.67,
+        "p": 0.005
+      },
+      "gabor_coh": {
+        "obs": 0.0575,
+        "null_mean": 0.0048,
+        "null_sd": 0.0606,
+        "z": 0.87,
+        "p": 0.1791
+      }
+    }
+  ],
+  "thermocline_2d": {
+    "Standard 4-NINO": {
+      "n_buoy_months": 3337,
+      "n_wwv_months": 516,
+      "tao_2d_matrix": {
+        "obs": 0.236,
+        "null_mean": 0.0029,
+        "null_sd": 0.0895,
+        "z": 2.6,
+        "p": 0.005
+      },
+      "wwv_tilt_r": {
+        "obs": 0.4629,
+        "null_mean": -0.0052,
+        "null_sd": 0.1076,
+        "z": 4.35,
+        "p": 0.005
+      },
+      "wwv_tilt_dtw2": {
+        "obs": 0.6639,
+        "null_mean": 0.2934,
+        "null_sd": 0.102,
+        "z": 3.63,
+        "p": 0.005
+      },
+      "wwv_west_r": {
+        "obs": -0.4436,
+        "null_mean": 0.0249,
+        "null_sd": 0.1901,
+        "z": -2.46,
+        "p": 1.0
+      },
+      "wwv_east_r": {
+        "obs": 0.6965,
+        "null_mean": 0.0016,
+        "null_sd": 0.167,
+        "z": 4.16,
+        "p": 0.005
+      }
+    },
+    "IODE Hinge": {
+      "n_buoy_months": 3291,
+      "n_wwv_months": 504,
+      "tao_2d_matrix": {
+        "obs": 0.4436,
+        "null_mean": -0.0084,
+        "null_sd": 0.0873,
+        "z": 5.18,
+        "p": 0.005
+      },
+      "wwv_tilt_r": {
+        "obs": 0.6849,
+        "null_mean": -0.0167,
+        "null_sd": 0.1404,
+        "z": 5.0,
+        "p": 0.005
+      },
+      "wwv_tilt_dtw2": {
+        "obs": 0.8224,
+        "null_mean": 0.2479,
+        "null_sd": 0.1375,
+        "z": 4.18,
+        "p": 0.005
+      },
+      "wwv_west_r": {
+        "obs": 0.544,
+        "null_mean": -0.0238,
+        "null_sd": 0.1497,
+        "z": 3.79,
+        "p": 0.005
+      },
+      "wwv_east_r": {
+        "obs": 0.5885,
+        "null_mean": -0.0038,
+        "null_sd": 0.1348,
+        "z": 4.39,
+        "p": 0.005
+      }
+    },
+    "IODE + Eastern-Wall Phase": {
+      "n_buoy_months": 3291,
+      "n_wwv_months": 504,
+      "tao_2d_matrix": {
+        "obs": 0.4957,
+        "null_mean": 0.007,
+        "null_sd": 0.0909,
+        "z": 5.38,
+        "p": 0.005
+      },
+      "wwv_tilt_r": {
+        "obs": 0.7473,
+        "null_mean": 0.0087,
+        "null_sd": 0.1486,
+        "z": 4.97,
+        "p": 0.005
+      },
+      "wwv_tilt_dtw2": {
+        "obs": 0.8619,
+        "null_mean": 0.2562,
+        "null_sd": 0.1448,
+        "z": 4.18,
+        "p": 0.005
+      },
+      "wwv_west_r": {
+        "obs": 0.597,
+        "null_mean": 0.0164,
+        "null_sd": 0.1681,
+        "z": 3.45,
+        "p": 0.005
+      },
+      "wwv_east_r": {
+        "obs": 0.639,
+        "null_mean": -0.002,
+        "null_sd": 0.1305,
+        "z": 4.91,
+        "p": 0.005
+      }
+    }
+  }
+}
