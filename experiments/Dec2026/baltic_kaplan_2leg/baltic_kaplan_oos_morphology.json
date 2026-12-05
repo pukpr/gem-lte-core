@@ -1,0 +1,81 @@
+{
+  "leg1_baltic_msl_1950_2020_oos": {
+    "pearson_raw_r": 0.146,
+    "pearson_detrended_r": 0.167,
+    "band_subannual_0.4_1.8yr_r": 0.1739,
+    "band_pole_tide_14mo_r": 0.2295,
+    "band_interannual_1.8_8yr_r": 0.279,
+    "dtw_w1_r": 0.3881,
+    "dtw_w2_r": {
+      "obs": 0.5343,
+      "null_mean": 0.3812,
+      "null_sd": 0.0691,
+      "z": 2.22,
+      "p": 0.0249
+    },
+    "dtw_w2_dist": {
+      "obs": 0.9212,
+      "null_mean": 1.0448,
+      "null_sd": 0.0557,
+      "z": 2.22,
+      "p": 0.0348
+    },
+    "dtw_w3_r": {
+      "obs": 0.6141,
+      "null_mean": 0.4991,
+      "null_sd": 0.0603,
+      "z": 1.91,
+      "p": 0.0448
+    },
+    "dtw_w3_dist": {
+      "obs": 0.8282,
+      "null_mean": 0.9285,
+      "null_sd": 0.053,
+      "z": 1.89,
+      "p": 0.0498
+    },
+    "phoneme_w2_sim": {
+      "obs": 0.2667,
+      "null_mean": 0.1635,
+      "null_sd": 0.0392,
+      "z": 2.63,
+      "p": 0.005
+    },
+    "phoneme_w3_sim": {
+      "obs": 0.2855,
+      "null_mean": 0.2047,
+      "null_sd": 0.0371,
+      "z": 2.18,
+      "p": 0.0299
+    },
+    "extreme_surge_f1_tol2mo": {
+      "obs": 0.3284,
+      "null_mean": 0.2143,
+      "null_sd": 0.0467,
+      "z": 2.44,
+      "p": 0.005,
+      "hits": 22,
+      "n_obs": 74,
+      "n_mod": 60
+    },
+    "gabor_scalogram_2d_env_r": {
+      "obs": 0.2551,
+      "null_mean": 0.2773,
+      "null_sd": 0.0228,
+      "z": -0.98,
+      "p": 0.8308
+    },
+    "gabor_phase_coherent_r": {
+      "obs": 0.1696,
+      "null_mean": 0.0029,
+      "null_sd": 0.0777,
+      "z": 2.14,
+      "p": 0.0249
+    },
+    "gabor_1d_spectrum_r": 0.8447
+  },
+  "leg2_kaplan_sst_1950_2020_oos": {
+    "pearson_raw_r": 0.4312,
+    "pearson_detrended_r": 0.0591
+  }
+}
