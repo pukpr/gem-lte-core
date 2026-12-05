@@ -1,0 +1,51 @@
+amo:
+  Name: "AMO (Atlantic Multidecadal Oscillation)"
+  Country: "North Atlantic"
+ao:
+  Name: "AO (Arctic Oscillation)"
+  Country: "Northern Hemisphere"
+baltic:
+  Name: "Baltic MSL (3-pt Non-Annual Basin Index)"
+  Country: "Baltic Sea"
+iode:
+  Name: "IODE (Indian Ocean Dipole East SST)"
+  Country: "Indian Ocean"
+nao:
+  Name: "NAO (North Atlantic Oscillation)"
+  Country: "North Atlantic"
+natl_gulf:
+  Name: "North Atlantic Gulf Stream Kaplan SST (30–45°N)"
+  Country: "North Atlantic"
+natl_spg:
+  Name: "North Atlantic Subpolar Gyre Kaplan SST (50–65°N)"
+  Country: "North Atlantic"
+natl_trop:
+  Name: "North Atlantic Tropical Kaplan SST (10–25°N)"
+  Country: "North Atlantic"
+nino12:
+  Name: "NINO1+2 (Far-Eastern / Peru Coast SST)"
+  Country: "Pacific"
+nino3:
+  Name: "NINO3 (Eastern Equatorial Pacific SST)"
+  Country: "Pacific"
+nino34:
+  Name: "NINO3.4 (Central Equatorial Pacific SST)"
+  Country: "Pacific"
+nino4:
+  Name: "NINO4 (Western-Central Equatorial Pacific SST)"
+  Country: "Pacific"
+pdo:
+  Name: "PDO (Pacific Decadal Oscillation)"
+  Country: "North Pacific"
+pna:
+  Name: "PNA (Pacific–North American Pattern)"
+  Country: "North Pacific / NA"
+qbo:
+  Name: "QBO (30 hPa Quasi-Biennial Oscillation)"
+  Country: "Equatorial Stratosphere"
+sam:
+  Name: "SAM (Southern Annular Mode)"
+  Country: "Southern Hemisphere"
+tna:
+  Name: "TNA (Tropical North Atlantic SST)"
+  Country: "Tropical Atlantic"

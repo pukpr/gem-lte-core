@@ -124,31 +124,64 @@ def _date_array(start_year: int, n_years: int, dt_days: float = 1.0):
     return t_days, dates
 
 
-def plot_lpap(lpap: list, index: str, start_year: int = 1950, n_years: int = 50, daily: bool = True):
+def _filter_lpap(lpap: list, period_filter: str | None) -> list:
+    """Filter lpap entries by period range:
+      - 'sub_half_year': |period| < 0.5 year (< 182.625 days)
+      - 'multi_year':    |period| > 1.0 year (> 365.25 days)
+      - None:            all entries
+    """
+    if period_filter == "sub_half_year":
+        return [e for e in lpap if abs(float(e[0])) < 0.5 * DAYS_PER_YEAR]
+    if period_filter == "multi_year":
+        return [e for e in lpap if abs(float(e[0])) > DAYS_PER_YEAR]
+    return list(lpap)
+
+
+def plot_lpap(
+    lpap: list,
+    index: str,
+    start_year: int = 1950,
+    n_years: int = 50,
+    daily: bool = True,
+    period_filter: str | None = None,
+):
     """
     Plot the composed sum of sinusoids defined by *lpap* over *n_years*
     starting at *start_year*.
     """
-    if daily:
-       t_days, dates = _date_array(start_year, n_years, dt_days=1.0)
+    filtered = _filter_lpap(lpap, period_filter)
+    if not filtered:
+        raise ValueError(f"No lpap tidal factors match filter '{period_filter}'.")
+
+    if period_filter == "multi_year":
+        start_year = 1880
+        n_years = 150
+        t_days, dates = _date_array(start_year, n_years, dt_days=10.0)
+    elif daily:
+        t_days, dates = _date_array(start_year, n_years, dt_days=1.0)
     else:
-       start_year = 1880
-       t_days, dates = _date_array(start_year, 150, dt_days=DAYS_PER_YEAR)
-    
-    y = compose_sinusoids(_jerk_corrected_lpap(lpap), t_days)
-    
+        start_year = 1880
+        n_years = 150
+        t_days, dates = _date_array(start_year, n_years, dt_days=DAYS_PER_YEAR)
+
+    y = compose_sinusoids(_jerk_corrected_lpap(filtered), t_days)
+
     with open("lpap.csv", "w", newline="") as f:
         writer = csv.writer(f)
         for td, amp in zip(t_days, y):
-              decimal_year = start_year + td / DAYS_PER_YEAR
-              writer.writerow([decimal_year, amp])
+            decimal_year = start_year + td / DAYS_PER_YEAR
+            writer.writerow([decimal_year, amp])
 
     fig, ax = plt.subplots(figsize=(14, 5))
-    ax.plot(dates, y, lw=0.8, color="steelblue")
+    ax.plot(dates, y, lw=1.2 if period_filter == "multi_year" else 0.8, color="steelblue")
     ax.axhline(0, color="k", lw=0.4)
     idx = Path(index).stem
+    filter_tag = {
+        "sub_half_year": "periods < 0.5 yr",
+        "multi_year": "multi-year periods > 1 yr",
+    }.get(period_filter, "all periods")
     ax.set_title(
-        f"{idx} — composed sum of {len(lpap)} tidal factors\n"
+        f"{idx} — composed sum of {len(filtered)} tidal factors ({filter_tag})\n"
         f"{start_year} – {start_year + n_years}",
         fontsize=11,
     )
@@ -829,8 +862,12 @@ class App(tk.Tk):
         # ── Analyze menu ───────────────────────────────────────────────
         analyze_menu = tk.Menu(menubar, tearoff=False)
         analyze_menu.add_command(
-            label="Plot Tidal Periodicities (lpap)…",
-            command=lambda: self._cmd_plot_lpap(True),
+            label="Plot Tidal Periodicities (lpap, < 0.5 yr)…",
+            command=lambda: self._cmd_plot_lpap(True, period_filter="sub_half_year"),
+        )
+        analyze_menu.add_command(
+            label="Plot Multi-Year Tidal Periodicities (lpap, > 1 yr)…",
+            command=lambda: self._cmd_plot_lpap(True, period_filter="multi_year"),
         )
         analyze_menu.add_command(
             label="Plot Tidal annualized …",
@@ -988,7 +1025,7 @@ class App(tk.Tk):
         else:
             subprocess.Popen(["bash", "-c", "gedit lt.exe.*.dat.p"], cwd=str(run_dir))
 
-    def _cmd_plot_lpap(self, flag):
+    def _cmd_plot_lpap(self, flag, period_filter: str | None = None):
         """Menu command: Analyze → Plot Tidal Periodicities (lpap)."""
         try:
             target_dir = str(self._run_dir())
@@ -1003,7 +1040,7 @@ class App(tk.Tk):
             return
 
         try:
-            plot_lpap(lpap, target_dir, start_year=1950, n_years=50, daily=flag)
+            plot_lpap(lpap, target_dir, start_year=1950, n_years=50, daily=flag, period_filter=period_filter)
         except (ValueError, TypeError, RuntimeError, OverflowError) as exc:
             messagebox.showerror("Plot error", str(exc))
         

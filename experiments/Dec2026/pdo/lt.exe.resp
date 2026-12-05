@@ -2,8 +2,8 @@
 FLIP                           0.0015
 SPREAD_MIN                     0.000001
 SPREAD_MAX                     0.45
-MAXH                           30
-NH                             "1 1 1 1 1 1 1"
+MAXH                           45
+NH                             "1 1 1 1 1 1 1 1 1 1"
 NM                             3
 YEAR                           0.00405305
 DECAY                          48.0
@@ -15,6 +15,8 @@ THRESHOLD_ACTION               CATCHUP
 PART                           FALSE
 FILTER                         0.0
 JERK                           0.0
+LEGS                           1
+LEG_WINDINGS                   FALSE
 CLIMATE_INDEX                  pdo.dat
 TIDES                          POLY
-POLY_TIER                      Z10
+POLY_TIER                      Z52
