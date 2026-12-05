@@ -1,0 +1,190 @@
+{
+  "true_nino34_top_windings_k_amp": [
+    [
+      0.851,
+      0.48
+    ],
+    [
+      0.3,
+      0.433
+    ],
+    [
+      0.839,
+      0.323
+    ],
+    [
+      3.355,
+      0.274
+    ],
+    [
+      0.28,
+      0.228
+    ],
+    [
+      1.817,
+      0.226
+    ],
+    [
+      1.118,
+      0.194
+    ],
+    [
+      1.678,
+      0.17
+    ]
+  ],
+  "port_sets": {
+    "4-NINO SST Only": {
+      "port_angles_deg_vs_NINO34": {
+        "NINO4": 2.6,
+        "NINO3.4": 0.0,
+        "NINO3": -4.5,
+        "NINO1+2": -12.7
+      },
+      "max_phase_span_deg": 15.3,
+      "effective_quadrature_angle_deg": 15.3,
+      "quadrature_efficiency_sin": 0.264,
+      "blind_unwrapped_phase_r_vs_F_LTE": 0.1389,
+      "blind_vs_true_winding_spectrum_r": 0.104,
+      "blind_inferred_k_peaks": [
+        [
+          1.036,
+          0.581
+        ],
+        [
+          0.314,
+          0.071
+        ],
+        [
+          0.795,
+          0.065
+        ],
+        [
+          1.27,
+          0.06
+        ],
+        [
+          1.387,
+          0.04
+        ],
+        [
+          1.167,
+          0.03
+        ]
+      ]
+    },
+    "4-NINO + IODE": {
+      "port_angles_deg_vs_NINO34": {
+        "NINO4": 1.7,
+        "NINO3.4": -0.0,
+        "NINO3": -4.5,
+        "NINO1+2": -12.8,
+        "IODE": -73.1
+      },
+      "max_phase_span_deg": 74.8,
+      "effective_quadrature_angle_deg": 74.8,
+      "quadrature_efficiency_sin": 0.965,
+      "blind_unwrapped_phase_r_vs_F_LTE": 0.1298,
+      "blind_vs_true_winding_spectrum_r": 0.2626,
+      "blind_inferred_k_peaks": [
+        [
+          1.167,
+          0.553
+        ],
+        [
+          0.314,
+          0.082
+        ],
+        [
+          0.823,
+          0.081
+        ],
+        [
+          1.304,
+          0.069
+        ],
+        [
+          1.518,
+          0.052
+        ],
+        [
+          1.407,
+          0.043
+        ]
+      ]
+    },
+    "4-NINO + IODE + TAO WWV": {
+      "port_angles_deg_vs_NINO34": {
+        "NINO4": 2.0,
+        "NINO3.4": -0.0,
+        "NINO3": -4.9,
+        "NINO1+2": -13.8,
+        "IODE": -70.3,
+        "WWV_East": 17.2,
+        "WWV_Total": 74.0,
+        "WWV_West": 127.7
+      },
+      "max_phase_span_deg": 162.0,
+      "effective_quadrature_angle_deg": 87.7,
+      "quadrature_efficiency_sin": 0.999,
+      "blind_unwrapped_phase_r_vs_F_LTE": 0.1429,
+      "blind_vs_true_winding_spectrum_r": 0.2533,
+      "blind_inferred_k_peaks": [
+        [
+          1.167,
+          0.56
+        ],
+        [
+          0.314,
+          0.083
+        ],
+        [
+          0.816,
+          0.076
+        ],
+        [
+          1.304,
+          0.061
+        ],
+        [
+          1.511,
+          0.057
+        ],
+        [
+          1.407,
+          0.041
+        ]
+      ]
+    }
+  },
+  "direct_2port_recharge_discharge_NINO34_WWV": {
+    "blind_unwrapped_phase_r_vs_F_LTE": 0.1203,
+    "blind_vs_true_winding_spectrum_r": 0.3139,
+    "blind_inferred_k_peaks": [
+      [
+        0.788,
+        0.585
+      ],
+      [
+        0.314,
+        0.097
+      ],
+      [
+        1.208,
+        0.058
+      ],
+      [
+        2.329,
+        0.035
+      ],
+      [
+        0.183,
+        0.032
+      ],
+      [
+        1.359,
+        0.032
+      ]
+    ]
+  }
+}
