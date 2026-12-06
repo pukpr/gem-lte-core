@@ -546,10 +546,14 @@ package body GEM.LTE.Primitives is
       return Data_Pairs
    is
       Use_AR2 : constant Boolean := GEM.Getenv ("IIR_AR2", False);
+      Fir1 : constant Long_Float := GEM.Getenv ("INPUT_FIR1", 0.0);
+      Fir2 : constant Long_Float := GEM.Getenv ("INPUT_FIR2", 0.0);
+      Use_Fir : constant Boolean := (Fir1 /= 0.0 or else Fir2 /= 0.0);
       Res : Data_Pairs := Raw;
       Start_Index : Integer;
       Ramp : Long_Float;
       Mem : Long_Float;
+      Q_Val : Long_Float;
 
    begin
       if lagA > 1.0 then
@@ -568,12 +572,19 @@ package body GEM.LTE.Primitives is
       -- these for better fits in the early part of the time series.
       Res (Start_Index).Value := iA;
       for I in Start_Index + 1 .. Raw'Last loop
+         if Use_Fir then
+            Q_Val := (1.0 - Fir1 - Fir2) * Raw (I).Value
+              + (if I > Raw'First then Fir1 * Raw (I - 1).Value else 0.0)
+              + (if I < Raw'Last  then Fir2 * Raw (I + 1).Value else 0.0);
+         else
+            Q_Val := Raw (I).Value;
+         end if;
          if Use_AR2 then
-            Res (I).Value := Raw (I).Value + Mem * Res (I - 1).Value
+            Res (I).Value := Q_Val + Mem * Res (I - 1).Value
               + (if I > Start_Index + 1 then lagC * Res (I - 2).Value else 0.0);
          else
             Ramp := Long_Float'Copy_Sign (lagC, Res (I - 1).Value);
-            Res (I).Value := Raw (I).Value + Mem * Res (I - 1).Value - Ramp;
+            Res (I).Value := Q_Val + Mem * Res (I - 1).Value - Ramp;
          end if;
       end loop;
 
@@ -693,6 +704,7 @@ package body GEM.LTE.Primitives is
       return Data_Pairs
    is
       Imp_BG : constant Long_Float := GEM.Getenv ("IMPULSE_BG", 0.0);
+      Imp_DC : constant Long_Float := GEM.Getenv ("IMPULSE_DC", 0.0);
       Res : Data_Pairs := Raw;
    begin
       for I in Raw'Range loop
@@ -701,7 +713,7 @@ package body GEM.LTE.Primitives is
            (Raw (I).Value + Imp_BG) *
            Impulse
              (Raw (I).Date + Ramp * (Raw (I).Date - Start) +
-              Offset / 1_000_000.0 * (Raw (I).Date - Start)**2);
+              Offset / 1_000_000.0 * (Raw (I).Date - Start)**2) + Imp_DC;
       end loop;
       return Res;
    end Amplify;
@@ -1138,6 +1150,11 @@ package body GEM.LTE.Primitives is
    is
       Res : Data_Pairs := Forcing;
       Lead : constant Integer := GEM.Getenv ("LTE_LEAD", 0);
+      Hi_Amp : constant Long_Float := GEM.Getenv ("HI_ORDER_AMP", 0.0);
+      Hi_K   : constant Long_Float := GEM.Getenv ("HI_ORDER_K", 0.0);
+      Hi_Ph  : constant Long_Float := GEM.Getenv ("HI_ORDER_PHASE", 0.0);
+      Hi_Pow : constant Long_Float := GEM.Getenv ("HI_ORDER_POW", 0.0);
+      Out_Flt : constant String := GEM.Getenv ("OUT_FILTER", "");
       Effective_Accel_Ref : constant Long_Float :=
         (if Accel_Ref = Long_Float'First then Res (Forcing'First).Date
          else Accel_Ref);
@@ -1230,9 +1247,37 @@ package body GEM.LTE.Primitives is
                LF := LF + Annual.TS1 * Sin(2.0 * Pi * Annual.TS_Freq * Res (I).Date)
                         + Annual.TS2 * Cos(2.0 * Pi * Annual.TS_Freq * Res (I).Date);
             end if;
+            if Hi_Amp /= 0.0 and then Hi_Pow > 0.0 then
+               declare
+                  S_Hi : constant Long_Float :=
+                    abs (Sin (2.0 * Pi * Hi_K * FV + Hi_Ph));
+               begin
+                  if S_Hi > 1.0E-12 then
+                     LF := LF + Hi_Amp * (S_Hi ** Hi_Pow);
+                  end if;
+               end;
+            end if;
             Res (I).Value := LF;
          end;
       end loop;
+      if Out_Flt = "TRI9" then
+         declare
+            Raw_Out : constant Data_Pairs := Res;
+            Acc : Long_Float;
+            W   : Long_Float;
+            K   : Integer;
+         begin
+            for I in Res'Range loop
+               Acc := 0.0;
+               for D in -4 .. 4 loop
+                  K := Integer'Max (Res'First, Integer'Min (Res'Last, I + D));
+                  W := (if abs D <= 1 then 2.0 / 12.0 else 1.0 / 12.0);
+                  Acc := Acc + W * Raw_Out (K).Value;
+               end loop;
+               Res (I).Value := Acc;
+            end loop;
+         end;
+      end if;
       return Res;
    end LTE;
 
@@ -2535,6 +2580,12 @@ package body GEM.LTE.Primitives is
       WR_On : constant Boolean := Winding_Penalty and then Winding_Ridge > 0.0;
       Penalty : Vector (1 .. (if WR_On then Base else 0)) := (others => 0.0);
       Lead : constant Integer := GEM.Getenv ("LTE_LEAD", 0);
+      Hi_Amp : constant Long_Float := GEM.Getenv ("HI_ORDER_AMP", 0.0);
+      Hi_K   : constant Long_Float := GEM.Getenv ("HI_ORDER_K", 0.0);
+      Hi_Ph  : constant Long_Float := GEM.Getenv ("HI_ORDER_PHASE", 0.0);
+      Hi_Pow : constant Long_Float := GEM.Getenv ("HI_ORDER_POW", 0.0);
+      Out_Flt : constant String := GEM.Getenv ("OUT_FILTER", "");
+      Hi_Vec : Vector (1 .. Last - First + 1) := (others => 0.0);
    begin
       for K in 1 .. (if WR_On then NM else 0) loop
          Penalty (2 + 2 * K - 1) := Winding_Ridge
@@ -2575,6 +2626,16 @@ package body GEM.LTE.Primitives is
                Value := Value * Exp (FV * Third);
                Factors_Matrix (I - First + 1, 4 + (K - 1) * 2) := Value;
             end loop;
+            if Hi_Amp /= 0.0 and then Hi_Pow > 0.0 then
+               declare
+                  S_Hi : constant Long_Float :=
+                    abs (Sin (2.0 * Pi * Hi_K * FV + Hi_Ph));
+               begin
+                  if S_Hi > 1.0E-12 then
+                     Hi_Vec (I - First + 1) := Hi_Amp * (S_Hi ** Hi_Pow);
+                  end if;
+               end;
+            end if;
          end;
          if Trend then
             Factors_Matrix (I - First + 1, Base + 4) := Sin(4.0 * Pi * Ann_Freq * Forcing (I).Date);
@@ -2608,6 +2669,47 @@ package body GEM.LTE.Primitives is
               Aero_Value (Forcing (I).Date);
          end if;
       end loop;
+
+      if Out_Flt = "TRI9" then
+         declare
+            N_Rows : constant Integer := Last - First + 1;
+            Tmp    : Vector (1 .. N_Rows);
+            Acc, W : Long_Float;
+            K      : Integer;
+         begin
+            for Col in 1 .. Num_Coefficients loop
+               for R in 1 .. N_Rows loop
+                  Tmp (R) := Factors_Matrix (R, Col);
+               end loop;
+               for R in 1 .. N_Rows loop
+                  Acc := 0.0;
+                  for D in -4 .. 4 loop
+                     K := Integer'Max (1, Integer'Min (N_Rows, R + D));
+                     W := (if abs D <= 1 then 2.0 / 12.0 else 1.0 / 12.0);
+                     Acc := Acc + W * Tmp (K);
+                  end loop;
+                  Factors_Matrix (R, Col) := Acc;
+               end loop;
+            end loop;
+            if Hi_Amp /= 0.0 and then Hi_Pow > 0.0 then
+               Tmp := Hi_Vec;
+               for R in 1 .. N_Rows loop
+                  Acc := 0.0;
+                  for D in -4 .. 4 loop
+                     K := Integer'Max (1, Integer'Min (N_Rows, R + D));
+                     W := (if abs D <= 1 then 2.0 / 12.0 else 1.0 / 12.0);
+                     Acc := Acc + W * Tmp (K);
+                  end loop;
+                  Hi_Vec (R) := Acc;
+               end loop;
+            end if;
+         end;
+      end if;
+      if Hi_Amp /= 0.0 and then Hi_Pow > 0.0 then
+         for R in 1 .. Last - First + 1 loop
+            RData (R) := RData (R) - Hi_Vec (R);
+         end loop;
+      end if;
 
       --  ANNUAL_DITHER: remove each manifold-derived column's seasonal
       --  pattern (k0*F and the winding sin/cos columns), as is done to the
