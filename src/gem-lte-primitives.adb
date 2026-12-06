@@ -598,6 +598,8 @@ package body GEM.LTE.Primitives is
    end FIR;
 
    -- Amplifies a tidal time series with an impulse array (i.e. Dirac comb)
+   Impulse_BG : constant Long_Float := GEM.Getenv ("IMPULSE_BG", 0.0);
+
    function Amplify
      (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float)
       return Data_Pairs
@@ -607,7 +609,7 @@ package body GEM.LTE.Primitives is
       for I in Raw'Range loop
          -- Res(I).Value := Offset + Raw(I).Value * Impulse(Raw(I).Date + Ramp*(Raw(I).Date-Start));
          Res (I).Value :=
-           Raw (I).Value *
+           (Raw (I).Value + Impulse_BG) *
            Impulse
              (Raw (I).Date + Ramp * (Raw (I).Date - Start) +
               Offset / 1_000_000.0 * (Raw (I).Date - Start)**2);

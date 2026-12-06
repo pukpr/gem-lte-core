@@ -46,6 +46,9 @@ qbo:
 sam:
   Name: "SAM (Southern Annular Mode)"
   Country: "Southern Hemisphere"
+soi:
+  Name: "SOI (Southern Oscillation Index, soi_fit.xlsm Col G)"
+  Country: "Equatorial Pacific"
 tna:
   Name: "TNA (Tropical North Atlantic SST)"
   Country: "Tropical Atlantic"

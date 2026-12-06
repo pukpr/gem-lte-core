@@ -1945,9 +1945,19 @@ package body GEM.LTE.Primitives.Solution is
          return Value;
       end Impulse_Delta_Smear;
 
+      Impulse_Sin_Pow : constant Long_Float := GEM.Getenv ("IMPULSE_SIN_POW", 0.0);
+
       function Impulse_Base (Time : Long_Float) return Long_Float is
+         use Ada.Numerics.Long_Elementary_Functions;
+         S : Long_Float;
       begin
-         if Impulse_Only then
+         if Impulse_Sin_Pow > 0.0 then
+            S := abs Sin (Ada.Numerics.Pi * (Time - D.B.DelB));
+            if S <= 1.0E-12 then
+               return 0.0;
+            end if;
+            return D.B.Asym * (S ** Impulse_Sin_Pow);
+         elsif Impulse_Only then
             return Impulse_Delta (Time);
          else
             return Impulse_Delta_Smear (Time);

@@ -141,9 +141,18 @@ package body GEM.LTE.Primitives.Refine is
          end if;
       end Impulse_Smear;
 
+      Impulse_Sin_Pow : constant Long_Float := GEM.Getenv ("IMPULSE_SIN_POW", 0.0);
+
       function Impulse_Base (Time : Long_Float) return Long_Float is
+         S : Long_Float;
       begin
-         if Impulse_Only then
+         if Impulse_Sin_Pow > 0.0 then
+            S := abs Sin (Ada.Numerics.Pi * (Time - B.DelB));
+            if S <= 1.0E-12 then
+               return 0.0;
+            end if;
+            return B.Asym * (S ** Impulse_Sin_Pow);
+         elsif Impulse_Only then
             return Impulse_Delta (Time);
          else
             return Impulse_Smear (Time);
