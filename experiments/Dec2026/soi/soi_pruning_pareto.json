@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Full R^3 (2) baseline",
+    "n_params": 61,
+    "r_tr": 0.798,
+    "r_ho": 0.7616,
+    "r_all": 0.792,
+    "gap": 0.0364
+  },
+  {
+    "name": "P1: -W3 -HiOrder (NM=2)",
+    "n_params": 55,
+    "r_tr": 0.7736,
+    "r_ho": 0.7092,
+    "r_all": 0.7646,
+    "gap": 0.0644
+  },
+  {
+    "name": "P2: -W3 -HiOrder -FIR2 (NM=2)",
+    "n_params": 54,
+    "r_tr": 0.7453,
+    "r_ho": 0.7127,
+    "r_all": 0.7394,
+    "gap": 0.0326
+  },
+  {
+    "name": "P3: -W3 -HiOrder -FIR1/2 (NM=2)",
+    "n_params": 53,
+    "r_tr": 0.7427,
+    "r_ho": 0.6976,
+    "r_all": 0.7353,
+    "gap": 0.0451
+  },
+  {
+    "name": "P3_ref: P3 + refit [B3..B8,C1,C2]",
+    "n_params": 53,
+    "r_tr": 0.7522,
+    "r_ho": 0.6754,
+    "r_all": 0.7412,
+    "gap": 0.0768
+  },
+  {
+    "name": "P4: -W3 -HiOrder -FIR1/2 -dcBG (NM=2)",
+    "n_params": 52,
+    "r_tr": 0.6465,
+    "r_ho": 0.7041,
+    "r_all": 0.6532,
+    "gap": -0.0576
+  },
+  {
+    "name": "P4_ref: P4 + refit [B3,B5..B8,C1,C2]",
+    "n_params": 52,
+    "r_tr": 0.6735,
+    "r_ho": 0.625,
+    "r_all": 0.6662,
+    "gap": 0.0485
+  },
+  {
+    "name": "P5: 1-Wind C1 only (-W2/W3/Hi)",
+    "n_params": 52,
+    "r_tr": 0.703,
+    "r_ho": 0.6293,
+    "r_all": 0.6922,
+    "gap": 0.0737
+  },
+  {
+    "name": "P6: 1-Wind -FIR1/2 -dcBG -B21",
+    "n_params": 48,
+    "r_tr": 0.5421,
+    "r_ho": 0.5328,
+    "r_all": 0.54,
+    "gap": 0.0093
+  },
+  {
+    "name": "P6_ref: P6 + refit [B3,B5..B8,C1]",
+    "n_params": 48,
+    "r_tr": 0.6175,
+    "r_ho": 0.5605,
+    "r_all": 0.6093,
+    "gap": 0.057
+  },
+  {
+    "name": "P7: 1-Wind -FIR1/2 -dcBG -B21 -B27/28/30",
+    "n_params": 42,
+    "r_tr": 0.2673,
+    "r_ho": 0.1198,
+    "r_all": 0.2407,
+    "gap": 0.1475
+  },
+  {
+    "name": "P7_ref: P7 + refit [B3,B5..B8,C1]",
+    "n_params": 42,
+    "r_tr": 0.3519,
+    "r_ho": 0.2505,
+    "r_all": 0.3382,
+    "gap": 0.1014
+  }
+]
