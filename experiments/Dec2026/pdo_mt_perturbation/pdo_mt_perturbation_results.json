@@ -1,0 +1,162 @@
+{
+  "A1_Z52_Full_MtON_TREND0": {
+    "TR": 0.3408,
+    "HO": -0.2213,
+    "HO_9mo": -0.263,
+    "Full": 0.2534,
+    "MD_15yr": 0.6373,
+    "Man_ArchFrac": 0.8709
+  },
+  "A2_Z52_Mt_KnockOUT_TREND0": {
+    "TR": 0.3408,
+    "HO": -0.2213,
+    "HO_9mo": -0.263,
+    "Full": 0.2534,
+    "MD_15yr": 0.6373,
+    "Man_ArchFrac": 0.8709
+  },
+  "A3_Z52_Mt0_Besk0_TREND0": {
+    "TR": 0.4322,
+    "HO": -0.1229,
+    "HO_9mo": -0.1588,
+    "Full": 0.351,
+    "MD_15yr": 0.7577,
+    "Man_ArchFrac": 0.9096
+  },
+  "A1_Z52_Full_MtON_TREND1": {
+    "TR": 0.3681,
+    "HO": -0.2322,
+    "HO_9mo": -0.2929,
+    "Full": 0.2893,
+    "MD_15yr": 0.6241,
+    "Man_ArchFrac": 0.8709
+  },
+  "A2_Z52_Mt_KnockOUT_TREND1": {
+    "TR": 0.3681,
+    "HO": -0.2322,
+    "HO_9mo": -0.2929,
+    "Full": 0.2893,
+    "MD_15yr": 0.6241,
+    "Man_ArchFrac": 0.8709
+  },
+  "A3_Z52_Mt0_Besk0_TREND1": {
+    "TR": 0.4438,
+    "HO": -0.1474,
+    "HO_9mo": -0.1947,
+    "Full": 0.3671,
+    "MD_15yr": 0.7344,
+    "Man_ArchFrac": 0.9096
+  },
+  "B1_MEEUS_R3_Pure_B8_982_TREND0": {
+    "TR": 0.2586,
+    "HO": 0.5487,
+    "HO_9mo": 0.6125,
+    "Full": 0.2987,
+    "MD_15yr": 0.0765,
+    "Man_ArchFrac": 0.1223
+  },
+  "B2a_MEEUS_R3_Mt1x_B8_982_TREND0": {
+    "TR": 0.0646,
+    "HO": 0.1059,
+    "HO_9mo": 0.1621,
+    "Full": 0.0789,
+    "MD_15yr": 0.1473,
+    "Man_ArchFrac": 0.7989
+  },
+  "B2b_MEEUS_R3_Mt0x_B8_995_TREND0": {
+    "TR": 0.1081,
+    "HO": -0.1524,
+    "HO_9mo": -0.1612,
+    "Full": 0.0634,
+    "MD_15yr": -0.0049,
+    "Man_ArchFrac": 0.4195
+  },
+  "B2c_MEEUS_R3_Mt1x_B8_995_TREND0": {
+    "TR": 0.1585,
+    "HO": 0.1714,
+    "HO_9mo": 0.145,
+    "Full": 0.1544,
+    "MD_15yr": 0.08,
+    "Man_ArchFrac": 0.9208
+  },
+  "B2d_MEEUS_R3_Mt2x_B8_995_TREND0": {
+    "TR": 0.1549,
+    "HO": 0.179,
+    "HO_9mo": 0.2141,
+    "Full": 0.159,
+    "MD_15yr": 0.2458,
+    "Man_ArchFrac": 0.94
+  },
+  "B3_MEEUS_R3_Pure_Refined_TREND0": {
+    "TR": 0.2768,
+    "HO": 0.4827,
+    "HO_9mo": 0.5486,
+    "Full": 0.3052,
+    "MD_15yr": 0.1014,
+    "Man_ArchFrac": 0.1223
+  },
+  "B4_MEEUS_R3_Mt1x_995_Refined_TREND0": {
+    "TR": 0.1659,
+    "HO": 0.2461,
+    "HO_9mo": 0.2302,
+    "Full": 0.1734,
+    "MD_15yr": 0.1116,
+    "Man_ArchFrac": 0.9208
+  },
+  "B1_MEEUS_R3_Pure_B8_982_TREND1": {
+    "TR": 0.3442,
+    "HO": 0.4543,
+    "HO_9mo": 0.5135,
+    "Full": 0.3196,
+    "MD_15yr": 0.3778,
+    "Man_ArchFrac": 0.1223
+  },
+  "B2a_MEEUS_R3_Mt1x_B8_982_TREND1": {
+    "TR": 0.297,
+    "HO": -0.031,
+    "HO_9mo": 0.0078,
+    "Full": 0.1637,
+    "MD_15yr": 0.279,
+    "Man_ArchFrac": 0.7989
+  },
+  "B2b_MEEUS_R3_Mt0x_B8_995_TREND1": {
+    "TR": 0.2083,
+    "HO": -0.0993,
+    "HO_9mo": -0.0662,
+    "Full": 0.1628,
+    "MD_15yr": 0.2776,
+    "Man_ArchFrac": 0.4195
+  },
+  "B2c_MEEUS_R3_Mt1x_B8_995_TREND1": {
+    "TR": 0.3047,
+    "HO": 0.0271,
+    "HO_9mo": 0.0557,
+    "Full": 0.1915,
+    "MD_15yr": 0.2675,
+    "Man_ArchFrac": 0.9208
+  },
+  "B2d_MEEUS_R3_Mt2x_B8_995_TREND1": {
+    "TR": 0.3033,
+    "HO": 0.0117,
+    "HO_9mo": 0.0591,
+    "Full": 0.1773,
+    "MD_15yr": 0.2793,
+    "Man_ArchFrac": 0.94
+  },
+  "B3_MEEUS_R3_Pure_Refined_TREND1": {
+    "TR": 0.3655,
+    "HO": 0.3822,
+    "HO_9mo": 0.4452,
+    "Full": 0.3264,
+    "MD_15yr": 0.3972,
+    "Man_ArchFrac": 0.1223
+  },
+  "B4_MEEUS_R3_Mt1x_995_Refined_TREND1": {
+    "TR": 0.3387,
+    "HO": 0.1408,
+    "HO_9mo": 0.1949,
+    "Full": 0.2249,
+    "MD_15yr": 0.276,
+    "Man_ArchFrac": 0.9208
+  }
+}
