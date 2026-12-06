@@ -455,6 +455,8 @@ package body GEM.LTE.Primitives is
    --    mA, mB - Modulation parameters (for annual cycle effects)
    --
    --  Note: Can run backwards from Start point to create pre-history
+   IIR_AR2 : constant Boolean := GEM.Getenv ("IIR_AR2", False);
+
    function IIR
      (Raw : in Data_Pairs; lagA, lagC : in Long_Float;
       iA : in Long_Float := 0.0;
@@ -483,8 +485,13 @@ package body GEM.LTE.Primitives is
       -- these for better fits in the early part of the time series.
       Res (Start_Index).Value := iA;
       for I in Start_Index + 1 .. Raw'Last loop
-         Ramp := Long_Float'Copy_Sign (lagC, Res (I - 1).Value);
-         Res (I).Value := Raw (I).Value + Mem*Res (I - 1).Value - Ramp;
+         if IIR_AR2 then
+            Res (I).Value := Raw (I).Value + Mem * Res (I - 1).Value
+              + (if I > Start_Index + 1 then lagC * Res (I - 2).Value else 0.0);
+         else
+            Ramp := Long_Float'Copy_Sign (lagC, Res (I - 1).Value);
+            Res (I).Value := Raw (I).Value + Mem * Res (I - 1).Value - Ramp;
+         end if;
       end loop;
 
    -- If Start is inside the series, create "pre-history" by running
