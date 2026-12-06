@@ -455,14 +455,13 @@ package body GEM.LTE.Primitives is
    --    mA, mB - Modulation parameters (for annual cycle effects)
    --
    --  Note: Can run backwards from Start point to create pre-history
-   IIR_AR2 : constant Boolean := GEM.Getenv ("IIR_AR2", False);
-
    function IIR
      (Raw : in Data_Pairs; lagA, lagC : in Long_Float;
       iA : in Long_Float := 0.0;
       Start : in Long_Float := Long_Float'First)
       return Data_Pairs
    is
+      Use_AR2 : constant Boolean := GEM.Getenv ("IIR_AR2", False);
       Res : Data_Pairs := Raw;
       Start_Index : Integer;
       Ramp : Long_Float;
@@ -485,7 +484,7 @@ package body GEM.LTE.Primitives is
       -- these for better fits in the early part of the time series.
       Res (Start_Index).Value := iA;
       for I in Start_Index + 1 .. Raw'Last loop
-         if IIR_AR2 then
+         if Use_AR2 then
             Res (I).Value := Raw (I).Value + Mem * Res (I - 1).Value
               + (if I > Start_Index + 1 then lagC * Res (I - 2).Value else 0.0);
          else
@@ -605,18 +604,17 @@ package body GEM.LTE.Primitives is
    end FIR;
 
    -- Amplifies a tidal time series with an impulse array (i.e. Dirac comb)
-   Impulse_BG : constant Long_Float := GEM.Getenv ("IMPULSE_BG", 0.0);
-
    function Amplify
      (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float)
       return Data_Pairs
    is
+      Imp_BG : constant Long_Float := GEM.Getenv ("IMPULSE_BG", 0.0);
       Res : Data_Pairs := Raw;
    begin
       for I in Raw'Range loop
          -- Res(I).Value := Offset + Raw(I).Value * Impulse(Raw(I).Date + Ramp*(Raw(I).Date-Start));
          Res (I).Value :=
-           (Raw (I).Value + Impulse_BG) *
+           (Raw (I).Value + Imp_BG) *
            Impulse
              (Raw (I).Date + Ramp * (Raw (I).Date - Start) +
               Offset / 1_000_000.0 * (Raw (I).Date - Start)**2);
