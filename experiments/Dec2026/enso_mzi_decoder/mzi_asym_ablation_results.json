@@ -1,0 +1,778 @@
+{
+  "MZI_090_A1_ANC": {
+    "ltep_init": [
+      0.3,
+      0.9
+    ],
+    "asym_init": 1.0,
+    "dlod_ref": "TRUE",
+    "mean_tr": 0.6816,
+    "mean_val": 0.0107,
+    "mean_te": 0.0303,
+    "pos_decades": 8,
+    "pct_of_warm": 12.6,
+    "mean_dlod": 0.9772,
+    "mean_final_asym": 1.0,
+    "stitched_mean": 0.1192,
+    "stitched_per_leg": {
+      "NINO4": 0.056,
+      "NINO34": 0.1055,
+      "NINO3": 0.0571,
+      "NINO12": -0.0138,
+      "PDO": -0.0162,
+      "IODE": 0.5266
+    },
+    "per_decade": {
+      "1880": {
+        "mean_tr": 0.624,
+        "mean_val": -0.0325,
+        "mean_te": -0.4216,
+        "dlod": 0.9887,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2215,
+          0.8971
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1880"
+      },
+      "1890": {
+        "mean_tr": 0.6935,
+        "mean_val": 0.0169,
+        "mean_te": -0.1735,
+        "dlod": 0.9713,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2975,
+          0.8269
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1890"
+      },
+      "1900": {
+        "mean_tr": 0.6886,
+        "mean_val": -0.0359,
+        "mean_te": -0.1386,
+        "dlod": 0.9774,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.1156,
+          0.8353
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1900"
+      },
+      "1910": {
+        "mean_tr": 0.6991,
+        "mean_val": 0.1058,
+        "mean_te": 0.3441,
+        "dlod": 0.9721,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2769,
+          0.8107
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1910"
+      },
+      "1920": {
+        "mean_tr": 0.7318,
+        "mean_val": -0.2972,
+        "mean_te": 0.0709,
+        "dlod": 0.9772,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2819,
+          0.7685
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1920"
+      },
+      "1930": {
+        "mean_tr": 0.6222,
+        "mean_val": 0.3301,
+        "mean_te": 0.212,
+        "dlod": 0.9878,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.3454,
+          0.8642
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1930"
+      },
+      "1940": {
+        "mean_tr": 0.6499,
+        "mean_val": 0.1756,
+        "mean_te": 0.347,
+        "dlod": 0.9802,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.296,
+          0.8803
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1940"
+      },
+      "1950": {
+        "mean_tr": 0.7014,
+        "mean_val": 0.4205,
+        "mean_te": 0.4283,
+        "dlod": 0.9715,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.0513,
+          0.8162
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1950"
+      },
+      "1960": {
+        "mean_tr": 0.7282,
+        "mean_val": -0.3504,
+        "mean_te": 0.1855,
+        "dlod": 0.9673,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.0574,
+          0.7818
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1960"
+      },
+      "1970": {
+        "mean_tr": 0.6845,
+        "mean_val": 0.1158,
+        "mean_te": -0.1554,
+        "dlod": 0.9879,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2063,
+          0.8307
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1970"
+      },
+      "1980": {
+        "mean_tr": 0.6633,
+        "mean_val": 0.0457,
+        "mean_te": -0.1632,
+        "dlod": 0.9872,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.2484,
+          0.8693
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1980"
+      },
+      "1990": {
+        "mean_tr": 0.6423,
+        "mean_val": -0.146,
+        "mean_te": 0.0886,
+        "dlod": 0.9878,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.0447,
+          0.8328
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_1990"
+      },
+      "2000": {
+        "mean_tr": 0.7065,
+        "mean_val": -0.2735,
+        "mean_te": 0.0742,
+        "dlod": 0.9624,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.1691,
+          0.8011
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_2000"
+      },
+      "2010": {
+        "mean_tr": 0.7065,
+        "mean_val": 0.0742,
+        "mean_te": -0.2735,
+        "dlod": 0.9624,
+        "final_asym": 1.0,
+        "final_ltep": [
+          0.1691,
+          0.8011
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A1_ANC_2010"
+      }
+    }
+  },
+  "MZI_090_A626_CAL": {
+    "ltep_init": [
+      0.3,
+      0.9
+    ],
+    "asym_init": 6.26,
+    "dlod_ref": "FALSE",
+    "mean_tr": 0.6734,
+    "mean_val": 0.0627,
+    "mean_te": 0.0776,
+    "pos_decades": 9,
+    "pct_of_warm": 32.2,
+    "mean_dlod": 0.9989,
+    "mean_final_asym": 6.26,
+    "stitched_mean": 0.1767,
+    "stitched_per_leg": {
+      "NINO4": 0.2464,
+      "NINO34": 0.2151,
+      "NINO3": 0.0611,
+      "NINO12": 0.0374,
+      "PDO": 0.0104,
+      "IODE": 0.4898
+    },
+    "per_decade": {
+      "1880": {
+        "mean_tr": 0.7005,
+        "mean_val": -0.2048,
+        "mean_te": -0.0165,
+        "dlod": 0.9975,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3554,
+          0.8993
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1880"
+      },
+      "1890": {
+        "mean_tr": 0.6903,
+        "mean_val": 0.2441,
+        "mean_te": -0.2017,
+        "dlod": 0.9988,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3015,
+          0.8994
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1890"
+      },
+      "1900": {
+        "mean_tr": 0.6964,
+        "mean_val": 0.1767,
+        "mean_te": 0.0197,
+        "dlod": 0.9984,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3068,
+          0.8998
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1900"
+      },
+      "1910": {
+        "mean_tr": 0.6986,
+        "mean_val": 0.147,
+        "mean_te": 0.3694,
+        "dlod": 0.9992,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2872,
+          0.8998
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1910"
+      },
+      "1920": {
+        "mean_tr": 0.6231,
+        "mean_val": -0.2023,
+        "mean_te": 0.0713,
+        "dlod": 0.9992,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3122,
+          0.8999
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1920"
+      },
+      "1930": {
+        "mean_tr": 0.6916,
+        "mean_val": 0.0549,
+        "mean_te": 0.0532,
+        "dlod": 0.9983,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2986,
+          0.9004
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1930"
+      },
+      "1940": {
+        "mean_tr": 0.688,
+        "mean_val": 0.4854,
+        "mean_te": -0.1766,
+        "dlod": 0.9992,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3155,
+          0.8995
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1940"
+      },
+      "1950": {
+        "mean_tr": 0.6478,
+        "mean_val": -0.0469,
+        "mean_te": 0.3077,
+        "dlod": 0.9999,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3149,
+          0.8997
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1950"
+      },
+      "1960": {
+        "mean_tr": 0.6267,
+        "mean_val": -0.1455,
+        "mean_te": -0.0353,
+        "dlod": 0.9998,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2911,
+          0.9001
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1960"
+      },
+      "1970": {
+        "mean_tr": 0.636,
+        "mean_val": -0.0725,
+        "mean_te": 0.0555,
+        "dlod": 0.9995,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3082,
+          0.8997
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1970"
+      },
+      "1980": {
+        "mean_tr": 0.6736,
+        "mean_val": -0.0055,
+        "mean_te": 0.2292,
+        "dlod": 0.9984,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2861,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1980"
+      },
+      "1990": {
+        "mean_tr": 0.6859,
+        "mean_val": -0.1533,
+        "mean_te": -0.1901,
+        "dlod": 0.9987,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3078,
+          0.8994
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_1990"
+      },
+      "2000": {
+        "mean_tr": 0.6848,
+        "mean_val": 0.2995,
+        "mean_te": 0.3015,
+        "dlod": 0.9989,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3151,
+          0.9
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_2000"
+      },
+      "2010": {
+        "mean_tr": 0.6848,
+        "mean_val": 0.3015,
+        "mean_te": 0.2995,
+        "dlod": 0.9989,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3151,
+          0.9
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_CAL_2010"
+      }
+    }
+  },
+  "MZI_090_A626_ANC": {
+    "ltep_init": [
+      0.3,
+      0.9
+    ],
+    "asym_init": 6.26,
+    "dlod_ref": "TRUE",
+    "mean_tr": 0.6762,
+    "mean_val": 0.0032,
+    "mean_te": -0.0725,
+    "pos_decades": 6,
+    "pct_of_warm": -30.1,
+    "mean_dlod": 0.991,
+    "mean_final_asym": 6.26,
+    "stitched_mean": 0.041,
+    "stitched_per_leg": {
+      "NINO4": 0.0372,
+      "NINO34": 0.0421,
+      "NINO3": -0.1186,
+      "NINO12": -0.0779,
+      "PDO": -0.1434,
+      "IODE": 0.5066
+    },
+    "per_decade": {
+      "1880": {
+        "mean_tr": 0.676,
+        "mean_val": 0.2209,
+        "mean_te": -0.244,
+        "dlod": 0.9913,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2867,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1880"
+      },
+      "1890": {
+        "mean_tr": 0.6865,
+        "mean_val": 0.168,
+        "mean_te": 0.1903,
+        "dlod": 0.9906,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2805,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1890"
+      },
+      "1900": {
+        "mean_tr": 0.6827,
+        "mean_val": 0.3055,
+        "mean_te": -0.2843,
+        "dlod": 0.9904,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.303,
+          0.9005
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1900"
+      },
+      "1910": {
+        "mean_tr": 0.696,
+        "mean_val": -0.3418,
+        "mean_te": 0.2134,
+        "dlod": 0.9907,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3135,
+          0.8998
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1910"
+      },
+      "1920": {
+        "mean_tr": 0.6718,
+        "mean_val": 0.0789,
+        "mean_te": -0.1999,
+        "dlod": 0.9914,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2983,
+          0.9001
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1920"
+      },
+      "1930": {
+        "mean_tr": 0.6787,
+        "mean_val": 0.0756,
+        "mean_te": 0.1152,
+        "dlod": 0.9914,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3064,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1930"
+      },
+      "1940": {
+        "mean_tr": 0.6878,
+        "mean_val": -0.084,
+        "mean_te": 0.061,
+        "dlod": 0.991,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3068,
+          0.9005
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1940"
+      },
+      "1950": {
+        "mean_tr": 0.6915,
+        "mean_val": 0.007,
+        "mean_te": 0.2433,
+        "dlod": 0.9908,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3018,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1950"
+      },
+      "1960": {
+        "mean_tr": 0.6719,
+        "mean_val": 0.2263,
+        "mean_te": 0.0185,
+        "dlod": 0.991,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2894,
+          0.8998
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1960"
+      },
+      "1970": {
+        "mean_tr": 0.6879,
+        "mean_val": -0.2155,
+        "mean_te": -0.2194,
+        "dlod": 0.9904,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3012,
+          0.9002
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1970"
+      },
+      "1980": {
+        "mean_tr": 0.6546,
+        "mean_val": -0.1792,
+        "mean_te": -0.1438,
+        "dlod": 0.9912,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2911,
+          0.9001
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1980"
+      },
+      "1990": {
+        "mean_tr": 0.6597,
+        "mean_val": 0.1566,
+        "mean_te": -0.3924,
+        "dlod": 0.9913,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2984,
+          0.9003
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_1990"
+      },
+      "2000": {
+        "mean_tr": 0.6608,
+        "mean_val": -0.1558,
+        "mean_te": -0.2177,
+        "dlod": 0.9912,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3076,
+          0.9002
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_2000"
+      },
+      "2010": {
+        "mean_tr": 0.6608,
+        "mean_val": -0.2177,
+        "mean_te": -0.1558,
+        "dlod": 0.9912,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3076,
+          0.9002
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_090_A626_ANC_2010"
+      }
+    }
+  },
+  "MZI_085_A626_ANC": {
+    "ltep_init": [
+      0.3,
+      0.85
+    ],
+    "asym_init": 6.26,
+    "dlod_ref": "TRUE",
+    "mean_tr": 0.7046,
+    "mean_val": 0.041,
+    "mean_te": 0.0277,
+    "pos_decades": 7,
+    "pct_of_warm": 11.5,
+    "mean_dlod": 0.99,
+    "mean_final_asym": 6.26,
+    "stitched_mean": 0.1183,
+    "stitched_per_leg": {
+      "NINO4": 0.1229,
+      "NINO34": 0.1148,
+      "NINO3": -0.0075,
+      "NINO12": 0.0423,
+      "PDO": -0.0742,
+      "IODE": 0.5116
+    },
+    "per_decade": {
+      "1880": {
+        "mean_tr": 0.7071,
+        "mean_val": 0.3329,
+        "mean_te": 0.0007,
+        "dlod": 0.9899,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2961,
+          0.8498
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1880"
+      },
+      "1890": {
+        "mean_tr": 0.6905,
+        "mean_val": 0.0373,
+        "mean_te": 0.3511,
+        "dlod": 0.9897,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2956,
+          0.8502
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1890"
+      },
+      "1900": {
+        "mean_tr": 0.6826,
+        "mean_val": -0.1508,
+        "mean_te": -0.1938,
+        "dlod": 0.9909,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3212,
+          0.8501
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1900"
+      },
+      "1910": {
+        "mean_tr": 0.6935,
+        "mean_val": -0.0982,
+        "mean_te": -0.0616,
+        "dlod": 0.9909,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.3089,
+          0.8497
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1910"
+      },
+      "1920": {
+        "mean_tr": 0.7163,
+        "mean_val": 0.1674,
+        "mean_te": -0.2146,
+        "dlod": 0.9887,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2838,
+          0.85
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1920"
+      },
+      "1930": {
+        "mean_tr": 0.6831,
+        "mean_val": 0.291,
+        "mean_te": 0.0571,
+        "dlod": 0.9908,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2931,
+          0.8501
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1930"
+      },
+      "1940": {
+        "mean_tr": 0.7111,
+        "mean_val": -0.2107,
+        "mean_te": -0.3624,
+        "dlod": 0.989,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2877,
+          0.8498
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1940"
+      },
+      "1950": {
+        "mean_tr": 0.7255,
+        "mean_val": -0.0242,
+        "mean_te": -0.0136,
+        "dlod": 0.9895,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2797,
+          0.8499
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1950"
+      },
+      "1960": {
+        "mean_tr": 0.6881,
+        "mean_val": -0.0455,
+        "mean_te": -0.2444,
+        "dlod": 0.9911,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2948,
+          0.85
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1960"
+      },
+      "1970": {
+        "mean_tr": 0.6952,
+        "mean_val": 0.0423,
+        "mean_te": 0.2732,
+        "dlod": 0.9913,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2974,
+          0.8499
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1970"
+      },
+      "1980": {
+        "mean_tr": 0.7303,
+        "mean_val": -0.0089,
+        "mean_te": 0.5291,
+        "dlod": 0.9884,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2855,
+          0.85
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1980"
+      },
+      "1990": {
+        "mean_tr": 0.7213,
+        "mean_val": -0.0209,
+        "mean_te": 0.0044,
+        "dlod": 0.9887,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2939,
+          0.85
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_1990"
+      },
+      "2000": {
+        "mean_tr": 0.7098,
+        "mean_val": 0.2862,
+        "mean_te": -0.0232,
+        "dlod": 0.9906,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2947,
+          0.8502
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_2000"
+      },
+      "2010": {
+        "mean_tr": 0.7098,
+        "mean_val": -0.0232,
+        "mean_te": 0.2862,
+        "dlod": 0.9906,
+        "final_asym": 6.26,
+        "final_ltep": [
+          0.2947,
+          0.8502
+        ],
+        "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/mzi_asym_ablation/MZI_085_A626_ANC_2010"
+      }
+    }
+  }
+}

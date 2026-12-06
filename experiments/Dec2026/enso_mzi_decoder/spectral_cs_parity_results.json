@@ -1,0 +1,384 @@
+{
+  "mean_tr": 0.6975,
+  "mean_val": -0.0213,
+  "mean_te": -0.0117,
+  "pos_decades": 8,
+  "pct_of_warm": -4.9,
+  "mean_dlod": 0.9978,
+  "mean_mir_m": 0.7854,
+  "stitched_mean": 0.0988,
+  "stitched_per_leg": {
+    "NINO4": 0.043,
+    "NINO34": -0.0043,
+    "NINO3": -0.0942,
+    "NINO12": 0.0065,
+    "PDO": 0.1282,
+    "IODE": 0.5137
+  },
+  "per_decade": {
+    "1880": {
+      "mean_tr": 0.7289,
+      "mean_val": -0.0852,
+      "mean_te": 0.0278,
+      "dlod": 0.9968,
+      "mir_m": 0.8108,
+      "mir_f": 0.9796,
+      "final_ltep": [
+        0.0805,
+        0.4889
+      ],
+      "final_asym": 0.614,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1880",
+      "spec_score": 0.2827,
+      "spec_seed": {
+        "k": [
+          0.111,
+          0.543
+        ],
+        "asym": 0.61,
+        "delB": 0.769,
+        "besk": 0.34,
+        "imp": 3.29
+      },
+      "elapsed_s": 188.3
+    },
+    "1890": {
+      "mean_tr": 0.6496,
+      "mean_val": 0.1363,
+      "mean_te": 0.2661,
+      "dlod": 0.9991,
+      "mir_m": 0.8335,
+      "mir_f": 0.9933,
+      "final_ltep": [
+        0.3267,
+        0.7112
+      ],
+      "final_asym": 0.989,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1890",
+      "spec_score": 0.3029,
+      "spec_seed": {
+        "k": [
+          0.394,
+          0.711
+        ],
+        "asym": 0.99,
+        "delB": 0.706,
+        "besk": 0.369,
+        "imp": 2.08
+      },
+      "elapsed_s": 187.3
+    },
+    "1900": {
+      "mean_tr": 0.6427,
+      "mean_val": 0.026,
+      "mean_te": -0.4402,
+      "dlod": 1.0,
+      "mir_m": 0.8223,
+      "mir_f": 0.9082,
+      "final_ltep": [
+        0.4244,
+        0.6826
+      ],
+      "final_asym": 3.577,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1900",
+      "spec_score": 0.3027,
+      "spec_seed": {
+        "k": [
+          0.421,
+          0.683
+        ],
+        "asym": 3.58,
+        "delB": 0.788,
+        "besk": 0.299,
+        "imp": 2.44
+      },
+      "elapsed_s": 182.7
+    },
+    "1910": {
+      "mean_tr": 0.6804,
+      "mean_val": -0.1323,
+      "mean_te": -0.2581,
+      "dlod": 0.9988,
+      "mir_m": 0.7036,
+      "mir_f": 0.9702,
+      "final_ltep": [
+        0.3831,
+        0.8388
+      ],
+      "final_asym": 4.338,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1910",
+      "spec_score": 0.3013,
+      "spec_seed": {
+        "k": [
+          0.389,
+          0.849
+        ],
+        "asym": 4.34,
+        "delB": 0.738,
+        "besk": 0.051,
+        "imp": 2.11
+      },
+      "elapsed_s": 189.4
+    },
+    "1920": {
+      "mean_tr": 0.7551,
+      "mean_val": -0.0338,
+      "mean_te": 0.1241,
+      "dlod": 0.9985,
+      "mir_m": 0.7597,
+      "mir_f": 0.9738,
+      "final_ltep": [
+        0.3078,
+        0.233
+      ],
+      "final_asym": 5.711,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1920",
+      "spec_score": 0.3375,
+      "spec_seed": {
+        "k": [
+          0.327,
+          0.233
+        ],
+        "asym": 5.71,
+        "delB": 0.798,
+        "besk": 0.335,
+        "imp": 0.77
+      },
+      "elapsed_s": 190.4
+    },
+    "1930": {
+      "mean_tr": 0.7476,
+      "mean_val": 0.1187,
+      "mean_te": 0.1667,
+      "dlod": 0.9853,
+      "mir_m": 0.587,
+      "mir_f": 0.9674,
+      "final_ltep": [
+        0.2484,
+        0.1555
+      ],
+      "final_asym": 1.429,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1930",
+      "spec_score": 0.369,
+      "spec_seed": {
+        "k": [
+          0.272,
+          0.156
+        ],
+        "asym": 1.43,
+        "delB": 0.807,
+        "besk": 0.306,
+        "imp": 3.44
+      },
+      "elapsed_s": 190.1
+    },
+    "1940": {
+      "mean_tr": 0.686,
+      "mean_val": -0.1154,
+      "mean_te": -0.0434,
+      "dlod": 0.9991,
+      "mir_m": 0.784,
+      "mir_f": 0.9322,
+      "final_ltep": [
+        0.4318,
+        0.6683
+      ],
+      "final_asym": 6.181,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1940",
+      "spec_score": 0.3462,
+      "spec_seed": {
+        "k": [
+          0.444,
+          0.669
+        ],
+        "asym": 6.18,
+        "delB": 0.061,
+        "besk": 0.172,
+        "imp": 2.13
+      },
+      "elapsed_s": 187.8
+    },
+    "1950": {
+      "mean_tr": 0.6916,
+      "mean_val": -0.0151,
+      "mean_te": 0.2853,
+      "dlod": 0.9998,
+      "mir_m": 0.9006,
+      "mir_f": 0.9418,
+      "final_ltep": [
+        0.2418,
+        0.6311
+      ],
+      "final_asym": 5.461,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1950",
+      "spec_score": 0.3185,
+      "spec_seed": {
+        "k": [
+          0.247,
+          0.631
+        ],
+        "asym": 5.46,
+        "delB": 0.778,
+        "besk": 0.271,
+        "imp": 1.57
+      },
+      "elapsed_s": 191.6
+    },
+    "1960": {
+      "mean_tr": 0.6948,
+      "mean_val": -0.07,
+      "mean_te": -0.2167,
+      "dlod": 0.9957,
+      "mir_m": 0.845,
+      "mir_f": 0.9884,
+      "final_ltep": [
+        0.3053,
+        0.1429
+      ],
+      "final_asym": 5.909,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1960",
+      "spec_score": 0.3227,
+      "spec_seed": {
+        "k": [
+          0.3,
+          0.143
+        ],
+        "asym": 5.91,
+        "delB": 0.668,
+        "besk": 0.144,
+        "imp": 1.31
+      },
+      "elapsed_s": 188.5
+    },
+    "1970": {
+      "mean_tr": 0.6883,
+      "mean_val": 0.2092,
+      "mean_te": -0.4604,
+      "dlod": 0.9986,
+      "mir_m": 0.8394,
+      "mir_f": 0.9516,
+      "final_ltep": [
+        0.1522,
+        0.7095
+      ],
+      "final_asym": 1.859,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1970",
+      "spec_score": 0.2965,
+      "spec_seed": {
+        "k": [
+          0.149,
+          0.71
+        ],
+        "asym": 1.86,
+        "delB": 0.676,
+        "besk": 0.419,
+        "imp": 1.42
+      },
+      "elapsed_s": 190.2
+    },
+    "1980": {
+      "mean_tr": 0.7214,
+      "mean_val": -0.0352,
+      "mean_te": 0.4138,
+      "dlod": 0.999,
+      "mir_m": 0.8177,
+      "mir_f": 0.9866,
+      "final_ltep": [
+        0.2576,
+        0.4735
+      ],
+      "final_asym": 3.007,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1980",
+      "spec_score": 0.3528,
+      "spec_seed": {
+        "k": [
+          0.279,
+          0.473
+        ],
+        "asym": 3.01,
+        "delB": 0.678,
+        "besk": 0.146,
+        "imp": 2.55
+      },
+      "elapsed_s": 190.6
+    },
+    "1990": {
+      "mean_tr": 0.6971,
+      "mean_val": -0.1469,
+      "mean_te": 0.0551,
+      "dlod": 0.9991,
+      "mir_m": 0.8369,
+      "mir_f": 0.9718,
+      "final_ltep": [
+        0.4896,
+        0.8215
+      ],
+      "final_asym": 1.541,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_1990",
+      "spec_score": 0.3173,
+      "spec_seed": {
+        "k": [
+          0.45,
+          0.83
+        ],
+        "asym": 1.54,
+        "delB": 0.721,
+        "besk": 0.162,
+        "imp": 2.65
+      },
+      "elapsed_s": 191.7
+    },
+    "2000": {
+      "mean_tr": 0.6698,
+      "mean_val": -0.2918,
+      "mean_te": 0.0385,
+      "dlod": 0.9999,
+      "mir_m": 0.8114,
+      "mir_f": 0.9223,
+      "final_ltep": [
+        0.2744,
+        0.6894
+      ],
+      "final_asym": 4.855,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_2000",
+      "spec_score": 0.2953,
+      "spec_seed": {
+        "k": [
+          0.279,
+          0.689
+        ],
+        "asym": 4.85,
+        "delB": 0.797,
+        "besk": 0.262,
+        "imp": 1.77
+      },
+      "elapsed_s": 190.1
+    },
+    "2010": {
+      "mean_tr": 0.711,
+      "mean_val": 0.1373,
+      "mean_te": -0.1222,
+      "dlod": 0.9996,
+      "mir_m": 0.6442,
+      "mir_f": 0.9377,
+      "final_ltep": [
+        0.3021,
+        0.771
+      ],
+      "final_asym": 4.99,
+      "dir": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/spectral_cs_parity/CS_PARITY_2010",
+      "spec_score": 0.2947,
+      "spec_seed": {
+        "k": [
+          0.326,
+          0.771
+        ],
+        "asym": 4.99,
+        "delB": 0.813,
+        "besk": 0.168,
+        "imp": 2.82
+      },
+      "elapsed_s": 186.7
+    }
+  }
+}
