@@ -1,0 +1,54 @@
+{
+  "NPAC_SUBP": {
+    "box": "45-60N,145-230E",
+    "z_1cpy": 0.88,
+    "z_2cpy": -0.52,
+    "strobe_ratio": 1.573,
+    "peak_month": "Aug",
+    "cw_snr": 3.41,
+    "beat64_snr": 1.57,
+    "r_pdo": 0.1483,
+    "r_n34": 0.1491,
+    "r_n34_enso_band": 0.2352,
+    "dat_path": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/npac_lat_bands/npac_subp.dat"
+  },
+  "NPAC_KOE": {
+    "box": "30-45N,140-180E",
+    "z_1cpy": 2.47,
+    "z_2cpy": 1.57,
+    "strobe_ratio": 1.394,
+    "peak_month": "Sep",
+    "cw_snr": 9.77,
+    "beat64_snr": 11.54,
+    "r_pdo": -0.503,
+    "r_n34": -0.2769,
+    "r_n34_enso_band": -0.418,
+    "dat_path": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/npac_lat_bands/npac_koe.dat"
+  },
+  "NPAC_EAST": {
+    "box": "30-45N,180-240E",
+    "z_1cpy": -0.03,
+    "z_2cpy": 0.98,
+    "strobe_ratio": 1.271,
+    "peak_month": "Aug",
+    "cw_snr": 2.38,
+    "beat64_snr": 5.56,
+    "r_pdo": -0.28,
+    "r_n34": -0.1735,
+    "r_n34_enso_band": -0.2437,
+    "dat_path": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/npac_lat_bands/npac_east.dat"
+  },
+  "NPAC_SUBT": {
+    "box": "15-30N,140-240E",
+    "z_1cpy": 0.9,
+    "z_2cpy": -0.61,
+    "strobe_ratio": 1.312,
+    "peak_month": "Aug",
+    "cw_snr": 3.76,
+    "beat64_snr": 1.37,
+    "r_pdo": 0.1718,
+    "r_n34": 0.1017,
+    "r_n34_enso_band": 0.033,
+    "dat_path": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/enso_mzi_decoder/npac_lat_bands/npac_subt.dat"
+  }
+}

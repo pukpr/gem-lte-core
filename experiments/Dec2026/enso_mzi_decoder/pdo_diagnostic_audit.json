@@ -1,0 +1,78 @@
+{
+  "bands": {
+    "Full (all freqs)": {
+      "pdo_vs_n34": 0.5138,
+      "pdo_vs_F": 0.0285,
+      "warm_oos_pdo": 0.3273,
+      "warm_oos_n34": 0.3056,
+      "cold_oos_pdo": -0.075
+    },
+    "ENSO (1.5-8 yr)": {
+      "pdo_vs_n34": 0.6167,
+      "pdo_vs_F": 0.1143,
+      "warm_oos_pdo": 0.2663,
+      "warm_oos_n34": 0.3369,
+      "cold_oos_pdo": 0.116
+    },
+    "Decadal (8-25 yr)": {
+      "pdo_vs_n34": 0.5756,
+      "pdo_vs_F": 0.1335,
+      "warm_oos_pdo": 0.5688,
+      "warm_oos_n34": 0.5874,
+      "cold_oos_pdo": 0.0035
+    },
+    "Multidec (>25 yr)": {
+      "pdo_vs_n34": 0.4565,
+      "pdo_vs_F": 0.0764,
+      "warm_oos_pdo": 0.3397,
+      "warm_oos_n34": 0.6816,
+      "cold_oos_pdo": -0.4271
+    }
+  },
+  "lags": {
+    "-6": 0.455,
+    "-4": 0.5091,
+    "-2": 0.5342,
+    "0": 0.5138,
+    "2": 0.455,
+    "4": 0.3731,
+    "6": 0.289,
+    "8": 0.2137,
+    "10": 0.1566,
+    "12": 0.1144,
+    "14": 0.0792,
+    "16": 0.0503,
+    "18": 0.0288
+  },
+  "leaky_integrator": {
+    "0": {
+      "obs_n34_to_pdo": 0.5138,
+      "warm_n34_oos_to_pdo": 0.3169
+    },
+    "3": {
+      "obs_n34_to_pdo": 0.4941,
+      "warm_n34_oos_to_pdo": 0.3496
+    },
+    "6": {
+      "obs_n34_to_pdo": 0.4632,
+      "warm_n34_oos_to_pdo": 0.3539
+    },
+    "12": {
+      "obs_n34_to_pdo": 0.4151,
+      "warm_n34_oos_to_pdo": 0.3344
+    },
+    "18": {
+      "obs_n34_to_pdo": 0.3804,
+      "warm_n34_oos_to_pdo": 0.312
+    },
+    "24": {
+      "obs_n34_to_pdo": 0.3535,
+      "warm_n34_oos_to_pdo": 0.2934
+    },
+    "36": {
+      "obs_n34_to_pdo": 0.3123,
+      "warm_n34_oos_to_pdo": 0.2667
+    }
+  },
+  "warm_vs_cold_oos": {}
+}
