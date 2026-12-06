@@ -506,6 +506,103 @@ package body GEM.Zonal is
       end loop;
       return Res;
    end Forcing_Series;
+
+   function Meeus_R3 return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_R3");
+
+   procedure Lunar_RD (JD : Long_Float; Dist_Km, Dec_Rad : out Long_Float) is
+      T  : constant Long_Float := (JD - 2451545.0) / 36525.0;
+      L  : constant Long_Float := 218.3164477 + (481267.88123421 + (-0.0015786 + (1.85584E-6 - 1.53388E-8 * T) * T) * T) * T;
+      M  : constant Long_Float := 357.5291092 + (35999.0502909 + (-0.0001536 - 4.0833E-8 * T) * T) * T;
+      Mm : constant Long_Float := 134.9633964 + (477198.8675055 + (0.0087414 + (1.43741E-6 - 6.7972E-8 * T) * T) * T) * T;
+      DD : constant Long_Float := 297.8501921 + (445267.1114034 + (-1.8819E-3 + (1.831945E-6 - 8.84447E-9 * T) * T) * T) * T;
+      FF : constant Long_Float := 93.272095 + (483202.0175233 + (-0.0036539 + (-2.8361E-7 + 1.15833E-9 * T) * T) * T) * T;
+      A1 : constant Long_Float := 119.75 + 131.849 * T;
+      A2 : constant Long_Float := 53.09 + 479264.290 * T;
+      A3 : constant Long_Float := 313.45 + 481266.484 * T;
+      Eps : constant Long_Float := (23.43929111 + (-0.0130041667 + (-1.638889E-7 + 5.036111E-7 * T) * T) * T) * D2R;
+      E  : constant Long_Float := 1.0 - (0.002516 + 0.0000074 * T) * T;
+      V  : constant Vals := (DD * D2R, M * D2R, Mm * D2R, FF * D2R, A1 * D2R, A2 * D2R, A3 * D2R, L * D2R);
+      Lam : constant Long_Float := (L + Series (Lon, V, E, False)) * D2R;
+      Bet : constant Long_Float := Series (Lat, V, E, True) * D2R;
+      SDec : constant Long_Float := Sin (Bet) * Cos (Eps) + Cos (Bet) * Sin (Eps) * Sin (Lam);
+   begin
+      Dist_Km := 385000.56 + Series (Dist, V, E, False);
+      Dec_Rad := Arcsin (Long_Float'Max (-1.0, Long_Float'Min (1.0, SDec)));
+   end Lunar_RD;
+
+   function Meeus_R3_Series (T : LF_Vec) return LF_Vec is
+      Pi2 : constant Long_Float := 2.0 * Ada.Numerics.Pi;
+      First : constant Integer := T'First;
+      Last  : constant Integer := T'Last;
+      Dt : constant Long_Float :=
+        (if Last > First then T (First + 1) - T (First) else 1.0 / 12.0);
+      --  Calibrated R^3 (2) constants (from soi_fit.xlsm sheet 'R^3 (2)')
+      E7  : constant Long_Float := 0.771013509077864;
+      E9  : constant Long_Float := 0.962464665789425;
+      E10 : constant Long_Float := 0.2551627586257417;
+      B15 : constant Long_Float := 158.9446196496;
+      B16 : constant Long_Float := -244.50332934900962;
+      B17 : constant Long_Float := 136.89542749974723;
+      B18 : constant Long_Float := 13.358874832847498;
+      B19 : constant Long_Float := -1.2245051927634096;
+      B20 : constant Long_Float := -12.070897961224615;
+      B21 : constant Long_Float := -0.016847595473132356;
+      B22 : constant Long_Float := -13.625301043886292;
+      B23 : constant Long_Float := 0.15539924657547666;
+      B24 : constant Long_Float := -3.498031759213168;
+      B25 : constant Long_Float := -2.8172764932173724;
+      AE1 : constant Long_Float := 0.04970931002937495;
+      AF1 : constant Long_Float := 2.282497477963423;
+      AG1 : constant Long_Float := 17.70779530120601;
+      AH1 : constant Long_Float := -2.4924831517050814;
+      AK1 : constant Long_Float := 0.14351773633923084;
+      AL1 : constant Long_Float := 1.5696848920602011;
+      AM1 : constant Long_Float := 5.92424758072833;
+      AN1 : constant Long_Float := -1.6783877819434254;
+      K_Arr, L_Arr : LF_Vec (First - 1 .. Last + 1);
+      Res : LF_Vec (First .. Last);
+      Dist_Km, Dec_Rad, Ti, JD, M_Val, N_Val, Base1, Base2, O_Val : Long_Float;
+   begin
+      for I in First - 1 .. Last + 1 loop
+         if I = First - 1 then
+            Ti := T (First) - Dt;
+         elsif I = Last + 1 then
+            Ti := T (Last) + Dt;
+         else
+            Ti := T (I);
+         end if;
+         JD := 2451544.5 + (Ti - 2000.0) * 365.25;
+         Lunar_RD (JD, Dist_Km, Dec_Rad);
+         K_Arr (I) := Dist_Km / 400_000.0;
+         L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
+           + Cos (Dec_Rad + B23) * B22
+           + Cos (2.0 * Dec_Rad + B25) * B24;
+      end loop;
+      for I in First .. Last loop
+         Ti := T (I);
+         M_Val := (K_Arr (I - 1) - E9) * B15
+           + (K_Arr (I) - E9) * B16
+           + (K_Arr (I + 1) - E9) * B17
+           + (-0.20818060193097876) * Cos (Pi2 * 0.11298940041325654 * Ti + 0.20346211411573326)
+           + ( 0.7628675812690751 ) * Cos (Pi2 * 13.201758974340896  * Ti - 0.9135683753753863 )
+           + ( 0.9312731594903775 ) * Cos (Pi2 * 13.309288590979019  * Ti + 0.5862185216590058 );
+         N_Val := B18 * L_Arr (I - 1) + B19 * L_Arr (I) + B20 * L_Arr (I + 1)
+           + 0.6386881584884099 * Cos (Pi2 * 0.053764832001779284 * Ti + 0.04202357716880556);
+         Base1 := Long_Float'Max (1.0E-6, 1.0 + AE1 * (M_Val - AH1));
+         Base2 := Long_Float'Max (1.0E-6, 1.0 + AK1 * (M_Val - AN1));
+         O_Val := N_Val * E7
+           - N_Val * AF1 / (Base1 ** AG1)
+           - AL1 / (Base2 ** AM1)
+           + (-0.3440687100388024 ) * Cos (Pi2 * 0.053764832001779284 * Ti + 0.28323967270072686)
+           + (-0.06490360736764499) * Cos (Pi2 * 0.16675423241503584  * Ti - 2.001734699252108  )
+           + (-0.08353723311196568) * Cos (Pi2 * 0.05922456841147726  * Ti + 0.4093771059670214 )
+           + (-0.07445910646794361) * Cos (Pi2 * 0.10752966400355857  * Ti + 1.1132154105450178 )
+           + ( 0.06556558666713623) * Cos (Pi2 * 0.11298940041325654  * Ti - 0.9594378256181005 );
+         Res (I) := O_Val;
+      end loop;
+      return Res;
+   end Meeus_R3_Series;
 begin
    declare
       N : constant Integer := 17_166;   -- 1880-01-01 to 2021, every 3 days

@@ -16,7 +16,7 @@ PART                           FALSE
 FILTER                         0.0
 JERK                           0.0
 LEGS                           1
-TIDES                          POLY
+TIDES                          MEEUS_R3
 POLY_TIER                      Z52
 CLIMATE_INDEX                  soi_R3_2.dat
 DLOD_REF                       FALSE
@@ -24,7 +24,6 @@ TREND                          FALSE
 ACCEL                          FALSE
 F9                             0
 WRIDGE                         0.0
-EXT_TIDE_FILE                  xlsm_R3_2_colO.dat
 IIR_AR2                        TRUE
 IMPULSE_BG                     0.815510093711267
 IMPULSE_DC                     0.006999889325622

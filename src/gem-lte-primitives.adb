@@ -965,6 +965,24 @@ package body GEM.LTE.Primitives is
          end loop;
          return Res;
       end if;
+      --  TIDES=MEEUS_R3: analytic Meeus ch. 47 lunar R & declination -> R^3 (2)
+      if GEM.Zonal.Meeus_R3 then
+         declare
+            T : GEM.Zonal.LF_Vec (Template'Range);
+         begin
+            for I in T'Range loop
+               T (I) := Template (I).Date;
+            end loop;
+            declare
+               F : constant GEM.Zonal.LF_Vec := GEM.Zonal.Meeus_R3_Series (T);
+            begin
+               for I in Res'Range loop
+                  Res (I).Value := F (I);
+               end loop;
+            end;
+         end;
+         return Res;
+      end if;
       --  TIDES=POLY: Meeus-free compact gravitational polynomial forcing
       if GEM.Tidal_Poly.On then
          declare

@@ -85,8 +85,8 @@ ax.set_title("C. Fit Residual and Hi-Order Extreme-Event Spike Term (79/1640 mon
 ax.legend(loc="upper right", frameon=True, facecolor="white", framealpha=0.92, fontsize=8.8)
 
 ax.set_xlim(1882, 2019)
-fig.suptitle("Unified Ada lt.exe Replication of soi_fit.xlsm 'R^3 (2)' (INPUT_FIR1/2 + IMPULSE_DC + HI_ORDER + OUT_FILTER=TRI9)",
-             fontsize=12, fontweight="bold", y=0.992)
+fig.suptitle("Unified Analytic Ada lt.exe Replication of soi_fit.xlsm 'R^3 (2)' (TIDES=MEEUS_R3 + INPUT_FIR1/2 + IMPULSE_DC + HI_ORDER + TRI9)",
+             fontsize=11.5, fontweight="bold", y=0.992)
 fig.tight_layout(rect=[0, 0, 1, 0.972])
 fig.savefig(OUT_PNG, dpi=160, facecolor="white")
 print(f"Saved {OUT_PNG}")
