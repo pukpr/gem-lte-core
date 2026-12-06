@@ -1,0 +1,44 @@
+{
+  "NoBesk_MEEUS_R3_Match": {
+    "manifold_match": {
+      "cc_man_tr": 0.9626,
+      "cc_man_ho": 0.0649,
+      "cc_man_all": 0.9557
+    },
+    "ada_eval": {
+      "NAO": {
+        "Full": 0.3098,
+        "TR": 0.401,
+        "HO": -0.0086
+      },
+      "BALTIC_NA": {
+        "Full": 0.2247,
+        "TR": 0.2842,
+        "HO": -0.0739
+      },
+      "mean_TR": 0.3426,
+      "mean_HO": -0.0412
+    }
+  },
+  "NoBesk_MEEUS_R3_Mt_Match": {
+    "manifold_match": {
+      "cc_man_tr": 0.9642,
+      "cc_man_ho": 0.0394,
+      "cc_man_all": 0.9586
+    },
+    "ada_eval": {
+      "NAO": {
+        "Full": 0.3253,
+        "TR": 0.4898,
+        "HO": -0.1221
+      },
+      "BALTIC_NA": {
+        "Full": 0.314,
+        "TR": 0.3816,
+        "HO": -0.0805
+      },
+      "mean_TR": 0.4357,
+      "mean_HO": -0.1013
+    }
+  }
+}
