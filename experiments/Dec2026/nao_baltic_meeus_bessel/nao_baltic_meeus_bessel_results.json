@@ -1,0 +1,122 @@
+{
+  "D1_dLOD_Z52_PostBessel_Full": {
+    "besk": 0.20112,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.4116,
+        "TR": 0.4272,
+        "HO": 0.3117,
+        "HO_9mo": 0.3869
+      },
+      "BALTIC_NA": {
+        "Full": 0.3927,
+        "TR": 0.3804,
+        "HO": 0.4554,
+        "HO_9mo": 0.5831
+      }
+    },
+    "mean_Full": 0.4022,
+    "mean_TR": 0.4038,
+    "mean_HO": 0.3836
+  },
+  "M1_MEEUS_R3_PostBessel_Full": {
+    "besk": 0.20127,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.3882,
+        "TR": 0.3678,
+        "HO": 0.4949,
+        "HO_9mo": 0.6244
+      },
+      "BALTIC_NA": {
+        "Full": 0.3811,
+        "TR": 0.3723,
+        "HO": 0.4312,
+        "HO_9mo": 0.5175
+      }
+    },
+    "mean_Full": 0.3846,
+    "mean_TR": 0.37,
+    "mean_HO": 0.4631
+  },
+  "M3_MEEUS_R3_NoBessel_Full": {
+    "besk": 1e-05,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.4443,
+        "TR": 0.4428,
+        "HO": 0.4486,
+        "HO_9mo": 0.5659
+      },
+      "BALTIC_NA": {
+        "Full": 0.4272,
+        "TR": 0.4259,
+        "HO": 0.4397,
+        "HO_9mo": 0.5382
+      }
+    },
+    "mean_Full": 0.4357,
+    "mean_TR": 0.4344,
+    "mean_HO": 0.4441
+  },
+  "D2_dLOD_Z52_PostBessel_HO2000": {
+    "besk": 0.20121,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.3634,
+        "TR": 0.4714,
+        "HO": -0.0386,
+        "HO_9mo": -0.0427
+      },
+      "BALTIC_NA": {
+        "Full": 0.3469,
+        "TR": 0.3938,
+        "HO": 0.1106,
+        "HO_9mo": 0.2245
+      }
+    },
+    "mean_Full": 0.3551,
+    "mean_TR": 0.4326,
+    "mean_HO": 0.036
+  },
+  "M2_MEEUS_R3_PostBessel_HO2000": {
+    "besk": 0.2013,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.3873,
+        "TR": 0.4319,
+        "HO": 0.1419,
+        "HO_9mo": 0.1848
+      },
+      "BALTIC_NA": {
+        "Full": 0.2837,
+        "TR": 0.3723,
+        "HO": -0.044,
+        "HO_9mo": -0.021
+      }
+    },
+    "mean_Full": 0.3355,
+    "mean_TR": 0.4021,
+    "mean_HO": 0.049
+  },
+  "M4_MEEUS_R3_NoBessel_HO2000": {
+    "besk": -4e-05,
+    "per_leg": {
+      "NAO": {
+        "Full": 0.3754,
+        "TR": 0.4893,
+        "HO": -0.0976,
+        "HO_9mo": -0.1531
+      },
+      "BALTIC_NA": {
+        "Full": 0.3013,
+        "TR": 0.4408,
+        "HO": -0.1332,
+        "HO_9mo": -0.1235
+      }
+    },
+    "mean_Full": 0.3384,
+    "mean_TR": 0.4651,
+    "mean_HO": -0.1154
+  }
+}
