@@ -98,6 +98,90 @@ package body GEM.LTE.Primitives is
       end if;
    end Load_Aero;
 
+   --  Optional external tidal forcing file (EXT_TIDE_FILE): 2-column
+   --  (Date, Value) table interpolated onto Template(I).Date in Tide_Sum.
+   --  Loaded lazily on first call so both env vars and lt.exe.resp work.
+   Ext_Tide_Dates, Ext_Tide_Values : Aero_Series_P := null;
+   Ext_Tide_Checked : Boolean := False;
+
+   procedure Load_Ext_Tide is
+      Name : constant String := GEM.Getenv ("EXT_TIDE_FILE", "");
+      FT   : Text_IO.File_Type;
+      Line : String (1 .. 256);
+      Last : Natural;
+      N    : Natural := 0;
+      Max  : constant := 100_000;
+      D, V : Aero_Series (1 .. Max);
+   begin
+      Ext_Tide_Checked := True;
+      if Name'Length = 0 or else not Ada.Directories.Exists (Name) then
+         if Name'Length > 0 then
+            Text_IO.Put_Line ("EXT_TIDE_FILE " & Name & " not found");
+         end if;
+         return;
+      end if;
+      Text_IO.Open (FT, Text_IO.In_File, Name);
+      while not Text_IO.End_Of_File (FT) and N < Max loop
+         Text_IO.Get_Line (FT, Line, Last);
+         declare
+            S     : constant String := Line (1 .. Last);
+            Split : Natural := 0;
+         begin
+            for I in S'Range loop
+               if S (I) = ' ' or S (I) = ASCII.HT or S (I) = ',' then
+                  if I > S'First then
+                     Split := I;
+                     exit;
+                  end if;
+               end if;
+            end loop;
+            if Split > S'First then
+               N := N + 1;
+               D (N) := Long_Float'Value (S (S'First .. Split - 1));
+               V (N) := Long_Float'Value (S (Split + 1 .. S'Last));
+            end if;
+         exception
+            when Constraint_Error =>
+               null;
+         end;
+      end loop;
+      Text_IO.Close (FT);
+      if N >= 2 then
+         Ext_Tide_Dates := new Aero_Series'(D (1 .. N));
+         Ext_Tide_Values := new Aero_Series'(V (1 .. N));
+         Text_IO.Put_Line ("EXT_TIDE_FILE " & Name & ":" & N'Img & " rows");
+      end if;
+   end Load_Ext_Tide;
+
+   function Ext_Tide_At (T : Long_Float) return Long_Float is
+      Lo, Hi, Mid : Positive;
+      F           : Long_Float;
+   begin
+      if Ext_Tide_Dates = null then
+         return 0.0;
+      end if;
+      Lo := Ext_Tide_Dates'First;
+      Hi := Ext_Tide_Dates'Last;
+      if T < Ext_Tide_Dates (Lo) - 1.0E-4 or else T > Ext_Tide_Dates (Hi) + 1.0E-4 then
+         return 0.0;
+      end if;
+      if T <= Ext_Tide_Dates (Lo) then
+         return Ext_Tide_Values (Lo);
+      elsif T >= Ext_Tide_Dates (Hi) then
+         return Ext_Tide_Values (Hi);
+      end if;
+      while Hi - Lo > 1 loop
+         Mid := (Lo + Hi) / 2;
+         if Ext_Tide_Dates (Mid) <= T then
+            Lo := Mid;
+         else
+            Hi := Mid;
+         end if;
+      end loop;
+      F := (T - Ext_Tide_Dates (Lo)) / (Ext_Tide_Dates (Hi) - Ext_Tide_Dates (Lo));
+      return Ext_Tide_Values (Lo) + F * (Ext_Tide_Values (Hi) - Ext_Tide_Values (Lo));
+   end Ext_Tide_At;
+
    --  ALPHA piecewise gain (2026-10-02, replaces the exp(-alpha*|F-M_Min|)
    --  envelope tried first): the summed winding (LTE modulation) term is
    --  multiplied by ALPHA_GAIN while the manifold F is within an Alpha
@@ -859,6 +943,16 @@ package body GEM.LTE.Primitives is
       Res : Data_Pairs := Template;
       pragma Unreferenced (Ref_Time);
    begin
+      --  Optional external tidal forcing table (EXT_TIDE_FILE)
+      if not Ext_Tide_Checked then
+         Load_Ext_Tide;
+      end if;
+      if Ext_Tide_Dates /= null then
+         for I in Res'Range loop
+            Res (I).Value := Ext_Tide_At (Template (I).Date);
+         end loop;
+         return Res;
+      end if;
       --  TIDES=POLY: Meeus-free compact gravitational polynomial forcing
       if GEM.Tidal_Poly.On then
          declare
@@ -1043,6 +1137,7 @@ package body GEM.LTE.Primitives is
       return Data_Pairs
    is
       Res : Data_Pairs := Forcing;
+      Lead : constant Integer := GEM.Getenv ("LTE_LEAD", 0);
       Effective_Accel_Ref : constant Long_Float :=
         (if Accel_Ref = Long_Float'First then Res (Forcing'First).Date
          else Accel_Ref);
@@ -1051,6 +1146,9 @@ package body GEM.LTE.Primitives is
          declare
             LF : Long_Float := 0.0;
             WS : Long_Float := 0.0;  -- summed winding (LTE modulation) term
+            Idx : constant Integer :=
+              Integer'Max (Forcing'First, Integer'Min (Forcing'Last, I + Lead));
+            FV  : constant Long_Float := Forcing (Idx).Value;
             use Ada.Numerics.Long_Elementary_Functions;
             Pi : Long_Float := Ada.Numerics.Pi;
          begin
@@ -1062,9 +1160,9 @@ package body GEM.LTE.Primitives is
                   if NonLin = 1.0 then
                      SW :=
                        Sin
-                         (2.0 * Pi * Wave_Numbers (J) * Res (I).Value
+                         (2.0 * Pi * Wave_Numbers (J) * FV
                           + M.Phase) *
-                       Exp (Res (I).Value * Third);
+                       Exp (FV * Third);
                   else
                      --  Same waveform Regression_Factors fits with
                      --  NonLin /= 1: a*SPow(sin) + b*SPow(cos), where
@@ -1076,17 +1174,17 @@ package body GEM.LTE.Primitives is
                      --  the model by ~8% (p=1.5) to ~15% (p=2).
                      declare
                         Theta : constant Long_Float :=
-                          2.0 * Pi * Wave_Numbers (J) * Res (I).Value;
+                          2.0 * Pi * Wave_Numbers (J) * FV;
                      begin
                         SW :=
                           (Cos (M.Phase) * SPow (Sin (Theta), NonLin) +
                            Sin (M.Phase) * SPow (Cos (Theta), NonLin)) *
-                          Exp (Res (I).Value * Third);
+                          Exp (FV * Third);
                      end;
                   end if;
                   if Sinc > 0.0 then
                      WS :=
-                       WS + M.Amplitude * SW / (abs (Res (I).Value) + Sinc);
+                       WS + M.Amplitude * SW / (abs (FV) + Sinc);
                   else
                      WS := WS + M.Amplitude * SW;
                   end if;
@@ -1113,7 +1211,7 @@ package body GEM.LTE.Primitives is
             --  "**2" (an Integer literal) instead resolves to the safe
             --  repeated-multiplication overload, correct for any sign.
             LF :=
-              LF + Offset + K0 * Res (I).Value + Trend * Res (I).Date +
+              LF + Offset + K0 * FV + Trend * Res (I).Date +
               Accel *
                 (Res (I).Date -
                    Effective_Accel_Ref)**2; -- K0 is wavenumber=0 solution
@@ -2436,6 +2534,7 @@ package body GEM.LTE.Primitives is
       --  WRIDGE: per-column penalty on the winding columns 3 .. Base
       WR_On : constant Boolean := Winding_Penalty and then Winding_Ridge > 0.0;
       Penalty : Vector (1 .. (if WR_On then Base else 0)) := (others => 0.0);
+      Lead : constant Integer := GEM.Getenv ("LTE_LEAD", 0);
    begin
       for K in 1 .. (if WR_On then NM else 0) loop
          Penalty (2 + 2 * K - 1) := Winding_Ridge
@@ -2452,25 +2551,31 @@ package body GEM.LTE.Primitives is
         (if First in Forcing'Range then Forcing (First).Date else 0.0);
       Aero := 0.0;
       for I in First .. Last loop
-         RData (I - First + 1) := Data_Records (I).Value;
-         Factors_Matrix (I - First + 1, 1) := 1.0;  -- DC offset
-         Factors_Matrix (I - First + 1, 2) := Forcing (I).Value;
-         for K in DBLT'First .. NM loop  -- D.B.LT'First = 1
-            Value :=
-              Sin (2.0 * Pi * DBLT (K) * Forcing (I).Value);
-            if NonLin /= 1.0 then
-               Value := SPow (Value, NonLin);
-            end if;
-            Value := Value * Exp (Forcing (I).Value * Third);
-            Factors_Matrix (I - First + 1, 3 + (K - 1) * 2) := Value;
-            Value :=
-              Cos (2.0 * Pi * DBLT (K) * Forcing (I).Value);
-            if NonLin /= 1.0 then
-               Value := SPow (Value, NonLin);
-            end if;
-            Value := Value * Exp (Forcing (I).Value * Third);
-            Factors_Matrix (I - First + 1, 4 + (K - 1) * 2) := Value;
-         end loop;
+         declare
+            Idx : constant Integer :=
+              Integer'Max (Forcing'First, Integer'Min (Forcing'Last, I + Lead));
+            FV  : constant Long_Float := Forcing (Idx).Value;
+         begin
+            RData (I - First + 1) := Data_Records (I).Value;
+            Factors_Matrix (I - First + 1, 1) := 1.0;  -- DC offset
+            Factors_Matrix (I - First + 1, 2) := FV;
+            for K in DBLT'First .. NM loop  -- D.B.LT'First = 1
+               Value :=
+                 Sin (2.0 * Pi * DBLT (K) * FV);
+               if NonLin /= 1.0 then
+                  Value := SPow (Value, NonLin);
+               end if;
+               Value := Value * Exp (FV * Third);
+               Factors_Matrix (I - First + 1, 3 + (K - 1) * 2) := Value;
+               Value :=
+                 Cos (2.0 * Pi * DBLT (K) * FV);
+               if NonLin /= 1.0 then
+                  Value := SPow (Value, NonLin);
+               end if;
+               Value := Value * Exp (FV * Third);
+               Factors_Matrix (I - First + 1, 4 + (K - 1) * 2) := Value;
+            end loop;
+         end;
          if Trend then
             Factors_Matrix (I - First + 1, Base + 4) := Sin(4.0 * Pi * Ann_Freq * Forcing (I).Date);
             Factors_Matrix (I - First + 1, Base + 3) := Cos(4.0 * Pi * Ann_Freq * Forcing (I).Date);
