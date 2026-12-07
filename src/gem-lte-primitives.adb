@@ -700,10 +700,14 @@ package body GEM.LTE.Primitives is
 
    -- Amplifies a tidal time series with an impulse array (i.e. Dirac comb)
    function Amplify
-     (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float)
+     (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float;
+      Bg_Add : in Long_Float := 0.0)
       return Data_Pairs
    is
-      Imp_BG : constant Long_Float := GEM.Getenv ("IMPULSE_BG", 0.0);
+      Imp_BG : constant Long_Float :=
+        (if GEM.Getenv ("IMPULSE_BG", "") /= ""
+         then GEM.Getenv ("IMPULSE_BG", 0.0)
+         else Bg_Add);
       Imp_DC : constant Long_Float := GEM.Getenv ("IMPULSE_DC", 0.0);
       Res : Data_Pairs := Raw;
    begin

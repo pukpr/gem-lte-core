@@ -2746,7 +2746,10 @@ package body GEM.LTE.Primitives.Solution is
                          ZTau => D.B.ztau, ZDist => D.B.zdist, ZTilt => D.B.ztilt,
                          SsaA => D.B.ssaA, SsaP => D.B.ssaP), Extended_Template),
                     Offset => 0.0, Ramp => 0.0,
-                    Start => Extended_Template (Extended_Template'First).Date);
+                    Start => Extended_Template (Extended_Template'First).Date,
+                    Bg_Add => (if D.B.besK = 0.0 and then D.B.ImpA = 0.0
+                                 and then D.B.ImpB = 0.0 then D.B.bg
+                               else 0.0));
                --  Start_Index searches for the first Date STRICTLY
                --  GREATER than Start -- passing Initial_Conditions_Date
                --  itself would land one row LATE whenever it exactly
@@ -2787,7 +2790,10 @@ package body GEM.LTE.Primitives.Solution is
                          ZTau => D.B.ztau, ZDist => D.B.zdist, ZTilt => D.B.ztilt,
                          SsaA => D.B.ssaA, SsaP => D.B.ssaP), Data_Records),
                  Offset => 0.0, Ramp => 0.0,
-                 Start => Data_Records (Data_Records'First).Date);
+                 Start => Data_Records (Data_Records'First).Date,
+                 Bg_Add => (if D.B.besK = 0.0 and then D.B.ImpA = 0.0
+                              and then D.B.ImpB = 0.0 then D.B.bg
+                            else 0.0));
 
                F :=
                  IIR

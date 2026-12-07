@@ -58,7 +58,8 @@ package GEM.LTE.Primitives is
    generic
       with function Impulse (Time : in Long_Float) return Long_Float;
    function Amplify
-     (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float)
+     (Raw : in Data_Pairs; Offset, Ramp, Start : in Long_Float;
+      Bg_Add : in Long_Float := 0.0)
       return Data_Pairs;
 
    -- LTE models = Superposition of tides + Laplace's Tidal Eqn modulation
