@@ -48,9 +48,9 @@ def plot_pair(out_png: Path, suptitle: str, legs: list, xlim: tuple, shade_pre: 
         if xlim[1] > 2019.0:
             ax.axvline(2018.6, color="#b45309", lw=0.9, ls="--", alpha=0.75)
 
-        ax.plot(t, obs, color="#cbd5e1", lw=0.65, alpha=0.75, label="Observed (raw monthly)")
-        ax.plot(t, obs_t9, color="#2c3e50", lw=1.25, label="Observed (TRI9)")
-        ax.plot(t, mod_s, color=leg["color"], lw=1.2, alpha=0.92, label=leg["mod_label"])
+        ax.plot(t, obs, color="#93c5fd", lw=0.65, alpha=0.65, label="Observed (raw monthly)")
+        ax.plot(t, obs_t9, color="#1d4ed8", lw=1.25, label="Observed (TRI9)")
+        ax.plot(t, mod_s, color="#dc2626", lw=1.2, alpha=0.92, label=leg["mod_label"])
         ax.axhline(0, color="#666666", lw=0.6, ls=":")
         ax.grid(True, linestyle=":", color="#cccccc", alpha=0.8)
         ax.set_ylabel(leg["ylabel"])
