@@ -1,0 +1,481 @@
+{
+  "ATL4_Besk000_Raw_HO2000": {
+    "besk": 0.0,
+    "out_filter": "",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4198,
+        "HO_raw": 0.0194,
+        "TR_9mo": 0.4546,
+        "HO_9mo": 0.032,
+        "Full_9mo": 0.1327
+      },
+      "TNA": {
+        "TR_raw": 0.4893,
+        "HO_raw": 0.1043,
+        "TR_9mo": 0.5424,
+        "HO_9mo": 0.0842,
+        "Full_9mo": 0.6501
+      },
+      "NAO": {
+        "TR_raw": 0.2325,
+        "HO_raw": 0.0947,
+        "TR_9mo": 0.2863,
+        "HO_9mo": 0.1599,
+        "Full_9mo": 0.2204
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2399,
+        "HO_raw": 0.119,
+        "TR_9mo": 0.2735,
+        "HO_9mo": 0.1422,
+        "Full_9mo": 0.2113
+      }
+    },
+    "mean_TR_raw": 0.3454,
+    "mean_HO_raw": 0.0844,
+    "mean_TR_9mo": 0.3892,
+    "mean_HO_9mo": 0.1046
+  },
+  "ATL4_Besk002_Raw_HO2000": {
+    "besk": 0.02,
+    "out_filter": "",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4293,
+        "HO_raw": 0.0829,
+        "TR_9mo": 0.4673,
+        "HO_9mo": 0.1165,
+        "Full_9mo": 0.1641
+      },
+      "TNA": {
+        "TR_raw": 0.488,
+        "HO_raw": 0.1275,
+        "TR_9mo": 0.5405,
+        "HO_9mo": 0.1101,
+        "Full_9mo": 0.6497
+      },
+      "NAO": {
+        "TR_raw": 0.2308,
+        "HO_raw": 0.0971,
+        "TR_9mo": 0.2845,
+        "HO_9mo": 0.1602,
+        "Full_9mo": 0.218
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2444,
+        "HO_raw": 0.1165,
+        "TR_9mo": 0.2793,
+        "HO_9mo": 0.1349,
+        "Full_9mo": 0.2174
+      }
+    },
+    "mean_TR_raw": 0.3481,
+    "mean_HO_raw": 0.106,
+    "mean_TR_9mo": 0.3929,
+    "mean_HO_9mo": 0.1304
+  },
+  "ATL4_Besk004_Raw_HO2000": {
+    "besk": 0.04,
+    "out_filter": "",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4271,
+        "HO_raw": 0.0607,
+        "TR_9mo": 0.4608,
+        "HO_9mo": 0.072,
+        "Full_9mo": 0.1398
+      },
+      "TNA": {
+        "TR_raw": 0.4873,
+        "HO_raw": 0.1505,
+        "TR_9mo": 0.5414,
+        "HO_9mo": 0.1393,
+        "Full_9mo": 0.6499
+      },
+      "NAO": {
+        "TR_raw": 0.229,
+        "HO_raw": 0.0852,
+        "TR_9mo": 0.2836,
+        "HO_9mo": 0.1357,
+        "Full_9mo": 0.2136
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2451,
+        "HO_raw": 0.121,
+        "TR_9mo": 0.2802,
+        "HO_9mo": 0.1438,
+        "Full_9mo": 0.2188
+      }
+    },
+    "mean_TR_raw": 0.3471,
+    "mean_HO_raw": 0.1043,
+    "mean_TR_9mo": 0.3915,
+    "mean_HO_9mo": 0.1227
+  },
+  "ATL4_Besk000_TRI9_HO2000": {
+    "besk": 0.0,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4674,
+        "HO_raw": -0.0085,
+        "TR_9mo": 0.5043,
+        "HO_9mo": -0.0166,
+        "Full_9mo": 0.2354
+      },
+      "TNA": {
+        "TR_raw": 0.523,
+        "HO_raw": 0.0052,
+        "TR_9mo": 0.5772,
+        "HO_9mo": -0.0113,
+        "Full_9mo": 0.6429
+      },
+      "NAO": {
+        "TR_raw": 0.3616,
+        "HO_raw": 0.2785,
+        "TR_9mo": 0.4184,
+        "HO_9mo": 0.3525,
+        "Full_9mo": 0.329
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2588,
+        "HO_raw": 0.1833,
+        "TR_9mo": 0.3001,
+        "HO_9mo": 0.2338,
+        "Full_9mo": 0.2355
+      }
+    },
+    "mean_TR_raw": 0.4027,
+    "mean_HO_raw": 0.1146,
+    "mean_TR_9mo": 0.45,
+    "mean_HO_9mo": 0.1396
+  },
+  "ATL4_Besk002_TRI9_HO2000": {
+    "besk": 0.02,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4895,
+        "HO_raw": 0.0149,
+        "TR_9mo": 0.5253,
+        "HO_9mo": 0.0415,
+        "Full_9mo": 0.2827
+      },
+      "TNA": {
+        "TR_raw": 0.5226,
+        "HO_raw": 0.0328,
+        "TR_9mo": 0.5763,
+        "HO_9mo": 0.0233,
+        "Full_9mo": 0.6467
+      },
+      "NAO": {
+        "TR_raw": 0.3608,
+        "HO_raw": 0.2838,
+        "TR_9mo": 0.418,
+        "HO_9mo": 0.3584,
+        "Full_9mo": 0.3281
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2607,
+        "HO_raw": 0.2022,
+        "TR_9mo": 0.3022,
+        "HO_9mo": 0.2602,
+        "Full_9mo": 0.2439
+      }
+    },
+    "mean_TR_raw": 0.4084,
+    "mean_HO_raw": 0.1334,
+    "mean_TR_9mo": 0.4554,
+    "mean_HO_9mo": 0.1709
+  },
+  "ATL4_Besk004_TRI9_HO2000": {
+    "besk": 0.04,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.4816,
+        "HO_raw": 0.0252,
+        "TR_9mo": 0.5168,
+        "HO_9mo": 0.0213,
+        "Full_9mo": 0.2505
+      },
+      "TNA": {
+        "TR_raw": 0.5255,
+        "HO_raw": 0.0738,
+        "TR_9mo": 0.5798,
+        "HO_9mo": 0.0699,
+        "Full_9mo": 0.6489
+      },
+      "NAO": {
+        "TR_raw": 0.3647,
+        "HO_raw": 0.2831,
+        "TR_9mo": 0.4231,
+        "HO_9mo": 0.3539,
+        "Full_9mo": 0.3265
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2609,
+        "HO_raw": 0.1988,
+        "TR_9mo": 0.3026,
+        "HO_9mo": 0.2549,
+        "Full_9mo": 0.2433
+      }
+    },
+    "mean_TR_raw": 0.4082,
+    "mean_HO_raw": 0.1452,
+    "mean_TR_9mo": 0.4556,
+    "mean_HO_9mo": 0.175
+  },
+  "ATL4_Besk002_TRI9_Full": {
+    "besk": 0.02,
+    "out_filter": "TRI9",
+    "holdout_2000": false,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.3373,
+        "HO_raw": 0.4249,
+        "TR_9mo": 0.3576,
+        "HO_9mo": 0.3562,
+        "Full_9mo": 0.4547
+      },
+      "TNA": {
+        "TR_raw": 0.4744,
+        "HO_raw": 0.3549,
+        "TR_9mo": 0.5226,
+        "HO_9mo": 0.3267,
+        "Full_9mo": 0.6887
+      },
+      "NAO": {
+        "TR_raw": 0.3385,
+        "HO_raw": 0.4088,
+        "TR_9mo": 0.3982,
+        "HO_9mo": 0.5029,
+        "Full_9mo": 0.4015
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.2688,
+        "HO_raw": 0.4064,
+        "TR_9mo": 0.3169,
+        "HO_9mo": 0.4077,
+        "Full_9mo": 0.3444
+      }
+    },
+    "mean_TR_raw": 0.3547,
+    "mean_HO_raw": 0.3988,
+    "mean_TR_9mo": 0.3988,
+    "mean_HO_9mo": 0.3984
+  },
+  "ATL4_Scaled_Besk000_TRI9_HO2000": {
+    "besk": 0.0,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.7185,
+        "HO_raw": -0.1037,
+        "TR_9mo": 0.7718,
+        "HO_9mo": -0.1058,
+        "Full_9mo": 0.6301
+      },
+      "TNA": {
+        "TR_raw": 0.6606,
+        "HO_raw": -0.1275,
+        "TR_9mo": 0.7256,
+        "HO_9mo": -0.1043,
+        "Full_9mo": 0.6903
+      },
+      "NAO": {
+        "TR_raw": 0.5179,
+        "HO_raw": 0.1269,
+        "TR_9mo": 0.5517,
+        "HO_9mo": 0.1545,
+        "Full_9mo": 0.4856
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.3538,
+        "HO_raw": -0.1285,
+        "TR_9mo": 0.4334,
+        "HO_9mo": -0.1603,
+        "Full_9mo": 0.2795
+      }
+    },
+    "mean_TR_raw": 0.5627,
+    "mean_HO_raw": -0.0582,
+    "mean_TR_9mo": 0.6206,
+    "mean_HO_9mo": -0.054
+  },
+  "ATL4_Scaled_Besk002_TRI9_HO2000": {
+    "besk": 0.02,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.722,
+        "HO_raw": -0.1043,
+        "TR_9mo": 0.7752,
+        "HO_9mo": -0.1299,
+        "Full_9mo": 0.6606
+      },
+      "TNA": {
+        "TR_raw": 0.6682,
+        "HO_raw": -0.1107,
+        "TR_9mo": 0.732,
+        "HO_9mo": -0.0722,
+        "Full_9mo": 0.6952
+      },
+      "NAO": {
+        "TR_raw": 0.5295,
+        "HO_raw": 0.2029,
+        "TR_9mo": 0.5634,
+        "HO_9mo": 0.2317,
+        "Full_9mo": 0.5119
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.3523,
+        "HO_raw": -0.1015,
+        "TR_9mo": 0.4283,
+        "HO_9mo": -0.1366,
+        "Full_9mo": 0.2899
+      }
+    },
+    "mean_TR_raw": 0.568,
+    "mean_HO_raw": -0.0284,
+    "mean_TR_9mo": 0.6247,
+    "mean_HO_9mo": -0.0268
+  },
+  "ATL4_Scaled_Besk004_TRI9_HO2000": {
+    "besk": 0.04,
+    "out_filter": "TRI9",
+    "holdout_2000": true,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.7239,
+        "HO_raw": -0.1125,
+        "TR_9mo": 0.7775,
+        "HO_9mo": -0.1394,
+        "Full_9mo": 0.6639
+      },
+      "TNA": {
+        "TR_raw": 0.6712,
+        "HO_raw": -0.159,
+        "TR_9mo": 0.7358,
+        "HO_9mo": -0.1276,
+        "Full_9mo": 0.6896
+      },
+      "NAO": {
+        "TR_raw": 0.5287,
+        "HO_raw": 0.1948,
+        "TR_9mo": 0.5622,
+        "HO_9mo": 0.2233,
+        "Full_9mo": 0.5094
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.3544,
+        "HO_raw": -0.1308,
+        "TR_9mo": 0.433,
+        "HO_9mo": -0.1654,
+        "Full_9mo": 0.2811
+      }
+    },
+    "mean_TR_raw": 0.5696,
+    "mean_HO_raw": -0.0519,
+    "mean_TR_9mo": 0.6271,
+    "mean_HO_9mo": -0.0523
+  },
+  "ATL4_Scaled_Besk002_TRI9_Full": {
+    "besk": 0.02,
+    "out_filter": "TRI9",
+    "holdout_2000": false,
+    "per_leg": {
+      "AMO": {
+        "TR_raw": 0.6755,
+        "HO_raw": 0.0799,
+        "TR_9mo": 0.7262,
+        "HO_9mo": 0.0252,
+        "Full_9mo": 0.7064
+      },
+      "TNA": {
+        "TR_raw": 0.6204,
+        "HO_raw": 0.0768,
+        "TR_9mo": 0.685,
+        "HO_9mo": 0.0345,
+        "Full_9mo": 0.7562
+      },
+      "NAO": {
+        "TR_raw": 0.4915,
+        "HO_raw": 0.2579,
+        "TR_9mo": 0.5263,
+        "HO_9mo": 0.3042,
+        "Full_9mo": 0.4985
+      },
+      "STOCKHOLM": {
+        "TR_raw": 0.3458,
+        "HO_raw": 0.1039,
+        "TR_9mo": 0.4243,
+        "HO_9mo": 0.006,
+        "Full_9mo": 0.3595
+      }
+    },
+    "mean_TR_raw": 0.5333,
+    "mean_HO_raw": 0.1296,
+    "mean_TR_9mo": 0.5905,
+    "mean_HO_9mo": 0.0925
+  },
+  "stockholm_spectrum_audit": {
+    "lines": {
+      "Nodal (18.60 yr)": {
+        "freq_cpy": 0.05376,
+        "obs_SNR": 6.38,
+        "mod_SNR": 4.97
+      },
+      "Perigee (8.85 yr)": {
+        "freq_cpy": 0.11299,
+        "obs_SNR": 11.83,
+        "mod_SNR": 8.5
+      },
+      "CW-Ann Beat (6.37 yr)": {
+        "freq_cpy": 0.1568,
+        "obs_SNR": 20.5,
+        "mod_SNR": 16.01
+      },
+      "Mm alias (3.91 yr)": {
+        "freq_cpy": 0.25553,
+        "obs_SNR": 5.72,
+        "mod_SNR": 8.65
+      },
+      "Mf alias (3.80 yr)": {
+        "freq_cpy": 0.26296,
+        "obs_SNR": 12.4,
+        "mod_SNR": 8.65
+      },
+      "Draconic alias (2.37y)": {
+        "freq_cpy": 0.422,
+        "obs_SNR": 5.56,
+        "mod_SNR": 1.83
+      },
+      "Biennial (2.00 yr)": {
+        "freq_cpy": 0.5,
+        "obs_SNR": 7.16,
+        "mod_SNR": 3.89
+      },
+      "CW Pole Tide (1.186y)": {
+        "freq_cpy": 0.8432,
+        "obs_SNR": 34.01,
+        "mod_SNR": 120.75
+      },
+      "Annual Mirror (1.00y)": {
+        "freq_cpy": 1.0,
+        "obs_SNR": 20.83,
+        "mod_SNR": 18.91
+      }
+    },
+    "band_log_psd_cc": 0.2675
+  }
+}
