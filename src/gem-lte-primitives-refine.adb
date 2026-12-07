@@ -255,9 +255,9 @@ package body GEM.LTE.Primitives.Refine is
                  Impulse_Amplify
                    (Raw => Tide, Offset => 0.0, Ramp => 0.0,
                     Start => Ext (Ext'First).Date,
-                    Bg_Add => (if B.besK = 0.0 and then B.ImpA = 0.0
-                                 and then B.ImpB = 0.0 then B.bg
-                               else 0.0));
+                    Bg_Add => (if Use_LagC and then B.besK = 0.0
+                                 and then B.ImpA = 0.0 and then B.ImpB = 0.0
+                               then B.bg else 0.0));
                Ext_F : constant Data_Pairs :=
                  IIR (Raw => Shape (Imp), lagA => Der, lagC => Lag_C,
                       iA => Init_Val, Start => IDate - 0.1 / SPY);
@@ -283,9 +283,9 @@ package body GEM.LTE.Primitives.Refine is
                  Impulse_Amplify
                    (Raw => Tide, Offset => 0.0, Ramp => 0.0,
                     Start => Template (Template'First).Date,
-                    Bg_Add => (if B.besK = 0.0 and then B.ImpA = 0.0
-                                 and then B.ImpB = 0.0 then B.bg
-                               else 0.0));
+                    Bg_Add => (if Use_LagC and then B.besK = 0.0
+                                 and then B.ImpA = 0.0 and then B.ImpB = 0.0
+                               then B.bg else 0.0));
                F_Res : constant Data_Pairs :=
                  IIR (Raw => Shape (Imp), lagA => Der, lagC => Lag_C,
                       iA => Init_Val, Start => IDate);
