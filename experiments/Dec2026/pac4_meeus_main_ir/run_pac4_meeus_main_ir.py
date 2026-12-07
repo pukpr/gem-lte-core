@@ -121,6 +121,7 @@ def run_pac4(name: str, nm: int, ltep: list, r0: float, refine: bool = False,
     p = json.loads(SOI_P.read_text())
     p["besk"] = 0.0
     p["IR"] = 0.0
+    p["bg"] = float(MAIN_PARAMS["ImpulseBG"])
     p["ma"] = 1.0 - float(MAIN_PARAMS["integration_B8"])
     p["mp"] = float(MAIN_PARAMS["integration_C8"])
     p["init"] = float(r0)
@@ -164,11 +165,10 @@ TIDES                          MEEUS_MAIN
 DLOD_REF                       FALSE
 TREND                          FALSE
 ACCEL                          FALSE
-F9                             0
+F9                             -1
 WRIDGE                         {wridge:.6f}
 IR_SIDE                        {ir_side}
 IIR_AR2                        TRUE
-IMPULSE_BG                     {float(MAIN_PARAMS['ImpulseBG']):.12f}
 IMPULSE_DC                     0.000000000000
 IMPULSE_SIN_POW                {float(MAIN_PARAMS['impulseWidth']):.12f}
 INPUT_FIR1                     0.000000000000
@@ -213,6 +213,7 @@ def run_single_ir(name: str, fname: str, nm: int, ltep: list, r0: float,
     p = json.loads(SOI_P.read_text())
     p["besk"] = 0.0
     p["IR"] = float(ir_val)
+    p["bg"] = float(MAIN_PARAMS["ImpulseBG"])
     p["ma"] = 1.0 - float(MAIN_PARAMS["integration_B8"])
     p["mp"] = float(MAIN_PARAMS["integration_C8"])
     p["init"] = float(r0)
@@ -245,12 +246,11 @@ TIDES                          MEEUS_MAIN
 DLOD_REF                       FALSE
 TREND                          FALSE
 ACCEL                          FALSE
-F9                             0
+F9                             -1
 WRIDGE                         0.000000
 IR_SIDE                        {ir_side}
 IR_LAG                         {ir_lag}
 IIR_AR2                        TRUE
-IMPULSE_BG                     {float(MAIN_PARAMS['ImpulseBG']):.12f}
 IMPULSE_DC                     0.000000000000
 IMPULSE_SIN_POW                {float(MAIN_PARAMS['impulseWidth']):.12f}
 INPUT_FIR1                     0.000000000000
