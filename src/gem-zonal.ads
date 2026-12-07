@@ -81,10 +81,12 @@ package GEM.Zonal is
       Dist_Mult : Long_Float := 1.0; Tilt : Long_Float := 0.0;
       Ssa_A : Long_Float := 0.0; Ssa_P : Long_Float := 0.0) return LF_Vec;
 
-   --  TIDES=MEEUS_R3: analytic Meeus ch. 47 lunar distance R (km) and tropical
-   --  declination dec (rad) feeding the calibrated R^3 (2) tidal potential
-   --  directly (no external Col O lookup table).
+   --  TIDES=MEEUS_R3 / TIDES=MEEUS_MAIN: analytic Meeus ch. 47 lunar distance
+   --  R (km) and tropical declination dec (rad) feeding the calibrated
+   --  R^3 (2) or `main` tidal potential directly (no external Col O table).
    function Meeus_R3 return Boolean;
+   function Meeus_Main return Boolean;
    procedure Lunar_RD (JD : Long_Float; Dist_Km, Dec_Rad : out Long_Float);
    function Meeus_R3_Series (T : LF_Vec) return LF_Vec;
+   function Meeus_Main_Series (T : LF_Vec) return LF_Vec;
 end GEM.Zonal;

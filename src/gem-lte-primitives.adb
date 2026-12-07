@@ -965,8 +965,8 @@ package body GEM.LTE.Primitives is
          end loop;
          return Res;
       end if;
-      --  TIDES=MEEUS_R3: analytic Meeus ch. 47 lunar R & declination -> R^3 (2)
-      if GEM.Zonal.Meeus_R3 then
+      --  TIDES=MEEUS_R3 / MEEUS_MAIN: analytic Meeus ch. 47 lunar R & dec
+      if GEM.Zonal.Meeus_R3 or else GEM.Zonal.Meeus_Main then
          declare
             T : GEM.Zonal.LF_Vec (Template'Range);
          begin
@@ -974,7 +974,10 @@ package body GEM.LTE.Primitives is
                T (I) := Template (I).Date;
             end loop;
             declare
-               F : constant GEM.Zonal.LF_Vec := GEM.Zonal.Meeus_R3_Series (T);
+               F : constant GEM.Zonal.LF_Vec :=
+                 (if GEM.Zonal.Meeus_Main
+                  then GEM.Zonal.Meeus_Main_Series (T)
+                  else GEM.Zonal.Meeus_R3_Series (T));
             begin
                for I in Res'Range loop
                   Res (I).Value := F (I);

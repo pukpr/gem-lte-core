@@ -510,6 +510,9 @@ package body GEM.Zonal is
    function Meeus_R3 return Boolean is
      (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_R3");
 
+   function Meeus_Main return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_MAIN");
+
    procedure Lunar_RD (JD : Long_Float; Dist_Km, Dec_Rad : out Long_Float) is
       T  : constant Long_Float := (JD - 2451545.0) / 36525.0;
       L  : constant Long_Float := 218.3164477 + (481267.88123421 + (-0.0015786 + (1.85584E-6 - 1.53388E-8 * T) * T) * T) * T;
@@ -603,6 +606,81 @@ package body GEM.Zonal is
       end loop;
       return Res;
    end Meeus_R3_Series;
+
+   function Meeus_Main_Series (T : LF_Vec) return LF_Vec is
+      Pi2 : constant Long_Float := 2.0 * Ada.Numerics.Pi;
+      First : constant Integer := T'First;
+      Last  : constant Integer := T'Last;
+      Dt : constant Long_Float :=
+        (if Last > First then T (First + 1) - T (First) else 1.0 / 12.0);
+      --  Calibrated `main` constants (from soi_fit.xlsm sheet 'main')
+      E6  : constant Long_Float := 0.37864651240678365;
+      E7  : constant Long_Float := 0.501489340574798;
+      E9  : constant Long_Float := 0.962464665789425;
+      E10 : constant Long_Float := 0.2551627586257417;
+      B10 : constant Long_Float := -0.11978222498952128;
+      B11 : constant Long_Float := -0.044264402543514214;
+      B12 : constant Long_Float := -0.0608981045571754;
+      B13 : constant Long_Float := 0.06183436020674421;
+      B14 : constant Long_Float := 0.15358705794667118;
+      C12 : constant Long_Float := -0.0008480606685126733;
+      C13 : constant Long_Float := -0.005046470714538532;
+      C14 : constant Long_Float := -0.0024281167193758156;
+      B15 : constant Long_Float := 187.37864121403678;
+      B16 : constant Long_Float := -276.1887341217514;
+      B17 : constant Long_Float := 157.8539609746571;
+      B18 : constant Long_Float := 14.467741721572507;
+      B19 : constant Long_Float := -3.236677901708716;
+      B20 : constant Long_Float := -10.97641881630289;
+      B21 : constant Long_Float := 0.07623636289315217;
+      B22 : constant Long_Float := -8.9281982633649;
+      B23 : constant Long_Float := 0.049517817290362656;
+      B24 : constant Long_Float := -2.0633998079790468;
+      B25 : constant Long_Float := -3.0105549855742337;
+      K_Arr, L_Arr : LF_Vec (First - 1 .. Last + 1);
+      Res : LF_Vec (First .. Last);
+      Dist_Km, Dec_Rad, Ti, JD, M_Val, N_Val, M2, M3, M4, O_Val : Long_Float;
+   begin
+      for I in First - 1 .. Last + 1 loop
+         if I = First - 1 then
+            Ti := T (First) - Dt;
+         elsif I = Last + 1 then
+            Ti := T (Last) + Dt;
+         else
+            Ti := T (I);
+         end if;
+         JD := 2451544.5 + (Ti - 2000.0) * 365.25;
+         Lunar_RD (JD, Dist_Km, Dec_Rad);
+         K_Arr (I) := Dist_Km / 400_000.0;
+         L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
+           + Cos (Dec_Rad + B23) * B22
+           + Cos (2.0 * Dec_Rad + B25) * B24;
+      end loop;
+      for I in First .. Last loop
+         Ti := T (I);
+         M_Val := (K_Arr (I - 1) - E9) * B15
+           + (K_Arr (I) - E9) * B16
+           + (K_Arr (I + 1) - E9) * B17
+           + (-0.15013807697506415) * Cos (Pi2 * 0.1129894235732524  * Ti - 0.3521854363780256 )
+           + ( 0.33512855364313693) * Cos (Pi2 * 13.201767495579805  * Ti - 1.1707810675079058 )
+           + ( 0.384899344943814  ) * Cos (Pi2 * 13.309297181624252  * Ti + 0.7459096018327581 );
+         N_Val := B18 * L_Arr (I - 1) + B19 * L_Arr (I) + B20 * L_Arr (I + 1)
+           + 0.8467098008308904 * Cos (Pi2 * 0.05376484302222263 * Ti - 0.70984262771213);
+         M2 := M_Val * M_Val;
+         M3 := M2 * M_Val;
+         M4 := M2 * M2;
+         O_Val := C12 * (N_Val * N_Val) + C14 * M4 + C13 * M4 * N_Val
+           + B14 * M3 + B13 * M3 * N_Val + B12 * M2 + B11 * M2 * N_Val
+           + B10 * M_Val * N_Val + E6 * M_Val + E7 * N_Val
+           + (-0.40716098788372534 ) * Cos (Pi2 * 0.05376484302222263 * Ti - 0.9885849627163803 )
+           + (-0.02701563042121026 ) * Cos (Pi2 * 0.16675426659547504 * Ti - 0.5092431371510535 )
+           + (-0.02711191768202329 ) * Cos (Pi2 * 0.05922458055102976 * Ti - 0.5432607924699479 )
+           + (-0.011675757460572816) * Cos (Pi2 * 0.10752968604444527 * Ti - 0.2518445214267682 )
+           + ( 0.1351031348963793  ) * Cos (Pi2 * 0.1129894235732524  * Ti - 0.5211249494230434 );
+         Res (I) := O_Val;
+      end loop;
+      return Res;
+   end Meeus_Main_Series;
 begin
    declare
       N : constant Integer := 17_166;   -- 1880-01-01 to 2021, every 3 days
