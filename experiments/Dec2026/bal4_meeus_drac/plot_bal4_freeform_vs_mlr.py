@@ -133,46 +133,43 @@ def main():
              ylabel="Raw Monthly OOS Correlation (r)")
     ax.legend(fontsize=7.8, loc="upper right", frameon=True, facecolor="white")
 
-    # --- Panel C: 1940-1970 Contiguous Holdout (12-mo smoothed) ---
+    # --- Panel C: Full Span 1880-2026 (1940-1970 Contiguous Holdout, 12-mo smoothed) ---
     ax = axes[1, 0]
     t1 = np.array(s2_h6_1940["leg1"]["t"])
     o1 = ma12(s2_h6_1940["leg1"]["obs"])
     m1 = ma12(s2_h6_1940["leg1"]["mod"])
     tm1 = np.array(mlr1940["t"])
     mm1 = ma12(mlr1940["mod_full"])
-    # Standardize within 1935-1975 window for clean visual overlay
-    w1 = (t1 >= 1935.0) & (t1 <= 1975.0)
-    wm1 = (tm1 >= 1935.0) & (tm1 <= 1975.0)
-    ax.axvspan(1940.0, 1970.0, color="#fef3c7", alpha=0.35, label="30-yr Holdout (1940-1970)")
-    ax.plot(t1[w1], o1[w1], color=OBS_BLUE, lw=2.0, label="Observed baltic_3pt_na (12-mo)")
-    ax.plot(t1[w1], m1[w1], color=MOD_RED, lw=1.9,
-            label=f"lt.exe Free-Form H=6 REFINE (HO {s2_h6_1940['bal_HO']:+.3f} / 12m {s2_h6_1940['bal_HO_12m']:+.3f})")
-    ax.plot(tm1[wm1], mm1[wm1], color=MLR_GRAY, lw=1.4, ls="--", alpha=0.85,
-            label=f"LTE_MLR.py Springboard (HO {mlr1940['full_HO']:+.3f} / 12m {mlr1940['full_HO_12m']:+.3f})")
+    ax.axvspan(1940.0, 1970.0, color="#fef3c7", alpha=0.45, label="30-yr Holdout (1940-1970)")
+    ax.plot(t1, o1, color=OBS_BLUE, lw=1.4, alpha=0.9, label="Observed baltic_3pt_na (12-mo)")
+    ax.plot(t1, m1, color=MOD_RED, lw=1.35, alpha=0.9,
+            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_1940['bal_TR']:+.3f} / HO {s2_h6_1940['bal_HO']:+.3f}, 12m {s2_h6_1940['bal_HO_12m']:+.3f})")
+    ax.plot(tm1, mm1, color=MLR_GRAY, lw=1.0, ls="--", alpha=0.8,
+            label=f"LTE_MLR.py Springboard (TR {mlr1940['full_TR']:+.3f} / HO {mlr1940['full_HO']:+.3f}, 12m {mlr1940['full_HO_12m']:+.3f})")
     ax.axhline(0.0, color="#94a3b8", lw=0.7)
-    style_ax(ax, "C. 1940-1970 Contiguous Holdout on baltic_3pt_na.dat (12-mo Smoothed)",
+    ax.set_xlim(1880.0, 2026.0)
+    style_ax(ax, "C. Full Span 1880-2026: 1940-1970 Holdout on baltic_3pt_na.dat (12-mo)",
              ylabel="Baltic MSL Anomaly (12-mo)", xlabel="Year")
-    ax.legend(fontsize=7.8, loc="upper left", frameon=True, facecolor="white", framealpha=0.92)
+    ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
 
-    # --- Panel D: 2000-2025 Forward Holdout (12-mo smoothed) ---
+    # --- Panel D: Full Span 1880-2026 (2000-2025 Forward Holdout, 12-mo smoothed) ---
     ax = axes[1, 1]
     t2 = np.array(s2_h6_2000["leg1"]["t"])
     o2 = ma12(s2_h6_2000["leg1"]["obs"])
     m2 = ma12(s2_h6_2000["leg1"]["mod"])
     tm2 = np.array(mlr2000["t"])
     mm2 = ma12(mlr2000["mod_lte8"])
-    w2 = (t2 >= 1995.0) & (t2 <= 2026.0)
-    wm2 = (tm2 >= 1995.0) & (tm2 <= 2026.0)
-    ax.axvspan(2000.0, 2026.0, color="#fef3c7", alpha=0.35, label="25-yr Forward Holdout (2000-2025)")
-    ax.plot(t2[w2], o2[w2], color=OBS_BLUE, lw=2.0, label="Observed baltic_3pt_na (12-mo)")
-    ax.plot(t2[w2], m2[w2], color=MOD_RED, lw=1.9,
-            label=f"lt.exe Free-Form H=6 REFINE (HO {s2_h6_2000['bal_HO']:+.3f} / 12m {s2_h6_2000['bal_HO_12m']:+.3f}; 4-Leg {s2_h6_2000['mean4_HO']:+.3f})")
-    ax.plot(tm2[wm2], mm2[wm2], color=MLR_GRAY, lw=1.4, ls="--", alpha=0.85,
-            label=f"LTE_MLR.py Springboard H=8 (HO {mlr2000['lte8_HO']:+.3f} / 12m {mlr2000['lte8_HO_12m']:+.3f})")
+    ax.axvspan(2000.0, 2026.0, color="#fef3c7", alpha=0.45, label="25-yr Forward Holdout (2000-2025)")
+    ax.plot(t2, o2, color=OBS_BLUE, lw=1.4, alpha=0.9, label="Observed baltic_3pt_na (12-mo)")
+    ax.plot(t2, m2, color=MOD_RED, lw=1.35, alpha=0.9,
+            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_2000['bal_TR']:+.3f} / HO {s2_h6_2000['bal_HO']:+.3f}, 4-Leg {s2_h6_2000['mean4_HO']:+.3f})")
+    ax.plot(tm2, mm2, color=MLR_GRAY, lw=1.0, ls="--", alpha=0.8,
+            label=f"LTE_MLR.py Springboard H=8 (TR {mlr2000['lte8_TR']:+.3f} / HO {mlr2000['lte8_HO']:+.3f}, 12m {mlr2000['lte8_HO_12m']:+.3f})")
     ax.axhline(0.0, color="#94a3b8", lw=0.7)
-    style_ax(ax, "D. 2000-2025 Forward Holdout on baltic_3pt_na.dat (12-mo Smoothed)",
+    ax.set_xlim(1880.0, 2026.0)
+    style_ax(ax, "D. Full Span 1880-2026: 2000-2025 Holdout on baltic_3pt_na.dat (12-mo)",
              ylabel="Baltic MSL Anomaly (12-mo)", xlabel="Year")
-    ax.legend(fontsize=7.6, loc="upper left", frameon=True, facecolor="white", framealpha=0.92)
+    ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
     out_png = OUT_DIR / "bal4_freeform_vs_mlr.png"
