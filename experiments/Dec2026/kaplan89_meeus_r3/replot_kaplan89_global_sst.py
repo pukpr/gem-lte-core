@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """
-Backdate all 89 Clean Even-Parity MEEUS_R3 Quads (Trained 1950-2000) to 1880-2023
-and Replot kaplan89_meeus_r3_global_sst.png Across the Full 1880-2023 Span!
-=================================================================================
-- Evaluates each polished 1950-2000 SWEEP_EVEN_MEEUS_R3 quad over the full 1880-2023
-  template (TEST_ONLY=TRUE, IDATE=1950.0 -> exact algebraic backward IIR to 1880.0!),
-  producing BOTH 70-yr backward OOB (1880-1949) AND 23-yr forward HO (2000-2023)
-  from a single 50-yr (1950-2000) training window!
-- Plots full 1880-2023 span against the 3-dataset Global SST Consensus (Kaplan+HadSST4+NOAA)
-  alongside SWEEP_A, SWEEP_B, SWEEP_C_EX1950, and the prior dLOD+Bessel benchmark.
+Proper Clean 89-Quad Even-Parity MEEUS_R3 Sweep (Train 1950-2000 -> Full 1880-2023)
+===================================================================================
+Preserves the EXACT MEEUS_R3 SOI_SEED front-end from SWEEP_C (IMPULSE_SIN_POW=296.0177,
+IMPULSE_BG=0.8155, IMPULSE_DC=0.0070, INPUT_FIR1=-0.3912, INPUT_FIR2=-0.1971, NM=3,
+WRIDGE=0.002, YEAR=0.008037, IDATE=1880.0, besk=0, ACCEL=FALSE) while training strictly
+on real 1950-2000 SST (NO 1880-1949 zero-padding contamination!) and holding out BOTH:
+  - 70-yr Backward OOB (1880-1949)
+  - 23-yr Forward HO   (2000-2023)
+Then replots kaplan89_meeus_r3_global_sst.png at full monthly resolution (1880-2023).
 """
 import concurrent.futures
+import json
 import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -23,9 +25,10 @@ import matplotlib.pyplot as plt
 
 EXP = Path("/home/paul/gemini/gem-lte-core/experiments")
 OUT_M3 = EXP / "Dec2026/kaplan89_meeus_r3"
-NEW_EVEN = EXP / "Dec2026/kaplan89_parity_sweep/SWEEP_EVEN_MEEUS_R3"
-BACK_DIR = EXP / "Dec2026/kaplan89_parity_sweep/SWEEP_EVEN_MEEUS_R3_1880"
+SWEEP_DIR = OUT_M3 / "SWEEP_D_Clean1950_2000"
+SWEEP_C_DIR = OUT_M3 / "SWEEP_C_Uniform_EX1950"
 EXTRAP_SRC = EXP / "Oct2026_quad5_besk/_global_sst/extrap1880"
+SOI_SEED = EXP / "Dec2026/soi/lt.exe.p"
 ENSO_OPT = EXP / "Feb2026/enso_opt"
 DLOD3 = EXP / "Dec2026/dlod3.dat"
 RAW = EXP / "Oct2026_quad5_refine/_global_sst/raw"
@@ -42,30 +45,71 @@ TEAL     = "#0d9488"
 SLATE    = "#475569"
 
 
-def backdate_one(qname):
-    src_wd = NEW_EVEN / qname
-    wd = BACK_DIR / qname
+def run_one_clean(qname):
+    wd = SWEEP_DIR / qname
     if wd.exists():
         shutil.rmtree(wd)
     wd.mkdir(parents=True)
     (wd / "lt.exe").symlink_to(ENSO_OPT)
     shutil.copy2(EXTRAP_SRC / qname / f"{qname}.dat", wd / f"{qname}.dat")
-    shutil.copy2(src_wd / "lt.exe.p", wd / "lt.exe.p")
-    # Use IDATE 1880.0 so IIR integrates FORWARD from 1880->2023 (no backward 1/Mem^840 blowup!)
-    # while keeping TRAIN_START=1950.0, TRAIN_END=2000.0!
-    resp_txt = (src_wd / "lt.exe.resp").read_text()
-    resp_txt = resp_txt.replace("IDATE                          1950.0", "IDATE                          1880.0")
-    resp_txt = resp_txt.replace("INIT_DATE                      1950.0", "INIT_DATE                      1880.0")
-    (wd / "lt.exe.resp").write_text(resp_txt)
+
+    # Seed from SOI_SEED with besk=0 (identical to SWEEP_C, zero peeking at 2000-2023!)
+    p = json.loads(SOI_SEED.read_text())
+    p["besk"] = 0.0
+    (wd / "lt.exe.p").write_text(json.dumps(p, indent=2) + "\n")
+
+    # Exact SWEEP_C MEEUS_R3 front-end, trained strictly on 1950.0..2000.0 (IDATE=1880.0)!
+    resp = f"""-FSTART                        0.1
+FLIP                           0.0015
+SPREAD_MIN                     0.000001
+SPREAD_MAX                     0.45
+MAXH                           30
+NH                             "1"
+NM                             3
+YEAR                           0.00803700
+DECAY                          48.0
+DTW                            3
+IDATE                          1880.0
+INIT_DATE                      1880.0
+STRICT_IDATE                   TRUE
+THRESHOLD_ACTION               CATCHUP
+PART                           FALSE
+FILTER                         0.0
+JERK                           0.0
+LEGS                           1
+TIDES                          MEEUS_R3
+CLIMATE_INDEX                  {qname}.dat
+DLOD_REF                       FALSE
+TREND                          TRUE
+ACCEL                          FALSE
+F9                             0
+WRIDGE                         0.002
+IIR_AR2                        TRUE
+IMPULSE_BG                     0.815510093711267
+IMPULSE_DC                     0.006999889325622
+IMPULSE_SIN_POW                296.0176965134756
+INPUT_FIR1                     -0.391193827288136
+INPUT_FIR2                     -0.197052805498931
+OUT_FILTER                     TRI9
+TRAIN_START                    1950.0
+TRAIN_END                      2000.0
+EXCLUDE                        FALSE
+"""
+    (wd / "lt.exe.resp").write_text(resp)
+
     env = os.environ.copy()
     env.update({
         "EXCLUDE": "FALSE", "TRAIN_START": "1950.0", "TRAIN_END": "2000.0",
-        "MATHIEU_ANN": "FALSE", "REFINE_ANNF": "FALSE",
         "NUMBER_OF_PROCESSORS": "1", "TIMEOUT": "0",
-        "REFINE": "FALSE", "TEST_ONLY": "TRUE",
+        "REFINE": "TRUE", "TEST_ONLY": "FALSE",
+        "REFINE_ROUNDS": "2", "REFINE_ITERS": "8", "REFINE_LAM": "0.05",
+        "REFINE_ANCHOR_SEED": "FALSE", "REFINE_HARM_SCREEN": "FALSE",
     })
     subprocess.run("ulimit -s unlimited && ./lt.exe", shell=True, cwd=wd, env=env,
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=60)
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=120)
+    env["REFINE"] = "FALSE"; env["TEST_ONLY"] = "TRUE"
+    subprocess.run("ulimit -s unlimited && ./lt.exe", shell=True, cwd=wd, env=env,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True, timeout=90)
     return qname
 
 
@@ -97,16 +141,17 @@ def style_ax(ax, title, ylabel="", xlabel=""):
 
 
 def main():
-    BACK_DIR.mkdir(parents=True, exist_ok=True)
-    dl = BACK_DIR / "dlod3.dat"
+    SWEEP_DIR.mkdir(parents=True, exist_ok=True)
+    dl = SWEEP_DIR / "dlod3.dat"
     if not dl.exists():
         dl.symlink_to(DLOD3)
 
-    quads = sorted([p.name for p in NEW_EVEN.iterdir() if p.is_dir() and p.name.startswith("k")])
-    print(f"Backdating {len(quads)} clean Even MEEUS_R3 quads (trained 1950-2000) to 1880-2023...", flush=True)
+    quads = sorted([p.name for p in EXTRAP_SRC.iterdir() if p.is_dir() and p.name.startswith("k")])
+    t0 = time.time()
+    print(f"Running proper SWEEP_D_Clean1950_2000 (exact SWEEP_C MEEUS_R3 front-end, Train 1950-2000) on {len(quads)} quads...", flush=True)
     with concurrent.futures.ThreadPoolExecutor(max_workers=8) as ex:
-        list(ex.map(backdate_one, quads))
-    print("Backdating complete.", flush=True)
+        list(ex.map(run_one_clean, quads))
+    print(f"Done in {time.time()-t0:.1f}s.", flush=True)
 
     # Load 3-dataset Consensus Global SST (1880-2023)
     nc_1950 = G.load_kaplan(EXP / "Feb2026/k_sst/sst.mean.anom.nc")
@@ -123,9 +168,9 @@ def main():
             noaa_raw[int(x[0][:4]) * 12 + int(x[0][4:]) - 1] = float(x[1])
     noaa = A.rebase_1961_1990(noaa_raw)
 
-    keys, t, mod_new = apportion_dir(BACK_DIR, nc_1950)
+    keys, t, mod_d = apportion_dir(SWEEP_DIR, nc_1950)
     _, _, mod_old_a = apportion_dir(OUT_M3 / "SWEEP_A_Uniform_HO2000", nc_1950)
-    _, _, mod_old_c = apportion_dir(OUT_M3 / "SWEEP_C_Uniform_EX1950", nc_1950)
+    _, _, mod_old_c = apportion_dir(SWEEP_C_DIR, nc_1950)
 
     cons = np.array([
         np.nanmean([kap.get(int(k), np.nan), had.get(int(k), np.nan), noaa.get(int(k), np.nan)])
@@ -134,40 +179,39 @@ def main():
     m_base = (t >= 1961.0) & (t < 1991.0) & np.isfinite(cons)
     cons = cons - np.nanmean(cons[m_base])
 
-    # Load prior dLOD+Bessel 89-quad benchmark
     pr = np.loadtxt(PRIOR_TXT, comments="#")
     pr_t, pr_m = pr[:, 0], pr[:, 2]
     pr_m = pr_m - np.nanmean(pr_m[(pr_t >= 1961.0) & (pr_t < 1991.0)])
 
     windows = [
-        ("Full_1880_2023", 1880.0, 2023.0),
-        ("OOB_1880_1949",  1880.0, 1949.99),
+        ("Full_1880_2023",  1880.0, 2023.0),
+        ("OOB_1880_1949",   1880.0, 1949.99),
         ("Train_1950_2000", 1950.0, 1999.99),
-        ("HO_2000_2023",   2000.0, 2023.0),
+        ("HO_2000_2023",    2000.0, 2023.0),
     ]
-    ev_new = A.eval_windows(t, mod_new,   cons, windows)
+    ev_d   = A.eval_windows(t, mod_d,     cons, windows)
     ev_old = A.eval_windows(t, mod_old_a, cons, windows)
     ev_c   = A.eval_windows(t, mod_old_c, cons, windows)
-    print("NEW Clean Even MEEUS_R3 (Train 1950-2000 -> Back OOB 1880-1949 & Fwd HO 2000-2023):")
-    for w_k, v in ev_new.items():
+    print("\nSWEEP_D_Clean1950_2000 (Exact MEEUS_R3 Front-End, Train 1950-2000 -> Back 1880-1949 & Fwd 2000-2023):")
+    for w_k, v in ev_d.items():
         print(f"  {w_k:<16s}: raw={v['CC_raw']:+.3f}, detr={v['CC_detr']:+.3f}, RMS={v['RMS']:.3f}")
 
     # Plot 3-panel 1880-2023 dashboard
     fig, axes = plt.subplots(3, 1, figsize=(14.6, 11.4), dpi=160, facecolor="white", sharex=True)
     fig.suptitle(
-        "Global SST from 89 Apportioned Kaplan SST Quads (1880-2023, Full Monthly) — Clean Even-Parity TIDES=MEEUS_R3",
+        "Global SST from 89 Apportioned Kaplan SST Quads (1880-2023, Monthly) — Clean Even-Parity TIDES=MEEUS_R3",
         fontsize=13.0, fontweight="bold", y=0.985, color="#0f172a",
     )
 
-    # Panel A: Full 1880-2023 (Trained 1950-2000 -> 70-yr Back OOB 1880-1949 & 23-yr Fwd HO 2000-2023!)
+    # Panel A: Dual-Ended Blind Extrapolation (1880-2023)
     ax = axes[0]
     ax.axvspan(1880.0, 1950.0, color="#fee2e2", alpha=0.38, label="70-yr Backward OOB (1880-1949)")
     ax.axvspan(2000.0, 2023.5, color="#fef3c7", alpha=0.45, label="23-yr Forward HO (2000-2023)")
     ax.plot(t, cons, color=OBS_BLUE, lw=1.0, alpha=0.88, label="Observed Global SST Consensus (Kaplan+HadSST4+NOAA)")
-    ax.plot(t, mod_new, color=MOD_RED, lw=1.2, alpha=0.92,
-            label=(f"Clean Even MEEUS_R3 (Train 1950-2000, H=1..4): Full {ev_new['Full_1880_2023']['CC_raw']:+.3f} | "
-                   f"Back OOB {ev_new['OOB_1880_1949']['CC_raw']:+.3f} | Fwd HO {ev_new['HO_2000_2023']['CC_raw']:+.3f}"))
-    ax.plot(t, mod_old_a, color=SLATE, lw=0.85, ls="--", alpha=0.72,
+    ax.plot(t, mod_d, color=MOD_RED, lw=1.25, alpha=0.94,
+            label=(f"Clean Even MEEUS_R3 (Train 1950-2000): Full {ev_d['Full_1880_2023']['CC_raw']:+.3f} | "
+                   f"Back OOB {ev_d['OOB_1880_1949']['CC_raw']:+.3f} | Fwd HO {ev_d['HO_2000_2023']['CC_raw']:+.3f}"))
+    ax.plot(t, mod_old_a, color=SLATE, lw=0.85, ls="--", alpha=0.68,
             label=f"Prior Zero-Padded SWEEP_A (Train 1880-2000): Full {ev_old['Full_1880_2023']['CC_raw']:+.3f} | Fwd HO {ev_old['HO_2000_2023']['CC_raw']:+.3f}")
     ax.axvline(1950.0, color="#991b1b", ls="--", lw=1.0)
     ax.axvline(2000.0, color="#92400e", ls="--", lw=1.0)
@@ -182,29 +226,29 @@ def main():
     ax.axvspan(1880.0, 1950.0, color="#fee2e2", alpha=0.38)
     ax.axvspan(2000.0, 2023.5, color="#fef3c7", alpha=0.45)
     c_dt = A.detr_lin(t, cons)
-    n_dt = A.detr_lin(t, mod_new)
+    d_dt = A.detr_lin(t, mod_d)
     a_dt = A.detr_lin(t, mod_old_a)
     ax.plot(t, c_dt, color=OBS_BLUE, lw=0.95, alpha=0.85, label="Detrended Consensus SST (1880-2023)")
-    ax.plot(t, n_dt, color=MOD_RED, lw=1.15, alpha=0.92,
-            label=(f"Detrended Clean Even MEEUS_R3: Full {ev_new['Full_1880_2023']['CC_detr']:+.3f} | "
-                   f"Back OOB {ev_new['OOB_1880_1949']['CC_detr']:+.3f} | Fwd HO {ev_new['HO_2000_2023']['CC_detr']:+.3f}"))
-    ax.plot(t, a_dt, color=SLATE, lw=0.80, ls="--", alpha=0.70,
+    ax.plot(t, d_dt, color=MOD_RED, lw=1.2, alpha=0.94,
+            label=(f"Detrended Clean Even MEEUS_R3: Full {ev_d['Full_1880_2023']['CC_detr']:+.3f} | "
+                   f"Back OOB {ev_d['OOB_1880_1949']['CC_detr']:+.3f} | Fwd HO {ev_d['HO_2000_2023']['CC_detr']:+.3f}"))
+    ax.plot(t, a_dt, color=SLATE, lw=0.80, ls="--", alpha=0.68,
             label=f"Detrended Prior SWEEP_A: Full {ev_old['Full_1880_2023']['CC_detr']:+.3f} | Fwd HO {ev_old['HO_2000_2023']['CC_detr']:+.3f}")
     ax.axvline(1950.0, color="#991b1b", ls="--", lw=1.0)
     ax.axvline(2000.0, color="#92400e", ls="--", lw=1.0)
     ax.axhline(0.0, color="#94a3b8", lw=0.7)
-    style_ax(ax, "B. Linearly Detrended Global SST (1880-2023) — Pure Interannual & Multidecadal Skill",
+    style_ax(ax, "B. Linearly Detrended Global SST (1880-2023) — Full-Amplitude Interannual & Multidecadal Skill",
              ylabel="Detrended SST (°C)")
     ax.legend(fontsize=7.8, loc="upper left", frameon=True, facecolor="white", framealpha=0.93)
 
-    # Panel C: 70-Year Backward OOB Comparison (1880-1949): Clean 1950-2000 vs SWEEP_C 1950-2023 vs Prior dLOD+Bessel
+    # Panel C: 70-Year Backward OOB Comparison (1880-1949)
     ax = axes[2]
     ax.axvspan(1880.0, 1950.0, color="#fee2e2", alpha=0.38, label="70-yr Backward OOB (1880-1949)")
     ax.plot(t, cons, color=OBS_BLUE, lw=1.0, alpha=0.88, label="Observed Global SST Consensus")
-    ax.plot(t, mod_old_c, color=MOD_RED, lw=1.15, alpha=0.90,
-            label=f"MEEUS_R3 (Train 1950-2023, ACCEL=FALSE): OOB 1880-1949 {ev_c['OOB_1880_1949']['CC_raw']:+.3f} (detr {ev_c['OOB_1880_1949']['CC_detr']:+.3f})")
-    ax.plot(t, mod_new, color=TEAL, lw=1.05, alpha=0.88,
-            label=f"Clean Even MEEUS_R3 (Train 1950-2000 only): OOB 1880-1949 {ev_new['OOB_1880_1949']['CC_raw']:+.3f} (detr {ev_new['OOB_1880_1949']['CC_detr']:+.3f})")
+    ax.plot(t, mod_old_c, color=MOD_RED, lw=1.15, alpha=0.92,
+            label=f"SWEEP_C MEEUS_R3 (Train 1950-2023): OOB 1880-1949 {ev_c['OOB_1880_1949']['CC_raw']:+.3f} (detr {ev_c['OOB_1880_1949']['CC_detr']:+.3f})")
+    ax.plot(t, mod_d, color=TEAL, lw=1.1, alpha=0.88,
+            label=f"SWEEP_D Clean MEEUS_R3 (Train 1950-2000): OOB 1880-1949 {ev_d['OOB_1880_1949']['CC_raw']:+.3f} (detr {ev_d['OOB_1880_1949']['CC_detr']:+.3f})")
     ax.plot(pr_t, pr_m, color="#16a34a", lw=0.9, ls=":", alpha=0.85,
             label="Prior dLOD+Bessel 89-Quad (noparab): OOB 1880-1949 +0.421 (detr +0.244)")
     ax.axvline(1950.0, color="#991b1b", ls="--", lw=1.0)
