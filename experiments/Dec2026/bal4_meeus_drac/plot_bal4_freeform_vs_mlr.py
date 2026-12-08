@@ -52,33 +52,33 @@ def main():
         fontsize=13.5, fontweight="bold", y=0.985, color="#0f172a",
     )
 
-    # --- Panel A: Stage 1 Harmonic Ladder Homotopy (H = 1..16) ---
+    # --- Panel A: Stage 1 Harmonic Ladder Homotopy (H = 1..16, Full Monthly Resolution) ---
     ax = axes[0, 0]
     s1_2000 = sorted([r for r in FF["stage1"] if r["split"] == "2000_2025"], key=lambda x: x["n_harm"])
     s1_1940 = sorted([r for r in FF["stage1"] if r["split"] == "1940_1970"], key=lambda x: x["n_harm"])
     hs = [r["n_harm"] for r in s1_2000]
-    ax.plot(hs, [r["mean4_HO_12m"] for r in s1_2000], "-o", color=MOD_RED, lw=2.2, ms=6,
-            label="2000-2025 4-Leg 12-mo HO (zero polish)")
-    ax.plot(hs, [r["mean4_HO"] for r in s1_2000], "--s", color=MOD_RED, lw=1.5, ms=5, alpha=0.7,
-            label="2000-2025 4-Leg Raw HO (zero polish)")
-    ax.plot(hs, [r["mean4_HO_12m"] for r in s1_1940], "-^", color=OBS_BLUE, lw=1.8, ms=5.5, alpha=0.85,
-            label="1940-1970 4-Leg 12-mo HO (zero polish)")
+    ax.plot(hs, [r["mean4_HO"] for r in s1_2000], "-o", color=MOD_RED, lw=2.2, ms=6,
+            label="2000-2025 4-Leg Full-Res HO (zero polish)")
+    ax.plot(hs, [r["bal_HO"] for r in s1_2000], "--s", color=MOD_RED, lw=1.5, ms=5, alpha=0.72,
+            label="2000-2025 baltic_3pt Full-Res HO (zero polish)")
+    ax.plot(hs, [r["mean4_HO"] for r in s1_1940], "-^", color=OBS_BLUE, lw=1.8, ms=5.5, alpha=0.85,
+            label="1940-1970 4-Leg Full-Res HO (zero polish)")
     # Mark Stage 2 REFINE H=6 winners
     s2_h6_1940 = [r for r in FF["stage2"] if r["tag"] == "FF_S2_H6_1940"][0]
     s2_h6_2000 = [r for r in FF["stage2"] if r["tag"] == "FF_S2_H6_2000"][0]
-    ax.scatter([6], [s2_h6_2000["mean4_HO_12m"]], s=120, marker="*", color=GOLD, zorder=6,
-               edgecolors="#0f172a", linewidths=0.7, label=f"Stage 2 REFINE H=6 (2000-25: 12m {s2_h6_2000['mean4_HO_12m']:+.3f})")
-    ax.scatter([6], [s2_h6_1940["mean4_HO_12m"]], s=120, marker="D", color=TEAL, zorder=6,
-               edgecolors="#0f172a", linewidths=0.7, label=f"Stage 2 REFINE H=6 (1940-70: 12m {s2_h6_1940['mean4_HO_12m']:+.3f})")
+    ax.scatter([6], [s2_h6_2000["mean4_HO"]], s=140, marker="*", color=GOLD, zorder=6,
+               edgecolors="#0f172a", linewidths=0.7, label=f"Stage 2 REFINE H=6 (2000-25 4-Leg: {s2_h6_2000['mean4_HO']:+.3f})")
+    ax.scatter([6], [s2_h6_1940["mean4_HO"]], s=100, marker="D", color=TEAL, zorder=6,
+               edgecolors="#0f172a", linewidths=0.7, label=f"Stage 2 REFINE H=6 (1940-70 4-Leg: {s2_h6_1940['mean4_HO']:+.3f})")
     ax.axhline(0.0, color="#64748b", lw=0.8)
     ax.axvspan(1, 8, color="#fef3c7", alpha=0.28, zorder=0)
-    ax.text(4.5, 0.455, "'Just Enough LTE'\nPlateau (H=1..8)", ha="center", va="top",
+    ax.text(4.5, 0.335, "'Just Enough LTE'\nPlateau (H=1..8)", ha="center", va="top",
             fontsize=8.5, fontweight="bold", color="#92400e")
     ax.set_xticks(hs)
-    ax.set_ylim(-0.08, 0.49)
-    style_ax(ax, "A. Stage 1 Harmonic Homotopy & Stage 2 REFINE (BAL4 4-Leg Mean)",
-             ylabel="Out-of-Sample Correlation (r)", xlabel="Harmonic Ladder Upper Bound H (NM = 1)")
-    ax.legend(fontsize=7.6, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
+    ax.set_ylim(-0.08, 0.36)
+    style_ax(ax, "A. Stage 1 Harmonic Homotopy & Stage 2 REFINE (Full Monthly Resolution)",
+             ylabel="Full-Resolution Monthly OOS Correlation (r)", xlabel="Harmonic Ladder Upper Bound H (NM = 1)")
+    ax.legend(fontsize=7.5, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
 
     # --- Panel B: Head-to-Head OOS Comparison ---
     ax = axes[0, 1]
@@ -133,42 +133,42 @@ def main():
              ylabel="Raw Monthly OOS Correlation (r)")
     ax.legend(fontsize=7.8, loc="upper right", frameon=True, facecolor="white")
 
-    # --- Panel C: Full Span 1880-2026 (1940-1970 Contiguous Holdout, 12-mo smoothed) ---
+    # --- Panel C: Full Span 1880-2026 (1940-1970 Contiguous Holdout, Full Monthly Resolution) ---
     ax = axes[1, 0]
     t1 = np.array(s2_h6_1940["leg1"]["t"])
-    o1 = ma12(s2_h6_1940["leg1"]["obs"])
-    m1 = ma12(s2_h6_1940["leg1"]["mod"])
+    o1 = np.array(s2_h6_1940["leg1"]["obs"])
+    m1 = np.array(s2_h6_1940["leg1"]["mod"])
     tm1 = np.array(mlr1940["t"])
-    mm1 = ma12(mlr1940["mod_full"])
+    mm1 = np.array(mlr1940["mod_full"])
     ax.axvspan(1940.0, 1970.0, color="#fef3c7", alpha=0.45, label="30-yr Holdout (1940-1970)")
-    ax.plot(t1, o1, color=OBS_BLUE, lw=1.4, alpha=0.9, label="Observed baltic_3pt_na (12-mo)")
-    ax.plot(t1, m1, color=MOD_RED, lw=1.35, alpha=0.9,
-            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_1940['bal_TR']:+.3f} / HO {s2_h6_1940['bal_HO']:+.3f}, 12m {s2_h6_1940['bal_HO_12m']:+.3f})")
-    ax.plot(tm1, mm1, color=MLR_GRAY, lw=1.0, ls="--", alpha=0.8,
-            label=f"LTE_MLR.py Springboard (TR {mlr1940['full_TR']:+.3f} / HO {mlr1940['full_HO']:+.3f}, 12m {mlr1940['full_HO_12m']:+.3f})")
+    ax.plot(t1, o1, color=OBS_BLUE, lw=0.75, alpha=0.85, label="Observed baltic_3pt_na (monthly)")
+    ax.plot(t1, m1, color=MOD_RED, lw=0.75, alpha=0.88,
+            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_1940['bal_TR']:+.3f} / HO {s2_h6_1940['bal_HO']:+.3f}; 4-Leg {s2_h6_1940['mean4_HO']:+.3f})")
+    ax.plot(tm1, mm1, color=MLR_GRAY, lw=0.65, ls="--", alpha=0.75,
+            label=f"LTE_MLR.py Springboard (TR {mlr1940['full_TR']:+.3f} / HO {mlr1940['full_HO']:+.3f})")
     ax.axhline(0.0, color="#94a3b8", lw=0.7)
     ax.set_xlim(1880.0, 2026.0)
-    style_ax(ax, "C. Full Span 1880-2026: 1940-1970 Holdout on baltic_3pt_na.dat (12-mo)",
-             ylabel="Baltic MSL Anomaly (12-mo)", xlabel="Year")
+    style_ax(ax, "C. Full Span 1880-2026: 1940-1970 Holdout on baltic_3pt_na (Monthly)",
+             ylabel="Baltic MSL Anomaly (mm, monthly)", xlabel="Year")
     ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
 
-    # --- Panel D: Full Span 1880-2026 (2000-2025 Forward Holdout, 12-mo smoothed) ---
+    # --- Panel D: Full Span 1880-2026 (2000-2025 Forward Holdout, Full Monthly Resolution) ---
     ax = axes[1, 1]
     t2 = np.array(s2_h6_2000["leg1"]["t"])
-    o2 = ma12(s2_h6_2000["leg1"]["obs"])
-    m2 = ma12(s2_h6_2000["leg1"]["mod"])
+    o2 = np.array(s2_h6_2000["leg1"]["obs"])
+    m2 = np.array(s2_h6_2000["leg1"]["mod"])
     tm2 = np.array(mlr2000["t"])
-    mm2 = ma12(mlr2000["mod_lte8"])
+    mm2 = np.array(mlr2000["mod_lte8"])
     ax.axvspan(2000.0, 2026.0, color="#fef3c7", alpha=0.45, label="25-yr Forward Holdout (2000-2025)")
-    ax.plot(t2, o2, color=OBS_BLUE, lw=1.4, alpha=0.9, label="Observed baltic_3pt_na (12-mo)")
-    ax.plot(t2, m2, color=MOD_RED, lw=1.35, alpha=0.9,
-            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_2000['bal_TR']:+.3f} / HO {s2_h6_2000['bal_HO']:+.3f}, 4-Leg {s2_h6_2000['mean4_HO']:+.3f})")
-    ax.plot(tm2, mm2, color=MLR_GRAY, lw=1.0, ls="--", alpha=0.8,
-            label=f"LTE_MLR.py Springboard H=8 (TR {mlr2000['lte8_TR']:+.3f} / HO {mlr2000['lte8_HO']:+.3f}, 12m {mlr2000['lte8_HO_12m']:+.3f})")
+    ax.plot(t2, o2, color=OBS_BLUE, lw=0.75, alpha=0.85, label="Observed baltic_3pt_na (monthly)")
+    ax.plot(t2, m2, color=MOD_RED, lw=0.75, alpha=0.88,
+            label=f"lt.exe FF H=6 REFINE (TR {s2_h6_2000['bal_TR']:+.3f} / HO {s2_h6_2000['bal_HO']:+.3f}; 4-Leg {s2_h6_2000['mean4_HO']:+.3f})")
+    ax.plot(tm2, mm2, color=MLR_GRAY, lw=0.65, ls="--", alpha=0.75,
+            label=f"LTE_MLR.py Springboard H=8 (TR {mlr2000['lte8_TR']:+.3f} / HO {mlr2000['lte8_HO']:+.3f})")
     ax.axhline(0.0, color="#94a3b8", lw=0.7)
     ax.set_xlim(1880.0, 2026.0)
-    style_ax(ax, "D. Full Span 1880-2026: 2000-2025 Holdout on baltic_3pt_na.dat (12-mo)",
-             ylabel="Baltic MSL Anomaly (12-mo)", xlabel="Year")
+    style_ax(ax, "D. Full Span 1880-2026: 2000-2025 Holdout on baltic_3pt_na (Monthly)",
+             ylabel="Baltic MSL Anomaly (mm, monthly)", xlabel="Year")
     ax.legend(fontsize=7.3, loc="lower left", frameon=True, facecolor="white", framealpha=0.92)
 
     plt.tight_layout(rect=[0, 0, 1, 0.96])
