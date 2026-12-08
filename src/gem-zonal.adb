@@ -513,7 +513,10 @@ package body GEM.Zonal is
    function Meeus_Main return Boolean is
      (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_MAIN");
 
-   procedure Lunar_RD (JD : Long_Float; Dist_Km, Dec_Rad : out Long_Float) is
+   function Meeus_Drac return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_DRAC");
+
+   procedure Lunar_RDB (JD : Long_Float; Dist_Km, Dec_Rad, Bet_Rad : out Long_Float) is
       T  : constant Long_Float := (JD - 2451545.0) / 36525.0;
       L  : constant Long_Float := 218.3164477 + (481267.88123421 + (-0.0015786 + (1.85584E-6 - 1.53388E-8 * T) * T) * T) * T;
       M  : constant Long_Float := 357.5291092 + (35999.0502909 + (-0.0001536 - 4.0833E-8 * T) * T) * T;
@@ -532,6 +535,13 @@ package body GEM.Zonal is
    begin
       Dist_Km := 385000.56 + Series (Dist, V, E, False);
       Dec_Rad := Arcsin (Long_Float'Max (-1.0, Long_Float'Min (1.0, SDec)));
+      Bet_Rad := Bet;
+   end Lunar_RDB;
+
+   procedure Lunar_RD (JD : Long_Float; Dist_Km, Dec_Rad : out Long_Float) is
+      Dummy_Bet : Long_Float;
+   begin
+      Lunar_RDB (JD, Dist_Km, Dec_Rad, Dummy_Bet);
    end Lunar_RD;
 
    function Meeus_R3_Series (T : LF_Vec) return LF_Vec is
@@ -681,6 +691,72 @@ package body GEM.Zonal is
       end loop;
       return Res;
    end Meeus_Main_Series;
+
+   function Meeus_Drac_Series (T : LF_Vec) return LF_Vec is
+      --  High-latitude Draconic-odd Meeus ch. 47 generator (Wismar/Warne LTE_MLR springboard):
+      --  combines normalized sin(bet) [27.2122d Draconic], sin(dec) [27.3216d Tropical],
+      --  (a/r)^3 [27.5545d Anomalistic], sin^2(dec) [13.66d Mf], sin^4(dec) [6.82d 4L],
+      --  and delta((a/r)^3)*delta(3*sin^2(dec)-1) [9.13d Mt], with LTE_MLR exp(-Damp*|S|).
+      W_F    : constant Long_Float := GEM.Getenv ("DRAC_WF",   0.296);
+      W_L    : constant Long_Float := GEM.Getenv ("DRAC_WL",   0.129);
+      W_M    : constant Long_Float := GEM.Getenv ("DRAC_WM",   0.110);
+      W_Mf   : constant Long_Float := GEM.Getenv ("DRAC_WMF", -0.050);
+      W_4L   : constant Long_Float := GEM.Getenv ("DRAC_W4L", -0.040);
+      W_Mt   : constant Long_Float := GEM.Getenv ("DRAC_WMT",  0.030);
+      Damp   : constant Long_Float := GEM.Getenv ("DRAC_DAMP", -0.019937367);
+      Dt_Yr  : constant Long_Float := GEM.Getenv ("DRAC_DT",   3.416666667);
+      N      : constant Long_Float := Long_Float (T'Length);
+      F_Drac, F_Trop, F_Anom, F_Mf, F_4L, F_Mt, Hm_Arr, Res : LF_Vec (T'Range);
+      Dist_Km, Dec_Rad, Bet_Rad, JD, Rm3, Sd, S2, S_Val : Long_Float;
+
+      procedure Normalize (A : in out LF_Vec) is
+         Mu, V : Long_Float := 0.0;
+         Sd_A  : Long_Float;
+      begin
+         for I in A'Range loop
+            Mu := Mu + A (I);
+         end loop;
+         Mu := Mu / N;
+         for I in A'Range loop
+            A (I) := A (I) - Mu;
+            V := V + A (I) * A (I);
+         end loop;
+         Sd_A := Sqrt (V / N + 1.0E-24);
+         for I in A'Range loop
+            A (I) := A (I) / Sd_A;
+         end loop;
+      end Normalize;
+   begin
+      for I in T'Range loop
+         JD := 2451544.5 + (T (I) + Dt_Yr - 2000.0) * Year_Days;
+         Lunar_RDB (JD, Dist_Km, Dec_Rad, Bet_Rad);
+         Rm3 := (385000.56 / Dist_Km) ** 3;
+         Sd  := Sin (Dec_Rad);
+         S2  := Sd * Sd;
+         F_Drac (I) := Sin (Bet_Rad);
+         F_Trop (I) := Sd;
+         F_Anom (I) := Rm3;
+         F_Mf (I)   := S2;
+         F_4L (I)   := S2 * S2;
+         Hm_Arr (I) := 3.0 * S2 - 1.0;
+      end loop;
+      Normalize (F_Drac);
+      Normalize (F_Trop);
+      Normalize (F_Anom);
+      Normalize (F_Mf);
+      Normalize (F_4L);
+      Normalize (Hm_Arr);
+      for I in T'Range loop
+         F_Mt (I) := F_Anom (I) * Hm_Arr (I);
+      end loop;
+      Normalize (F_Mt);
+      for I in T'Range loop
+         S_Val := W_F * F_Drac (I) + W_L * F_Trop (I) + W_M * F_Anom (I)
+           + W_Mf * F_Mf (I) + W_4L * F_4L (I) + W_Mt * F_Mt (I);
+         Res (I) := S_Val * Exp (-Damp * abs (S_Val));
+      end loop;
+      return Res;
+   end Meeus_Drac_Series;
 begin
    declare
       N : constant Integer := 17_166;   -- 1880-01-01 to 2021, every 3 days
