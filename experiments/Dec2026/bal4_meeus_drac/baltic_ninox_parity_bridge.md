@@ -98,6 +98,8 @@ Evaluated at **full monthly resolution** (`F9 = 0`, `besk = 0`, `IIR_AR2 = FALSE
 - **Bracketed holdout (`1940–1970`)**: Flanking training data pins the manifold phase at both ends, so `NM = 2, H = 1..16` holds **`baltic_3pt HO = +0.252`** even at **`TR = +0.604`**.
 - **Forward extrapolation (`2000–2025`)**: High windings ($h \cdot k \sim 100\text{ rad}$) amplify tiny unpinned clock/phase drift, making **`NM = 1, H = 1..6`** (`4-Leg TR +0.534 / HO +0.261`) the robust operational sweet spot until the exact astronomical clock (`YEAR` + orbital periods) is locked.
 
+![BAL4 Baltic MSL Full-Span 1880-2026 Fits & Homotopy vs LTE_MLR Springboard](https://raw.githubusercontent.com/pukpr/gem-lte-core/qbo9-forecast/experiments/Dec2026/bal4_meeus_drac/bal4_freeform_vs_mlr.png)
+
 ---
 
 ## 5. Cross-Basin Test: Using the `LTE_MLR` Free-Form `lpap` Approach as a `NINOx` Warm Seed
@@ -115,6 +117,10 @@ Tested on `nino34.dat` (`1882–2000` train / `2000–2025` forward holdout, ful
 1. **Select parity by latitude**: Even-parity (`Mf`, `Mm`, `Mt`, $\Omega$) for equatorial `NINOx`; Odd-parity (`27.2122 d` Draconic, `27.3217 d` Tropical + `Mm` + $\Omega/\varpi$) for high-latitude Baltic MSL.
 2. **Stage 1 (`LTE_MLR` Warm Seed)**: Use a compact 8–12 line free-form `lpap` (`DLOD_REF TRUE`, `IIR_AR2 FALSE`, `besk = 0`, `F9 = 0`, `NM = 1, H = 1..6`) to drop cleanly into the physical basin without Bessel/AR2 local-minimum traps.
 3. **Stage 2 (`lt.exe` `REFINE` & Clock Pinning)**: Polish jointly across multi-leg ensembles (`BAL4` or `NINOx`) with Sobolev `WRIDGE` + `REFINE_ANCHOR_SEED = TRUE`, then pin astronomical frequencies before climbing to higher windings ($H > 8, NM \ge 2$).
+
+![Baltic Plausibility & Parsimony, Latitude-Parity Inversion, and Full-Span 1882-2025 NINO34 MLR Warm Seed](https://raw.githubusercontent.com/pukpr/gem-lte-core/qbo9-forecast/experiments/Dec2026/bal4_meeus_drac/baltic_parsimony_vs_nino34_seed.png)
+
+![Equatorial NINOx Full-Interval Validation: MEEUS_MAIN vs MEEUS_R3](https://raw.githubusercontent.com/pukpr/gem-lte-core/qbo9-forecast/experiments/Dec2026/ninox_comprehensive_val/ninox_val_main_vs_r3.png)
 
 ---
 
