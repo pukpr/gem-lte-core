@@ -48,6 +48,7 @@ with Ada.Strings.Unbounded;
 with Ada.Characters.Latin_1;
 with Ada.IO_Exceptions;
 with Ada.Directories;
+with GEM.Zonal;
 
 package body GEM.LTE.Primitives.Shared is
 
@@ -288,6 +289,21 @@ package body GEM.LTE.Primitives.Shared is
             end loop;
          end if;
          Set_Field (Obj, "harm", Create (Harm_Arr));
+
+         --  meeus_c array (refined Meeus front-end constants, 38 for MEEUS_R3 / 39 for MEEUS_MAIN)
+         if Include_LPAP and then GEM.Zonal.Meeus_Param_Count > 0
+           and then GEM.Zonal.Meeus_Params_Modified
+         then
+            declare
+               MC : constant GEM.Zonal.LF_Vec := GEM.Zonal.Get_Meeus_Params;
+               MC_Arr : JSON_Array := Empty_Array;
+            begin
+               for I in MC'Range loop
+                  Append (MC_Arr, Create (MC (I)));
+               end loop;
+               Set_Field (Obj, "meeus_c", Create (MC_Arr));
+            end;
+         end if;
          
          -- Write to file
          declare
@@ -844,6 +860,29 @@ package body GEM.LTE.Primitives.Shared is
       Read_JSON_Float_Array (Data, "lt", D.B.LT);
       Read_JSON_Int_Array (Data, "harm", D.C);
       Read_JSON_Int_Array (Data, "harmonics", D.C);
+      if Include_LPAP and then GEM.Zonal.Meeus_Param_Count > 0
+        and then Kind (Data) = JSON_Object_Type
+        and then Has_Field (Data, "meeus_c")
+      then
+         declare
+            MC_Val : constant JSON_Value := Get (Data, "meeus_c");
+            N_MC   : constant Natural := GEM.Zonal.Meeus_Param_Count;
+         begin
+            if Kind (MC_Val) = JSON_Array_Type then
+               declare
+                  Arr : constant JSON_Array := Get (MC_Val);
+                  MC  : GEM.Zonal.LF_Vec (1 .. N_MC) := GEM.Zonal.Get_Meeus_Params;
+               begin
+                  if Length (Arr) = N_MC then
+                     for I in 1 .. N_MC loop
+                        MC (I) := Get_Number (Get (Arr, I));
+                     end loop;
+                     GEM.Zonal.Set_Meeus_Params (MC);
+                  end if;
+               end;
+            end if;
+         end;
+      end if;
       --  besk (2026-11-17): the Bessel correction's wavenumber, a manifold
       --  parameter of its own. Before, the correction used ltep (NM) -- or
       --  ltep (NM - 1) with LOCKF -- so a file without besk is seeded with

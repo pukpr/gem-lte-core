@@ -9,6 +9,7 @@ with Ada.Text_IO;
 with Ada.Unchecked_Deallocation;
 with System.Task_Info;
 with GEM.Tidal_Poly;
+with GEM.Zonal;
 
 package body GEM.LTE.Primitives.Refine is
 
@@ -428,6 +429,10 @@ package body GEM.LTE.Primitives.Refine is
       Anchor_Seed  : constant Boolean    := GEM.Getenv ("REFINE_ANCHOR_SEED", False);
       Mathieu_Ann  : constant Boolean    := GEM.Getenv ("MATHIEU_ANN", False);
       Tune_AnnF    : constant Boolean    := GEM.Getenv ("REFINE_ANNF", False);
+      Do_Meeus     : constant Boolean    :=
+        GEM.Getenv ("REFINE_MEEUS", False) and then GEM.Zonal.Meeus_Param_Count > 0;
+      Meeus_Lam    : constant Long_Float := GEM.Getenv ("REFINE_MEEUS_LAM", 1.0e-2);
+      Meeus_Step   : constant Long_Float := GEM.Getenv ("REFINE_MEEUS_STEP", 0.15);
       Tidal_Mask   : constant String     := GEM.Getenv ("REFINE_TIDAL_MASK", "ALL");
 
       function In_Tidal_Mask (J : Integer) return Boolean is
@@ -526,6 +531,7 @@ package body GEM.LTE.Primitives.Refine is
          NM      : Integer := 3;
          NH      : Integer := 5;
          IR_Lag  : Integer := 12;
+         SPY_K   : Long_Float := 12.0;
          Acc_Ref : Long_Float := 1880.0;
          --  Per-leg continuous state (Block B)
          ImpA, ImpB, BesK, Offs, BG, BG2, IR : Long_Float := 0.0;
@@ -1173,7 +1179,9 @@ package body GEM.LTE.Primitives.Refine is
 
          M_Buf : Real_Vector (1 .. L.N);
       begin
-         if Has_Bessel or else N_Legs = 1 then
+         if (Has_Bessel or else N_Legs = 1)
+           and then (not Do_Meeus or else abs L.BesK > 0.0 or else abs L.ImpA > 0.0 or else abs L.ImpB > 0.0)
+         then
             Add_Key (K_ImpA);
             Add_Key (K_ImpB);
             Add_Key (K_BesK);
@@ -1185,7 +1193,9 @@ package body GEM.LTE.Primitives.Refine is
                Add_Key (K_LT, J);
             end if;
          end loop;
-         Add_Key (K_IR);
+         if abs L.IR > 0.0 then
+            Add_Key (K_IR);
+         end if;
 
          declare
             X0  : Real_Vector := Get_Vec;
@@ -1400,17 +1410,23 @@ package body GEM.LTE.Primitives.Refine is
          for K in 1 .. N_Legs loop
             Tot_R := Tot_R + Legs (K).N_Train;
          end loop;
-         Add_Key (K_ImpA);
-         Add_Key (K_ImpB);
-         Add_Key (K_BesK);
-         Add_Key (K_Offs);
-         Add_Key (K_BG);
+         if not Do_Meeus or else abs Legs (1).BesK > 0.0
+           or else abs Legs (1).ImpA > 0.0 or else abs Legs (1).ImpB > 0.0
+         then
+            Add_Key (K_ImpA);
+            Add_Key (K_ImpB);
+            Add_Key (K_BesK);
+            Add_Key (K_Offs);
+            Add_Key (K_BG);
+         end if;
          for J in 1 .. Legs (1).NM loop
             if abs Legs (1).LT (J) > 0.0 then
                Add_Key (K_LT, J);
             end if;
          end loop;
-         Add_Key (K_IR);
+         if abs Legs (1).IR > 0.0 then
+            Add_Key (K_IR);
+         end if;
 
          declare
             X0  : Real_Vector := Get_Vec;
@@ -1576,6 +1592,228 @@ package body GEM.LTE.Primitives.Refine is
             Set_Vec (X_Cur);
          end;
       end Block_B_Shared;
+
+      --  Block M (REFINE_MEEUS=TRUE): jointly optimize the 38 (MEEUS_R3) or
+      --  39 (MEEUS_MAIN) Meeus front-end constants in GEM.Zonal via damped
+      --  Levenberg-Marquardt across all N_Legs legs, using the cached Lunar_RD
+      --  ephemeris and updating each leg's F_Cur / F_Zero on exit.
+      procedure Block_M_Meeus
+        (Th_Cur : in Real_Vector;
+         Lam_M  : in Long_Float;
+         Step_M : in Long_Float;
+         Max_It : in Positive)
+      is
+         NK    : constant Natural := GEM.Zonal.Meeus_Param_Count;
+         Tot_R : Integer := 0;
+      begin
+         if NK = 0 then
+            return;
+         end if;
+         for K in 1 .. N_Legs loop
+            Tot_R := Tot_R + Legs (K).N_Train;
+         end loop;
+
+         declare
+            P_Init : constant GEM.Zonal.LF_Vec := GEM.Zonal.Get_Meeus_Params;
+            P_Seed : constant GEM.Zonal.LF_Vec := GEM.Zonal.Meeus_Defaults;
+            X0     : Real_Vector (1 .. NK);
+            X_Ref  : Real_Vector (1 .. NK);
+            X_S    : Real_Vector (1 .. NK);
+            X_Cur  : Real_Vector (1 .. NK);
+            X_Try  : Real_Vector (1 .. NK);
+            R0     : Real_Vector (1 .. Tot_R);
+            R1     : Real_Vector (1 .. Tot_R);
+            JR     : Real_Matrix (1 .. Tot_R, 1 .. NK);
+            C0, C1 : Long_Float := 0.0;
+            Mu     : Long_Float := 1.0e-2;
+            type DP_Acc is access Data_Pairs;
+            Raw_Arr : array (1 .. N_Legs) of DP_Acc;
+
+            procedure Apply_M (X_In : in Real_Vector) is
+               V : GEM.Zonal.LF_Vec (1 .. NK);
+            begin
+               for I in 1 .. NK loop
+                  V (I) := X_In (I);
+               end loop;
+               GEM.Zonal.Set_Meeus_Params (V);
+            end Apply_M;
+
+            procedure Fill_R (X_In : in Real_Vector; Res : out Real_Vector; C_Out : out Long_Float) is
+               Pos    : Integer := 0;
+               Sum_CC : Long_Float := 0.0;
+            begin
+               Apply_M (X_In);
+               for K in 1 .. N_Legs loop
+                  declare
+                     L     : Leg_State renames Legs (K);
+                     F_Try : constant Real_Vector :=
+                       Calc_Pre_Bessel (Raw_Arr (K).all, D.A.LP, D.B.LPAP, L.P.B, L.P.B.init,
+                                        Strict_IDate, IDate, L.SPY_K, Impulse_Only, Imp_Mod12,
+                                        Impulse_Exact => Impulse_Exact, Use_LagC => True);
+                     M_Buf : Real_Vector (1 .. L.N);
+                     Ck    : Long_Float;
+                     Cnt, Sy, Sd, My, Md, Vy, Vd : Long_Float := 0.0;
+                     W : constant Long_Float :=
+                       1.0 / Sqrt (2.0 * Long_Float (L.N_Train * N_Legs));
+                  begin
+                     Eval_Leg (L, F_Try, M_Buf, Ck);
+                     Sum_CC := Sum_CC + Ck;
+                     for I in 1 .. L.N loop
+                        if L.Mask (I) > 0.5 then
+                           Cnt := Cnt + 1.0; Sy := Sy + M_Buf (I); Sd := Sd + L.Data (I);
+                        end if;
+                     end loop;
+                     My := Sy / Cnt; Md := Sd / Cnt;
+                     for I in 1 .. L.N loop
+                        if L.Mask (I) > 0.5 then
+                           Vy := Vy + (M_Buf (I) - My) ** 2;
+                           Vd := Vd + (L.Data (I) - Md) ** 2;
+                        end if;
+                     end loop;
+                     declare
+                        Sy_S : constant Long_Float := Long_Float'Max (Sqrt (Vy / Cnt), 1.0e-12);
+                        Sd_S : constant Long_Float := Long_Float'Max (Sqrt (Vd / Cnt), 1.0e-12);
+                     begin
+                        for I in 1 .. L.N loop
+                           if L.Mask (I) > 0.5 then
+                              Pos := Pos + 1;
+                              Res (Pos) := ((M_Buf (I) - My) / Sy_S - (L.Data (I) - Md) / Sd_S) * W;
+                           end if;
+                        end loop;
+                     end;
+                  end;
+               end loop;
+               C_Out := Sum_CC / Long_Float (N_Legs);
+            end Fill_R;
+
+            function Obj_Of (Res : in Real_Vector; X_In : in Real_Vector) return Long_Float is
+               S : Long_Float := 0.0;
+            begin
+               for I in Res'Range loop
+                  S := S + Res (I) * Res (I);
+               end loop;
+               for C in 1 .. NK loop
+                  S := S + Lam_M * ((X_In (C) - X_Ref (C)) / X_S (C)) ** 2;
+               end loop;
+               return 0.5 * S;
+            end Obj_Of;
+
+            Obj0, Obj1 : Long_Float := 0.0;
+         begin
+            for K in 1 .. N_Legs loop
+               Raw_Arr (K) := new Data_Pairs (1 .. Legs (K).N);
+               for I in 1 .. Legs (K).N loop
+                  Raw_Arr (K) (I) := (Date => Legs (K).T (I), Value => 0.0);
+               end loop;
+            end loop;
+
+            for I in 1 .. NK loop
+               X0 (I)    := P_Init (P_Init'First + I - 1);
+               X_Ref (I) := P_Seed (P_Seed'First + I - 1);
+               X_S (I)   := Long_Float'Max (abs X_Ref (I), 0.05);
+            end loop;
+            X_Cur := X0;
+            Fill_R (X_Cur, R0, C0);
+            Obj0 := Obj_Of (R0, X_Cur);
+
+            for It in 1 .. Max_It loop
+               for C in 1 .. NK loop
+                  declare
+                     H   : constant Long_Float := 1.0e-5 * X_S (C);
+                     D_C : Long_Float;
+                  begin
+                     X_Try := X_Cur;
+                     X_Try (C) := X_Cur (C) + H;
+                     Fill_R (X_Try, R1, D_C);
+                     for Row in 1 .. Tot_R loop
+                        JR (Row, C) := (R1 (Row) - R0 (Row)) / H;
+                     end loop;
+                  end;
+               end loop;
+
+               declare
+                  H_Mat    : Real_Matrix (1 .. NK, 1 .. NK) := (others => (others => 0.0));
+                  Grad     : Real_Vector (1 .. NK) := (others => 0.0);
+                  Step_V   : Real_Vector (1 .. NK);
+                  Accepted : Boolean := False;
+               begin
+                  for C1_I in 1 .. NK loop
+                     for Row in 1 .. Tot_R loop
+                        Grad (C1_I) := Grad (C1_I) + JR (Row, C1_I) * R0 (Row);
+                     end loop;
+                     Grad (C1_I) := Grad (C1_I) + Lam_M * (X_Cur (C1_I) - X_Ref (C1_I)) / (X_S (C1_I) ** 2);
+                     for C2_I in C1_I .. NK loop
+                        declare
+                           S_H : Long_Float := 0.0;
+                        begin
+                           for Row in 1 .. Tot_R loop
+                              S_H := S_H + JR (Row, C1_I) * JR (Row, C2_I);
+                           end loop;
+                           H_Mat (C1_I, C2_I) := S_H;
+                        end;
+                     end loop;
+                     H_Mat (C1_I, C1_I) := H_Mat (C1_I, C1_I) + Lam_M / (X_S (C1_I) ** 2);
+                  end loop;
+                  for C1_I in 1 .. NK loop
+                     for C2_I in 1 .. C1_I - 1 loop
+                        H_Mat (C1_I, C2_I) := H_Mat (C2_I, C1_I);
+                     end loop;
+                  end loop;
+
+                  for Try in 1 .. 5 loop
+                     declare
+                        H_Damp : Real_Matrix := H_Mat;
+                     begin
+                        for C in 1 .. NK loop
+                           H_Damp (C, C) := H_Mat (C, C) + Mu * Long_Float'Max (H_Mat (C, C), 1.0e-6);
+                        end loop;
+                        Step_V := Solve_Normal (H_Damp, -Grad, Ridge => 1.0e-12);
+                     end;
+                     X_Try := X_Cur;
+                     for C in 1 .. NK loop
+                        declare
+                           Lim : constant Long_Float := Step_M * X_S (C);
+                           Dv  : Long_Float := Step_V (C);
+                        begin
+                           if Dv > Lim then Dv := Lim;
+                           elsif Dv < -Lim then Dv := -Lim;
+                           end if;
+                           X_Try (C) := X_Cur (C) + Dv;
+                        end;
+                     end loop;
+                     Fill_R (X_Try, R1, C1);
+                     Obj1 := Obj_Of (R1, X_Try);
+                     if Obj1 < Obj0 - 1.0e-9 then
+                        X_Cur := X_Try;
+                        R0    := R1;
+                        C0    := C1;
+                        Obj0  := Obj1;
+                        Mu    := Long_Float'Max (Mu * 0.3, 1.0e-5);
+                        Accepted := True;
+                        exit;
+                     else
+                        Mu := Long_Float'Min (Mu * 5.0, 1.0e4);
+                     end if;
+                  end loop;
+                  exit when not Accepted;
+               end;
+            end loop;
+
+            --  Commit winning Meeus constants and refresh each leg's F_Cur / F_Zero
+            Apply_M (X_Cur);
+            for K in 1 .. N_Legs loop
+               declare
+                  L : Leg_State renames Legs (K);
+               begin
+                  L.F_Cur.all :=
+                    Calc_Pre_Bessel (Raw_Arr (K).all, D.A.LP, D.B.LPAP, L.P.B, L.P.B.init,
+                                     Strict_IDate, IDate, L.SPY_K, Impulse_Only, Imp_Mod12,
+                                     Impulse_Exact => Impulse_Exact, Use_LagC => True);
+                  L.F_Zero.all := L.F_Cur.all - L.J.all * Th_Cur;
+               end;
+            end loop;
+         end;
+      end Block_M_Meeus;
 
       --  Block C (shared mode, LEG_P = Own_None): greedy 1-swap harmonic
       --  screening optimizing mean CC across all N_Legs legs
@@ -1901,6 +2139,7 @@ package body GEM.LTE.Primitives.Refine is
                end;
             end loop;
             L.Acc_Ref := L.T (1);
+            L.SPY_K   := SPY_K;
             L.NM      := Integer'Min (NM_Cfg, NLT);
             L.NH      := NH_Cfg;
             L.IR_Lag  :=
@@ -1999,21 +2238,49 @@ package body GEM.LTE.Primitives.Refine is
 
       --  3. Optional coarse-to-fine FWI homotopy
       if Do_Homotopy then
-         declare
-            K_Stages : constant array (1 .. 3) of Long_Float := (0.35, 0.90, 2.50);
-            S_Stages : constant array (1 .. 3) of Long_Float := (3.0,  2.5,  2.0);
-         begin
-            for St in K_Stages'Range loop
-               Block_A_GN (Th_Best, H_Lam, S_Stages (St), Iters, Kmax => K_Stages (St));
-               Ada.Text_IO.Put_Line
-                 ("  homotopy stage" & St'Img & " (|k|<=" & Fmt (K_Stages (St), 2)
-                  & ", lam=" & Fmt (H_Lam, 2) & "): full-spec mean="
-                  & Fmt (Eval_Mean_CC (Th_Best)) & " dLOD=" & Fmt (DLOD_CC (Th_Best)));
-            end loop;
-         end;
+         if Do_Meeus then
+            declare
+               M_Lams  : constant array (1 .. 3) of Long_Float :=
+                 (Long_Float'Max (Meeus_Lam * 50.0, 0.5),
+                  Long_Float'Max (Meeus_Lam * 10.0, 0.1),
+                  Meeus_Lam);
+               M_Steps : constant array (1 .. 3) of Long_Float :=
+                 (Meeus_Step * 0.5, Meeus_Step * 0.75, Meeus_Step);
+            begin
+               for St in M_Lams'Range loop
+                  Block_M_Meeus (Th_Best, M_Lams (St), M_Steps (St), Integer'Max (3, Iters / 2));
+                  if Do_Per_Leg then
+                     if Multi_Leg and then Leg_P = Shared.Own_None then
+                        Block_B_Shared (Th_Best, LStep_Cur);
+                     else
+                        for K in 1 .. N_Legs loop
+                           Block_B_Leg (K, Th_Best, LStep_Cur);
+                        end loop;
+                     end if;
+                  end if;
+                  Ada.Text_IO.Put_Line
+                    ("  meeus homotopy stage" & St'Img & " (lam=" & Fmt (M_Lams (St), 4)
+                     & "): mean=" & Fmt (Eval_Mean_CC (Th_Best))
+                     & "  [" & Fmt (Long_Float (Ada.Calendar.Clock - T_Start), 2) & " s]");
+               end loop;
+            end;
+         else
+            declare
+               K_Stages : constant array (1 .. 3) of Long_Float := (0.35, 0.90, 2.50);
+               S_Stages : constant array (1 .. 3) of Long_Float := (3.0,  2.5,  2.0);
+            begin
+               for St in K_Stages'Range loop
+                  Block_A_GN (Th_Best, H_Lam, S_Stages (St), Iters, Kmax => K_Stages (St));
+                  Ada.Text_IO.Put_Line
+                    ("  homotopy stage" & St'Img & " (|k|<=" & Fmt (K_Stages (St), 2)
+                     & ", lam=" & Fmt (H_Lam, 2) & "): full-spec mean="
+                     & Fmt (Eval_Mean_CC (Th_Best)) & " dLOD=" & Fmt (DLOD_CC (Th_Best)));
+               end loop;
+            end;
+         end if;
       end if;
 
-      --  4. Alternating Block C (harm) + Block A (lpap) + Block B (per-leg / shared)
+      --  4. Alternating Block C (harm) + Block A (lpap) / Block M (meeus) + Block B (per-leg / shared)
       for Rnd in 1 .. Rounds loop
          if Do_Harm then
             if Multi_Leg and then Leg_P = Shared.Own_None then
@@ -2028,7 +2295,11 @@ package body GEM.LTE.Primitives.Refine is
          declare
             Pre_M : constant Long_Float := Eval_Mean_CC (Th_Best);
          begin
-            Block_A_GN (Th_Best, Lam, Step_Cur, Iters);
+            if Do_Meeus then
+               Block_M_Meeus (Th_Best, Meeus_Lam, Meeus_Step, Integer'Max (4, Iters / 2));
+            else
+               Block_A_GN (Th_Best, Lam, Step_Cur, Iters);
+            end if;
             if Do_Per_Leg then
                if Multi_Leg and then Leg_P = Shared.Own_None then
                   Block_B_Shared (Th_Best, LStep_Cur);

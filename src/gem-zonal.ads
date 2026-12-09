@@ -92,4 +92,16 @@ package GEM.Zonal is
    function Meeus_R3_Series (T : LF_Vec) return LF_Vec;
    function Meeus_Main_Series (T : LF_Vec) return LF_Vec;
    function Meeus_Drac_Series (T : LF_Vec) return LF_Vec;
+
+   --  Mutable front-end constants for TIDES=MEEUS_R3 (38) and TIDES=MEEUS_MAIN (39),
+   --  allowing REFINE_MEEUS=TRUE to optimize them inside the homotopy/refine loop
+   --  and persist them in lt.exe.p ("meeus_c"). Defaults reproduce the frozen
+   --  soi_fit.xlsm constants bit-for-bit.
+   Meeus_R3_N   : constant := 38;
+   Meeus_Main_N : constant := 39;
+   function Meeus_Param_Count return Natural;
+   function Meeus_Defaults return LF_Vec;
+   function Get_Meeus_Params return LF_Vec;
+   procedure Set_Meeus_Params (P : LF_Vec);
+   function Meeus_Params_Modified return Boolean;
 end GEM.Zonal;

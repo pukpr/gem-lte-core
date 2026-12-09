@@ -1,0 +1,196 @@
+{
+  "runs": [
+    {
+      "tag": "BENCH_R3_FROZEN",
+      "refine_meeus": false,
+      "lam_m": 0.0,
+      "has_meeus_c": false,
+      "n_meeus_c": 0,
+      "mean_TR": 0.541,
+      "mean_HO": 0.3633,
+      "mean_Full": 0.5138,
+      "legs": {
+        "NINO4": {
+          "TR": 0.5499,
+          "HO": 0.4518,
+          "Full": 0.5322
+        },
+        "NINO3.4": {
+          "TR": 0.5729,
+          "HO": 0.4586,
+          "Full": 0.5565
+        },
+        "NINO3": {
+          "TR": 0.5856,
+          "HO": 0.3936,
+          "Full": 0.557
+        },
+        "NINO1+2": {
+          "TR": 0.4555,
+          "HO": 0.1493,
+          "Full": 0.4096
+        }
+      }
+    },
+    {
+      "tag": "BENCH_R3_REF_L05",
+      "refine_meeus": true,
+      "lam_m": 0.05,
+      "has_meeus_c": true,
+      "n_meeus_c": 38,
+      "mean_TR": 0.5555,
+      "mean_HO": 0.3442,
+      "mean_Full": 0.5222,
+      "legs": {
+        "NINO4": {
+          "TR": 0.5612,
+          "HO": 0.429,
+          "Full": 0.5365
+        },
+        "NINO3.4": {
+          "TR": 0.5845,
+          "HO": 0.4218,
+          "Full": 0.56
+        },
+        "NINO3": {
+          "TR": 0.6031,
+          "HO": 0.366,
+          "Full": 0.5668
+        },
+        "NINO1+2": {
+          "TR": 0.4732,
+          "HO": 0.1598,
+          "Full": 0.4254
+        }
+      }
+    },
+    {
+      "tag": "BENCH_R3_REF_L005",
+      "refine_meeus": true,
+      "lam_m": 0.005,
+      "has_meeus_c": true,
+      "n_meeus_c": 38,
+      "mean_TR": 0.5546,
+      "mean_HO": 0.335,
+      "mean_Full": 0.5207,
+      "legs": {
+        "NINO4": {
+          "TR": 0.5607,
+          "HO": 0.4265,
+          "Full": 0.5356
+        },
+        "NINO3.4": {
+          "TR": 0.5837,
+          "HO": 0.4138,
+          "Full": 0.5584
+        },
+        "NINO3": {
+          "TR": 0.6026,
+          "HO": 0.3524,
+          "Full": 0.5651
+        },
+        "NINO1+2": {
+          "TR": 0.4717,
+          "HO": 0.1474,
+          "Full": 0.4236
+        }
+      }
+    },
+    {
+      "tag": "BENCH_MAIN_FROZEN",
+      "refine_meeus": false,
+      "lam_m": 0.0,
+      "has_meeus_c": false,
+      "n_meeus_c": 0,
+      "mean_TR": 0.622,
+      "mean_HO": 0.4324,
+      "mean_Full": 0.5921,
+      "legs": {
+        "NINO4": {
+          "TR": 0.6456,
+          "HO": 0.5231,
+          "Full": 0.6212
+        },
+        "NINO3.4": {
+          "TR": 0.6652,
+          "HO": 0.5106,
+          "Full": 0.6413
+        },
+        "NINO3": {
+          "TR": 0.6659,
+          "HO": 0.4425,
+          "Full": 0.6321
+        },
+        "NINO1+2": {
+          "TR": 0.5112,
+          "HO": 0.2531,
+          "Full": 0.4738
+        }
+      }
+    },
+    {
+      "tag": "BENCH_MAIN_REF_L05",
+      "refine_meeus": true,
+      "lam_m": 0.05,
+      "has_meeus_c": true,
+      "n_meeus_c": 39,
+      "mean_TR": 0.6686,
+      "mean_HO": 0.3654,
+      "mean_Full": 0.6258,
+      "legs": {
+        "NINO4": {
+          "TR": 0.6919,
+          "HO": 0.402,
+          "Full": 0.6423
+        },
+        "NINO3.4": {
+          "TR": 0.717,
+          "HO": 0.3935,
+          "Full": 0.676
+        },
+        "NINO3": {
+          "TR": 0.7152,
+          "HO": 0.3896,
+          "Full": 0.671
+        },
+        "NINO1+2": {
+          "TR": 0.5502,
+          "HO": 0.2764,
+          "Full": 0.5138
+        }
+      }
+    },
+    {
+      "tag": "BENCH_MAIN_REF_L005",
+      "refine_meeus": true,
+      "lam_m": 0.005,
+      "has_meeus_c": true,
+      "n_meeus_c": 39,
+      "mean_TR": 0.6695,
+      "mean_HO": 0.3964,
+      "mean_Full": 0.631,
+      "legs": {
+        "NINO4": {
+          "TR": 0.6926,
+          "HO": 0.4505,
+          "Full": 0.6477
+        },
+        "NINO3.4": {
+          "TR": 0.7165,
+          "HO": 0.4146,
+          "Full": 0.6773
+        },
+        "NINO3": {
+          "TR": 0.7153,
+          "HO": 0.4142,
+          "Full": 0.6758
+        },
+        "NINO1+2": {
+          "TR": 0.5536,
+          "HO": 0.3063,
+          "Full": 0.5234
+        }
+      }
+    }
+  ]
+}
