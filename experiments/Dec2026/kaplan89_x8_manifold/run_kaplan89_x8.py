@@ -30,7 +30,7 @@ import numpy as np
 EXP = Path("/home/paul/gemini/gem-lte-core/experiments")
 OUT = EXP / "Dec2026/kaplan89_x8_manifold"
 NC = EXP / "Feb2026/k_sst/sst.mean.anom.nc"
-QUAD_LIST = EXP / "Oct2026_quad5_besk/_global_sst/extrap1880"   # the 89 quad names
+QUAD_NAMES = OUT / "quad_names.txt"                             # the 89 quad names (20-deg boxes)
 MAN = EXP / "Dec2026/atl3_fast_hp/runs_x8b2/X8B3_LEG_TIE"
 SEED_LEG = 2                                                   # NINO3.4 per-leg params as seed
 ENSO_OPT = EXP / "Feb2026/enso_opt"
@@ -272,14 +272,14 @@ def main():
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "dlod3.dat").exists() or (OUT / "dlod3.dat").symlink_to(DLOD3)
-    names = sorted(d.name for d in QUAD_LIST.iterdir() if d.is_dir() and G.NAME_RE.match(d.name))
+    names = QUAD_NAMES.read_text().split()
     if a.only:
         names = a.only.split(",")
     t, quads, weights, glob, cov, cov_frac = build_quads(names)
     print(f"{len(names)} quads, covering {cov_frac:.1%} of Kaplan ocean area; "
           f"r(covered, global)={corr(cov, glob):+.4f}", flush=True)
 
-    n34 = np.loadtxt(EXP / "Dec2026/indopac9_meeus_main/IP9_NM1_H7_REF/nino34_1882.dat")
+    n34 = np.loadtxt(MAN / "nino34_1882.dat")   # the NINO3.4 input of the 8-leg fit (shift 0)
     tr = t < T_SPLIT
     x = hp(on_grid(t, n34[:, 0], n34[:, 1])[tr])
     lags = {}
