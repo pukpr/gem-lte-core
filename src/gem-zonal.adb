@@ -804,8 +804,23 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val, M2, M3, M4, O_Val : Long_Float;
+      Mt_W  : constant Long_Float := GEM.Getenv ("MEEUS_MT_WEIGHT", 0.0);
+      Rm3_Mean, Hm_Mean : Long_Float := 0.0;
    begin
       Ensure_RD_Cache (T);
+      if Mt_W /= 0.0 then
+         for I in First .. Last loop
+            declare
+               K_I : constant Long_Float := RD_Cache_K (I);
+               S_I : constant Long_Float := Sin (RD_Cache_Dec (I));
+            begin
+               Rm3_Mean := Rm3_Mean + (0.9625014 / K_I) ** 3;
+               Hm_Mean  := Hm_Mean + (3.0 * S_I * S_I - 1.0);
+            end;
+         end loop;
+         Rm3_Mean := Rm3_Mean / Long_Float (Last - First + 1);
+         Hm_Mean  := Hm_Mean / Long_Float (Last - First + 1);
+      end if;
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
@@ -833,6 +848,16 @@ package body GEM.Zonal is
            + C (34) * Cos (Pi2 * 0.05922458055102976 * Ti + C (35))
            + C (36) * Cos (Pi2 * 0.10752968604444527 * Ti + C (37))
            + C (38) * Cos (Pi2 * 0.1129894235732524  * Ti + C (39));
+         if Mt_W /= 0.0 then
+            declare
+               K_I : constant Long_Float := RD_Cache_K (I);
+               S_I : constant Long_Float := Sin (RD_Cache_Dec (I));
+               X_Mt : constant Long_Float :=
+                 ((0.9625014 / K_I) ** 3 - Rm3_Mean) * ((3.0 * S_I * S_I - 1.0) - Hm_Mean);
+            begin
+               O_Val := O_Val + Mt_W * X_Mt;
+            end;
+         end if;
          Res (I) := O_Val;
       end loop;
       return Res;
