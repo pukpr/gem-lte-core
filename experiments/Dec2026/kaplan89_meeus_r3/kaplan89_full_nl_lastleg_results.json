@@ -1,0 +1,91 @@
+{
+  "runtime_s": 62.4,
+  "final_B8_mt": 0.99275,
+  "final_k_mt": 0.4861,
+  "runs": [
+    {
+      "label": "0. Ada SWEEP_D (no Mt, lam=0)",
+      "G_Full": 0.8316,
+      "G_Full_detr": 0.4376,
+      "G_Bk70": 0.4515,
+      "G_Bk70_detr": 0.289,
+      "G_Fw23": 0.6323,
+      "G_Fw23_detr": 0.3417,
+      "Q89_TR": 0.4549,
+      "Q89_Fw23": 0.1936,
+      "Q89_Fw23_detr": 0.1853,
+      "Q89_pos_Fw": 75,
+      "NA_Fw23": 0.0596
+    },
+    {
+      "label": "1. Init R3+Mt UNCONSTR (lam=0)",
+      "G_Full": 0.7742,
+      "G_Full_detr": -0.028,
+      "G_Bk70": 0.2369,
+      "G_Bk70_detr": -0.3579,
+      "G_Fw23": 0.1954,
+      "G_Fw23_detr": -0.0421,
+      "Q89_TR": 0.4082,
+      "Q89_Fw23": 0.0135,
+      "Q89_Fw23_detr": 0.0012,
+      "Q89_pos_Fw": 49,
+      "NA_Fw23": -0.0522
+    },
+    {
+      "label": "2. Init R3+Mt + OscGlobLeg",
+      "G_Full": 0.8089,
+      "G_Full_detr": 0.3191,
+      "G_Bk70": 0.4047,
+      "G_Bk70_detr": 0.194,
+      "G_Fw23": 0.5849,
+      "G_Fw23_detr": 0.1275,
+      "Q89_TR": 0.3927,
+      "Q89_Fw23": 0.0368,
+      "Q89_Fw23_detr": 0.017,
+      "Q89_pos_Fw": 55,
+      "NA_Fw23": -0.0264
+    },
+    {
+      "label": "3.1 Full NL Round 1 (35.8s)",
+      "G_Full": 0.8099,
+      "G_Full_detr": 0.3053,
+      "G_Bk70": 0.4325,
+      "G_Bk70_detr": 0.2617,
+      "G_Fw23": 0.3546,
+      "G_Fw23_detr": -0.1654,
+      "Q89_TR": 0.415,
+      "Q89_Fw23": 0.0014,
+      "Q89_Fw23_detr": -0.0146,
+      "Q89_pos_Fw": 50,
+      "NA_Fw23": -0.0201
+    },
+    {
+      "label": "3.2 Full NL Round 2 (14.2s)",
+      "G_Full": 0.8127,
+      "G_Full_detr": 0.3286,
+      "G_Bk70": 0.4443,
+      "G_Bk70_detr": 0.2916,
+      "G_Fw23": 0.3484,
+      "G_Fw23_detr": -0.1203,
+      "Q89_TR": 0.4189,
+      "Q89_Fw23": 0.0022,
+      "Q89_Fw23_detr": -0.0118,
+      "Q89_pos_Fw": 53,
+      "NA_Fw23": -0.0149
+    },
+    {
+      "label": "3.3 Full NL Round 3 (11.7s)",
+      "G_Full": 0.8124,
+      "G_Full_detr": 0.3274,
+      "G_Bk70": 0.4483,
+      "G_Bk70_detr": 0.3034,
+      "G_Fw23": 0.351,
+      "G_Fw23_detr": -0.1285,
+      "Q89_TR": 0.4204,
+      "Q89_Fw23": 0.007,
+      "Q89_Fw23_detr": -0.0068,
+      "Q89_pos_Fw": 55,
+      "NA_Fw23": -0.0116
+    }
+  ]
+}
