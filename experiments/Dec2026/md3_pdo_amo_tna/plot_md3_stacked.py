@@ -70,13 +70,11 @@ def main():
         ax.axvline(1970.0, color="#64748b", ls="--", lw=1.0)
         ax.axhline(0.0, color="#94a3b8", lw=0.7)
 
-        ax.plot(t, obs, color="#1d4ed8", lw=0.55, alpha=0.35)
-        ax.plot(t, sm60(obs), color="#1d4ed8", lw=1.8, alpha=0.92,
-                label="Observed (faint: monthly, bold: 5-yr MD60)" if idx == 1 else None)
-        ax.plot(t, mm, color="#dc2626", lw=0.55, alpha=0.30)
-        ax.plot(t, sm60(mm), color="#dc2626", lw=1.7, alpha=0.92,
+        ax.plot(t, obs, color="#1d4ed8", lw=0.90, alpha=0.88,
+                label="Observed (F9=-1, full monthly)" if idx == 1 else None)
+        ax.plot(t, mm, color="#dc2626", lw=0.95, alpha=0.92,
                 label="MEEUS_MAIN (NM=2: low k1 + 2.6 + 7×, free IR)" if idx == 1 else None)
-        ax.plot(t, sm60(mr), color="#059669", lw=1.55, ls="--", alpha=0.90,
+        ax.plot(t, mr, color="#059669", lw=0.80, ls="--", alpha=0.72,
                 label="MEEUS_R3 (NM=2: low k1 + 1.8 + 7×, free IR)" if idx == 1 else None)
 
         ax.set_xlim(1882.0, 2025.5)
