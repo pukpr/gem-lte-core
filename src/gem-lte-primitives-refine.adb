@@ -410,6 +410,15 @@ package body GEM.LTE.Primitives.Refine is
       Leg_P      : constant Shared.Leg_Own_Set := Leg_P_Mode;
       Has_Bessel : constant Boolean :=
         Multi_Leg and then (Leg_P = Shared.Own_Bessel or else Leg_P = Shared.Own_Params);
+      --  BESK_TIE=TRUE: the Bessel wavenumber is ltep (NM) itself (pre-2026-11-17 behaviour),
+      --  so perturbing ltep in the finite-difference Jacobian also moves the Bessel term.
+      --  besk is not a free parameter then, and for NM=1 the bg scale on K_eff is dropped.
+      Besk_Tie   : constant Boolean := GEM.Getenv ("BESK_TIE", False);
+      --  REFINE_FREEZE_MANIFOLD=TRUE: skip the shared-manifold blocks (Block_A_GN on LPAP,
+      --  Block_M_Meeus) in the refine rounds, so only per-leg Block B (ltep, IR, Bessel imp)
+      --  is fitted. For projecting a fixed manifold onto new series (e.g. Kaplan quads).
+      --  Combine with REFINE_HOMOTOPY=FALSE and REFINE_HARM_SCREEN=FALSE.
+      Freeze_Manifold : constant Boolean := GEM.Getenv ("REFINE_FREEZE_MANIFOLD", False);
 
       Lam          : constant Long_Float := GEM.Getenv ("REFINE_LAM", 1.0);
       Do_Homotopy  : constant Boolean    := GEM.Getenv ("REFINE_HOMOTOPY", False);
@@ -569,7 +578,9 @@ package body GEM.LTE.Primitives.Refine is
          K_B, E2S, E2C : Long_Float;
          Arg : Long_Float;
       begin
-         Resolve_Bessel_Params (L.BesK, L.Offs, L.BG, L.BG2, L.NM, K_B, E2S, E2C);
+         Resolve_Bessel_Params
+           ((if Besk_Tie then L.LT (L.NM) else L.BesK), L.Offs,
+            (if Besk_Tie and then L.NM = 1 then 0.0 else L.BG), L.BG2, L.NM, K_B, E2S, E2C);
          for I in F_In'Range loop
             Arg := Two_Pi * K_B * F_In (I);
             F_Out (I) :=
@@ -1184,9 +1195,13 @@ package body GEM.LTE.Primitives.Refine is
          then
             Add_Key (K_ImpA);
             Add_Key (K_ImpB);
-            Add_Key (K_BesK);
+            if not Besk_Tie then
+               Add_Key (K_BesK);
+            end if;
             Add_Key (K_Offs);
-            Add_Key (K_BG);
+            if not (Besk_Tie and then L.NM = 1) then
+               Add_Key (K_BG);
+            end if;
          end if;
          for J in 1 .. L.NM loop
             if abs L.LT (J) > 0.0 then
@@ -1413,9 +1428,13 @@ package body GEM.LTE.Primitives.Refine is
          then
             Add_Key (K_ImpA);
             Add_Key (K_ImpB);
-            Add_Key (K_BesK);
+            if not Besk_Tie then
+               Add_Key (K_BesK);
+            end if;
             Add_Key (K_Offs);
-            Add_Key (K_BG);
+            if not (Besk_Tie and then Legs (1).NM = 1) then
+               Add_Key (K_BG);
+            end if;
          end if;
          for J in 1 .. Legs (1).NM loop
             if abs Legs (1).LT (J) > 0.0 then
@@ -2291,7 +2310,9 @@ package body GEM.LTE.Primitives.Refine is
          declare
             Pre_M : constant Long_Float := Eval_Mean_CC (Th_Best);
          begin
-            if Do_Meeus then
+            if Freeze_Manifold then
+               null;
+            elsif Do_Meeus then
                Block_M_Meeus (Th_Best, Meeus_Lam, Meeus_Step, Integer'Max (4, Iters / 2));
             else
                Block_A_GN (Th_Best, Lam, Step_Cur, Iters);
@@ -2393,7 +2414,9 @@ package body GEM.LTE.Primitives.Refine is
          Theta_To_LPAP (Th_Best, D.B.LPAP);
          --  Update leg 1 scalars on primary D
          D.B.ImpA := Legs (1).ImpA; D.B.ImpB := Legs (1).ImpB;
-         D.B.besK := Legs (1).BesK; D.B.Offset := Legs (1).Offs;
+         D.B.besK := (if Besk_Tie and then Legs (1).BesK /= 0.0
+                      then Legs (1).LT (Legs (1).NM) else Legs (1).BesK);
+         D.B.Offset := Legs (1).Offs;
          D.B.bg   := Legs (1).BG;   D.B.IR := Legs (1).IR;
          for J in 1 .. Legs (1).NM loop
             D.B.LT (J) := Legs (1).LT (J);
@@ -2419,7 +2442,9 @@ package body GEM.LTE.Primitives.Refine is
                   end if;
                   Theta_To_LPAP (Th_Best, L.P.B.LPAP);
                   L.P.B.ImpA := L.ImpA; L.P.B.ImpB := L.ImpB;
-                  L.P.B.besK := L.BesK; L.P.B.Offset := L.Offs;
+                  L.P.B.besK := (if Besk_Tie and then L.BesK /= 0.0
+                                 then L.LT (L.NM) else L.BesK);
+                  L.P.B.Offset := L.Offs;
                   L.P.B.bg   := L.BG;   L.P.B.IR := L.IR;
                   for J in 1 .. L.NM loop
                      L.P.B.LT (J) := L.LT (J);

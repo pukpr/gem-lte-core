@@ -2076,8 +2076,19 @@ package body GEM.LTE.Primitives.Solution is
             F := Add_Dither (F);
          end if;
          Pre_Out := F;
-         F := Apply_Bessel
-           (F, B.ImpA, B.ImpB, B.besK, B.Offset, B.bg, B.bg2, NM_Val);
+         if GEM.Getenv ("BESK_TIE", False) and then B.besK /= 0.0 then
+            --  BESK_TIE: Bessel wavenumber = ltep (NM); no bg scale for NM=1 (see refine)
+            declare
+               NM_T : constant Positive := Integer'Min (NM_Val, B.LT'Last);
+            begin
+               F := Apply_Bessel
+                 (F, B.ImpA, B.ImpB, B.LT (NM_T), B.Offset,
+                  (if NM_Val = 1 then 0.0 else B.bg), B.bg2, NM_Val);
+            end;
+         else
+            F := Apply_Bessel
+              (F, B.ImpA, B.ImpB, B.besK, B.Offset, B.bg, B.bg2, NM_Val);
+         end if;
          if Dither_A /= 0.0 and then Dither_Stage /= 0 then
             F := Add_Dither (F);
          end if;
