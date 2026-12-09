@@ -1180,7 +1180,7 @@ package body GEM.LTE.Primitives.Refine is
          M_Buf : Real_Vector (1 .. L.N);
       begin
          if (Has_Bessel or else N_Legs = 1)
-           and then (not Do_Meeus or else abs L.BesK > 0.0 or else abs L.ImpA > 0.0 or else abs L.ImpB > 0.0)
+           and then (abs L.BesK > 0.0 or else abs L.ImpA > 0.0 or else abs L.ImpB > 0.0)
          then
             Add_Key (K_ImpA);
             Add_Key (K_ImpB);
@@ -1193,9 +1193,7 @@ package body GEM.LTE.Primitives.Refine is
                Add_Key (K_LT, J);
             end if;
          end loop;
-         if abs L.IR > 0.0 then
-            Add_Key (K_IR);
-         end if;
+         Add_Key (K_IR);
 
          declare
             X0  : Real_Vector := Get_Vec;
@@ -1410,7 +1408,7 @@ package body GEM.LTE.Primitives.Refine is
          for K in 1 .. N_Legs loop
             Tot_R := Tot_R + Legs (K).N_Train;
          end loop;
-         if not Do_Meeus or else abs Legs (1).BesK > 0.0
+         if abs Legs (1).BesK > 0.0
            or else abs Legs (1).ImpA > 0.0 or else abs Legs (1).ImpB > 0.0
          then
             Add_Key (K_ImpA);
@@ -1424,9 +1422,7 @@ package body GEM.LTE.Primitives.Refine is
                Add_Key (K_LT, J);
             end if;
          end loop;
-         if abs Legs (1).IR > 0.0 then
-            Add_Key (K_IR);
-         end if;
+         Add_Key (K_IR);
 
          declare
             X0  : Real_Vector := Get_Vec;
