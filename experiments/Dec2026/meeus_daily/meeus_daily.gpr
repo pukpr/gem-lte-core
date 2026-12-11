@@ -2,7 +2,7 @@ with "gnatcoll.gpr";
 project Meeus_Daily is
    for Source_Dirs use (".", "../../../src");
    for Object_Dir use "obj";
-   for Main use ("meeus_daily.adb");
+   for Main use ("meeus_daily.adb", "meeus_rd3.adb");
    for Exec_Dir use ".";
    package Compiler is
       for Switches ("ada") use ("-g", "-O2");

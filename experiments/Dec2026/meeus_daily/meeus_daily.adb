@@ -4,7 +4,7 @@
 --  Output (stdout CSV): t_year, meeus_main, meeus_r3, dist_km, dec_rad, meeus_main_mstencil, meeus_r3_mstencil
 --  The *_mstencil columns keep the series' 3-point stencils one MONTH apart, as in the monthly fits (the stencil
 --  weights, e.g. B15..B17 = +187/-276/+158 on lunar distance, were tuned for that spacing): the series is evaluated
---  on 31 monthly grids offset by 0..30 days and interleaved, so every day gets the monthly-model value.
+--  for each day with its own 1-point call (neighbours at t -/+ 1/12 yr), so every day gets the monthly-model value.
 --  The plain columns evaluate the same formula with a 1-day stencil (a different filter).
 --  Usage: ./meeus_daily [start_year end_year]   (default 1880 2026)
 with Ada.Text_IO, Ada.Command_Line;
@@ -18,30 +18,19 @@ procedure Meeus_Daily is
    Dt : constant Long_Float := 1.0 / 365.25;
    N  : constant Integer := Integer ((Y1 - Y0) / Dt);
    T  : LF_Vec (1 .. N);
-   NM : constant Integer := Integer ((Y1 - Y0) * 12.0) - 2;
    MS_Main, MS_R3 : LF_Vec (1 .. N) := (others => 0.0);
 begin
-   --  month-spaced stencil: grid d gives T = Y0 + d*Dt + j/12; day index of that sample = round((j/12)/Dt) + d
-   for D in 0 .. 30 loop
+   --  month-spaced stencil, exact for every day: a 1-point call makes Ensure_RD_Cache place the stencil
+   --  neighbours at t -/+ 1/12 yr (its default Dt for a single sample), i.e. exactly the monthly fits' spacing,
+   --  evaluated at the day's own time (no interleaving, no rounding of sample times, no gaps).
+   for I in 1 .. N loop
       declare
-         TM : LF_Vec (1 .. NM);
+         T1 : constant LF_Vec (1 .. 1) := (1 => Y0 + Long_Float (I - 1) * Dt);
+         FM : constant LF_Vec := Meeus_Main_Series (T1);
+         FR : constant LF_Vec := Meeus_R3_Series (T1);
       begin
-         for J in TM'Range loop
-            TM (J) := Y0 + Long_Float (D) * Dt + Long_Float (J - 1) / 12.0;
-         end loop;
-         declare
-            FM : constant LF_Vec := Meeus_Main_Series (TM);
-            FR : constant LF_Vec := Meeus_R3_Series (TM);
-            K  : Integer;
-         begin
-            for J in TM'Range loop
-               K := 1 + Integer ((TM (J) - Y0) / Dt);
-               if K in MS_Main'Range then
-                  MS_Main (K) := FM (J);
-                  MS_R3 (K) := FR (J);
-               end if;
-            end loop;
-         end;
+         MS_Main (I) := FM (1);
+         MS_R3 (I) := FR (1);
       end;
    end loop;
    for I in T'Range loop

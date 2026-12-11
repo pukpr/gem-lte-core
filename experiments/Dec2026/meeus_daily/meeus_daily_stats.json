@@ -1,11 +1,11 @@
 {
  "MEEUS_MAIN": {
-  "vs POLY tidal sum": 0.6947184603896556,
-  "vs observed dLOD": 0.6831880142456641
+  "vs POLY tidal sum": 0.6993638253713961,
+  "vs observed dLOD": 0.687994033074128
  },
  "MEEUS_R3": {
-  "vs POLY tidal sum": 0.5507320881103259,
-  "vs observed dLOD": 0.5493167777489245
+  "vs POLY tidal sum": 0.5549399871458434,
+  "vs observed dLOD": 0.5535467710931422
  },
  "MEEUS_MAIN 1-day stencil": {
   "vs POLY tidal sum": -0.07216734717981119,
