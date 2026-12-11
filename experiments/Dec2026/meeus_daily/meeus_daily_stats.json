@@ -1,0 +1,25 @@
+{
+ "MEEUS_MAIN": {
+  "vs POLY tidal sum": 0.6947184603896556,
+  "vs observed dLOD": 0.6831880142456641
+ },
+ "MEEUS_R3": {
+  "vs POLY tidal sum": 0.5507320881103259,
+  "vs observed dLOD": 0.5493167777489245
+ },
+ "MEEUS_MAIN 1-day stencil": {
+  "vs POLY tidal sum": -0.07216734717981119,
+  "vs observed dLOD": -0.07173918998667786
+ },
+ "MEEUS_R3 1-day stencil": {
+  "vs POLY tidal sum": -0.09807759365483522,
+  "vs observed dLOD": -0.08662034204455515
+ },
+ "gravity (a/r)^3(3sin^2d-1)": {
+  "vs POLY tidal sum": -0.309086827591038,
+  "vs observed dLOD": -0.3266123290604921
+ },
+ "POLY tidal sum": {
+  "vs observed dLOD": 0.989244187665204
+ }
+}
