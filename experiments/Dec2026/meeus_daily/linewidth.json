@@ -1,0 +1,82 @@
+{
+ "window": [
+  1962.00547580006,
+  2019.03045764056
+ ],
+ "n_samples": 20829,
+ "unit": "1/T (T = window length)",
+ "observed dLOD": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "POLY tidal sum": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "MEEUS_MAIN": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "MEEUS_R3": {
+  "Mf": 2.0,
+  "Mm": 2.0
+ },
+ "pure gravity": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "A linear distance/declination stencil only": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "B A + the formula's explicit cosine terms": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "C full polynomial (M\u00b2\u2026M\u2074, M\u00b7N, N\u00b2), no cos": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "D full MEEUS_MAIN": {
+  "Mf": 2.01,
+  "Mm": 2.02
+ },
+ "cluster_peaks_within_0.006cpd": {
+  "observed dLOD": {
+   "Mf": 8,
+   "Mm": 9
+  },
+  "POLY tidal sum": {
+   "Mf": 6,
+   "Mm": 5
+  },
+  "MEEUS_MAIN": {
+   "Mf": 27,
+   "Mm": 35
+  },
+  "MEEUS_R3": {
+   "Mf": 28,
+   "Mm": 39
+  },
+  "pure gravity": {
+   "Mf": 6,
+   "Mm": 6
+  },
+  "A linear distance/declination stencil only": {
+   "Mf": 7,
+   "Mm": 12
+  },
+  "B A + the formula's explicit cosine terms": {
+   "Mf": 7,
+   "Mm": 12
+  },
+  "C full polynomial (M\u00b2\u2026M\u2074, M\u00b7N, N\u00b2), no cos": {
+   "Mf": 16,
+   "Mm": 29
+  },
+  "D full MEEUS_MAIN": {
+   "Mf": 27,
+   "Mm": 35
+  }
+ }
+}

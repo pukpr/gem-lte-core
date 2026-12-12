@@ -4,7 +4,7 @@ dLOD-calibrated POLY tidal sum (+ observed dLOD for reference), MEEUS_MAIN, MEEU
 monthly fits use them) and the pure-gravity zonal term.  All on the common daily span 1962-2019 (dlod_compare.csv).
 Hann window, zero-padded FFT, amplitude normalized to each series' largest peak in the tidal band.
 Figures: meeus_daily_spectra.png (tidal band + Mm and Mf clusters), meeus_daily_spectra_lowfreq.png (< 2.2 cpy,
-full 1880-2026 span for the MEEUS/gravity series).  Line amplitudes: meeus_daily_spectra.json.
+1962-2019 for every series, same window as the tidal band).  Line amplitudes: meeus_daily_spectra.json.
     python3 spectra_meeus_daily.py"""
 import json
 from pathlib import Path
@@ -55,6 +55,7 @@ for k in ("Mm", "Mf", "Msf", "MSm\n(evection)", "Mstm", "Mtm", "Mqm"):
 
 
 def spectrum(tt, y, pad=8):
+    assert abs(tt[0] - tp[0]) < 1e-6 and abs(tt[-1] - tp[-1]) < 1e-6 and len(tt) == len(tp), "unequal spectral window"
     dt = np.median(np.diff(tt)) * YR                 # days
     y = (y - y.mean()) * np.hanning(len(y))
     n = 1 << int(np.ceil(np.log2(len(y) * pad)))
@@ -146,10 +147,10 @@ LOW = {"18.6 yr\nnodal": YR / NODE, "9.3 yr": 2 * YR / NODE, "8.85 yr\napsidal":
        "semiannual": 2.0, "6.0 yr": YR / PERI + YR / NODE, "4.4 yr": 2 * YR / PERI}
 fig, axs = plt.subplots(4, 1, figsize=(13, 11), sharex=True)
 lowtab = {}
-for ax, (name, y) in zip(axs, [("dLOD-calibrated POLY tidal sum (1962–2019)", (tp, poly)),
-                               ("MEEUS_MAIN forcing (1880–2026)", (t, main)),
-                               ("MEEUS_R3 forcing (1880–2026)", (t, r3)),
-                               ("Pure lunar zonal gravity (1880–2026)", (t, grav))]):
+for ax, (name, y) in zip(axs, [("dLOD-calibrated POLY tidal sum", (tp, poly)),
+                               ("MEEUS_MAIN forcing", (tp, common(main))),
+                               ("MEEUS_R3 forcing", (tp, common(r3))),
+                               ("Pure lunar zonal gravity", (tp, common(grav)))]):   # same 1962-2019 window for all
     tt, yy = y
     f, A = spectrum(tt, yy, pad=16)
     fy = f * YR
@@ -167,8 +168,8 @@ for ax, (name, y) in zip(axs, [("dLOD-calibrated POLY tidal sum (1962–2019)", 
     lowtab[name] = {k.replace("\n", " "): float(A[np.argmin(np.abs(fy - fl)) - 3: np.argmin(np.abs(fy - fl)) + 4].max())
                     for k, fl in LOW.items()}
 axs[-1].set_xlabel("frequency (cycles/year)", fontsize=9, color=TXT2)
-fig.suptitle("Low-frequency content of the daily forcing itself (before the impulse): amplitude relative to the "
-             "largest peak below 2.2 cpy", x=0.01, ha="left", fontsize=12, color=TXT)
+fig.suptitle("Low-frequency content of the daily forcing itself (before the impulse), 1962–2019 for every series: "
+             "amplitude relative to the largest peak below 2.2 cpy", x=0.01, ha="left", fontsize=12, color=TXT)
 fig.tight_layout(rect=(0, 0, 1, 0.97))
 fig.savefig(HERE / "meeus_daily_spectra_lowfreq.png", dpi=140)
 

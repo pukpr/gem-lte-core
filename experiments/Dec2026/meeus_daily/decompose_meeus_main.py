@@ -28,7 +28,7 @@ E9, E10 = 0.962464665789425, 0.2551627586257417
 E6, E7, B10, B11, B12, B13, B14, C12, C13, C14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25 = C[1:22]
 P2 = 2 * np.pi
 
-R = np.loadtxt(sys.argv[1] if len(sys.argv) > 1 else HERE / "rd3.csv", delimiter=",")
+R = np.loadtxt(next((a for a in sys.argv[1:] if a.endswith(".csv")), HERE / "rd3.csv"), delimiter=",")
 t, Km, K0, Kp, Dm, D0, Dp = R.T
 L = lambda d: (np.abs(np.sin(d)) - E10) * B21 + np.cos(d + B23) * B22 + np.cos(2 * d + B25) * B24
 M_lin = (Km - E9) * B15 + (K0 - E9) * B16 + (Kp - E9) * B17
