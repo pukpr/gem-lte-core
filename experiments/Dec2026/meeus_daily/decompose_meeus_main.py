@@ -54,12 +54,6 @@ V = {"A  linear distance/declination stencil only (E6·M + E7·N)": main(M_lin, 
      "C  full polynomial (M²…M⁴, M·N, N²), no cosine terms": main(M_lin, N_lin),
      "D  full MEEUS_MAIN": main(M_lin + M_cos, N_lin + N_cos, ocos=O_cos)}
 
-# check D against the driver's exact daily series
-rows = [l for l in open(HERE / "meeus_daily.csv") if "," in l]
-ref = np.array([[float(x) for x in l.split(",")] for l in rows])
-ref = np.interp(t, ref[:, 0], ref[:, 5])
-print("D vs meeus_daily.csv: max |diff| = %.2e, std ref = %.3f" % (np.abs(V["D  full MEEUS_MAIN"] - ref).max(), ref.std()))
-
 YR = 365.242189
 w = (t >= 1962.0) & (t <= 2019.0)
 
@@ -75,26 +69,38 @@ def spectrum(y):
 s_, h_, p_ = 1 / 27.321582252, 1 / YR, 1 / (8.847 * YR)
 lines = {"MSm": s_ - 2 * h_ + p_, "Mm": s_ - p_, "Msf": 2 * s_ - 2 * h_, "Mf": 2 * s_, "Mstm": 3 * s_ - 2 * h_ + p_,
          "Mtm": 3 * s_ - p_, "Mqm": 4 * s_ - 2 * p_}
-fig, axs = plt.subplots(len(V), 1, figsize=(13, 11), sharex=True)
-for ax, (name, y) in zip(axs, V.items()):
-    f, A = spectrum(y)
-    band = (f > 0.025) & (f < 0.16)
-    A = A / A[band].max()
-    ax.semilogy(f[band], A[band], color=BLUE, lw=0.8)
-    ax.set_ylim(1e-4, 2)
-    for k, fl in lines.items():
-        ax.axvline(fl, color=LINE, lw=0.7, ls=":", zorder=0)
-        if ax is axs[0]:
-            ax.text(fl, 1.02, k, transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=8, color=TXT)
-    ax.set_title(name, loc="left", fontsize=10, color=TXT, pad=4 if ax is not axs[0] else 18)
-    ax.set_ylabel("amplitude (rel.)", fontsize=8, color=TXT2)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    ax.tick_params(colors=TXT2, labelsize=8)
-    ax.grid(axis="y", color=GRID, lw=0.6)
-    print(f"{name[:2]} lines above 1e-2: {(A[band] > 1e-2).sum():6d} bins")
-axs[-1].set_xlabel("frequency (cycles/day)", fontsize=9, color=TXT2)
-fig.suptitle("MEEUS_MAIN daily forcing taken apart: which part makes the line clusters (1962–2019)",
-             x=0.01, ha="left", fontsize=12, color=TXT)
-fig.tight_layout(rect=(0, 0, 1, 0.97))
-fig.savefig(HERE / "meeus_main_decomposition.png", dpi=140)
+
+def main():
+    # check D against the driver's exact daily series
+    rows = [l for l in open(HERE / "meeus_daily.csv") if "," in l]
+    ref = np.array([[float(x) for x in l.split(",")] for l in rows])
+    ref = np.interp(t, ref[:, 0], ref[:, 5])
+    print("D vs meeus_daily.csv: max |diff| = %.2e, std ref = %.3f" % (np.abs(V["D  full MEEUS_MAIN"] - ref).max(), ref.std()))
+
+    fig, axs = plt.subplots(len(V), 1, figsize=(13, 11), sharex=True)
+    for ax, (name, y) in zip(axs, V.items()):
+        f, A = spectrum(y)
+        band = (f > 0.025) & (f < 0.16)
+        A = A / A[band].max()
+        ax.semilogy(f[band], A[band], color=BLUE, lw=0.8)
+        ax.set_ylim(1e-4, 2)
+        for k, fl in lines.items():
+            ax.axvline(fl, color=LINE, lw=0.7, ls=":", zorder=0)
+            if ax is axs[0]:
+                ax.text(fl, 1.02, k, transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=8, color=TXT)
+        ax.set_title(name, loc="left", fontsize=10, color=TXT, pad=4 if ax is not axs[0] else 18)
+        ax.set_ylabel("amplitude (rel.)", fontsize=8, color=TXT2)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        ax.tick_params(colors=TXT2, labelsize=8)
+        ax.grid(axis="y", color=GRID, lw=0.6)
+        print(f"{name[:2]} lines above 1e-2: {(A[band] > 1e-2).sum():6d} bins")
+    axs[-1].set_xlabel("frequency (cycles/day)", fontsize=9, color=TXT2)
+    fig.suptitle("MEEUS_MAIN daily forcing taken apart: which part makes the line clusters (1962–2019)",
+                 x=0.01, ha="left", fontsize=12, color=TXT)
+    fig.tight_layout(rect=(0, 0, 1, 0.97))
+    fig.savefig(HERE / "meeus_main_decomposition.png", dpi=140)
+
+
+if __name__ == "__main__":
+    main()

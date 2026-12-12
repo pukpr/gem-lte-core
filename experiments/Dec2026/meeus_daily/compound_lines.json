@@ -1,0 +1,714 @@
+{
+ "n_primary": 11,
+ "n_generated": 109,
+ "summary": {
+  "unmatched": {
+   "lines": 23,
+   "power_share": 0.018
+  },
+  "compound + node": {
+   "lines": 22,
+   "power_share": 0.03
+  },
+  "explicit cosine": {
+   "lines": 5,
+   "power_share": 0.016
+  },
+  "compound": {
+   "lines": 8,
+   "power_share": 0.024
+  },
+  "modulation": {
+   "lines": 48,
+   "power_share": 0.909
+  },
+  "overtide": {
+   "lines": 3,
+   "power_share": 0.002
+  }
+ },
+ "chance_rates": {
+  "unmatched": 0.984,
+  "modulation": 0.009,
+  "compound + node": 0.006,
+  "compound": 0.001,
+  "explicit cosine": 0.001,
+  "overtide": 0.001
+ },
+ "strong_ge_3pct": {
+  "modulation": 14,
+  "compound": 3,
+  "explicit cosine": 3,
+  "compound + node": 4,
+  "unmatched": 1
+ },
+ "lines": [
+  {
+   "period_d": 27.4439,
+   "amp_rel_Mf": 0.3904,
+   "kind": "modulation",
+   "as": "27.555d +1N +0P"
+  },
+  {
+   "period_d": 27.6669,
+   "amp_rel_Mf": 0.3665,
+   "kind": "modulation",
+   "as": "27.555d -1N +0P"
+  },
+  {
+   "period_d": 14.7334,
+   "amp_rel_Mf": 0.0564,
+   "kind": "modulation",
+   "as": "14.765d +1N +0P"
+  },
+  {
+   "period_d": 31.961,
+   "amp_rel_Mf": 0.0548,
+   "kind": "modulation",
+   "as": "31.812d -1N +0P"
+  },
+  {
+   "period_d": 182.6151,
+   "amp_rel_Mf": 0.0484,
+   "kind": "compound",
+   "as": "31.812d - 27.092d"
+  },
+  {
+   "period_d": 12.8109,
+   "amp_rel_Mf": 0.0475,
+   "kind": "compound",
+   "as": "31.812d - 9.133d"
+  },
+  {
+   "period_d": 13.7493,
+   "amp_rel_Mf": 0.046,
+   "kind": "modulation",
+   "as": "13.777d +1N +0P"
+  },
+  {
+   "period_d": 9.6274,
+   "amp_rel_Mf": 0.0453,
+   "kind": "explicit cosine",
+   "as": "14.765d + 13.2018cpy"
+  },
+  {
+   "period_d": 14.6314,
+   "amp_rel_Mf": 0.0449,
+   "kind": "modulation",
+   "as": "14.765d +0N +2P"
+  },
+  {
+   "period_d": 32.4516,
+   "amp_rel_Mf": 0.0384,
+   "kind": "modulation",
+   "as": "31.812d +0N -2P"
+  },
+  {
+   "period_d": 6.8594,
+   "amp_rel_Mf": 0.0379,
+   "kind": "compound",
+   "as": "27.555d + 9.133d"
+  },
+  {
+   "period_d": 9.5703,
+   "amp_rel_Mf": 0.0376,
+   "kind": "compound + node",
+   "as": "31.812d + 13.661d -1N"
+  },
+  {
+   "period_d": 212.3483,
+   "amp_rel_Mf": 0.0361,
+   "kind": "explicit cosine",
+   "as": "31.812d - 13.2018cpy"
+  },
+  {
+   "period_d": 24.0268,
+   "amp_rel_Mf": 0.0359,
+   "kind": "compound + node",
+   "as": "31.812d - 13.661d +1N"
+  },
+  {
+   "period_d": 24.3889,
+   "amp_rel_Mf": 0.0358,
+   "kind": "compound + node",
+   "as": "31.812d - 13.777d +1N"
+  },
+  {
+   "period_d": 6.8664,
+   "amp_rel_Mf": 0.0353,
+   "kind": "explicit cosine",
+   "as": "9.133d + 13.2018cpy"
+  },
+  {
+   "period_d": 9.1452,
+   "amp_rel_Mf": 0.0341,
+   "kind": "modulation",
+   "as": "9.133d -1N +0P"
+  },
+  {
+   "period_d": 31.1983,
+   "amp_rel_Mf": 0.0339,
+   "kind": "modulation",
+   "as": "31.812d +0N +2P"
+  },
+  {
+   "period_d": 8.745,
+   "amp_rel_Mf": 0.0338,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 9.1972,
+   "amp_rel_Mf": 0.0333,
+   "kind": "modulation",
+   "as": "9.133d -1N -2P"
+  },
+  {
+   "period_d": 28.0323,
+   "amp_rel_Mf": 0.0325,
+   "kind": "modulation",
+   "as": "27.555d +0N -2P"
+  },
+  {
+   "period_d": 27.7798,
+   "amp_rel_Mf": 0.0322,
+   "kind": "modulation",
+   "as": "27.555d -2N +0P"
+  },
+  {
+   "period_d": 7.1032,
+   "amp_rel_Mf": 0.0315,
+   "kind": "compound + node",
+   "as": "31.812d + 9.133d -1N"
+  },
+  {
+   "period_d": 14.9013,
+   "amp_rel_Mf": 0.0308,
+   "kind": "modulation",
+   "as": "14.765d +0N -2P"
+  },
+  {
+   "period_d": 13.7216,
+   "amp_rel_Mf": 0.0306,
+   "kind": "modulation",
+   "as": "13.777d +2N +0P"
+  },
+  {
+   "period_d": 199.8049,
+   "amp_rel_Mf": 0.0299,
+   "kind": "explicit cosine",
+   "as": "31.812d - 13.3093cpy"
+  },
+  {
+   "period_d": 24.3018,
+   "amp_rel_Mf": 0.0284,
+   "kind": "compound",
+   "as": "31.812d - 13.777d"
+  },
+  {
+   "period_d": 32.1117,
+   "amp_rel_Mf": 0.0278,
+   "kind": "modulation",
+   "as": "31.812d -2N +0P"
+  },
+  {
+   "period_d": 7.1271,
+   "amp_rel_Mf": 0.0275,
+   "kind": "compound",
+   "as": "14.765d + 13.777d"
+  },
+  {
+   "period_d": 7.1345,
+   "amp_rel_Mf": 0.0273,
+   "kind": "compound + node",
+   "as": "14.765d + 13.777d -1N"
+  },
+  {
+   "period_d": 187.6478,
+   "amp_rel_Mf": 0.0264,
+   "kind": "compound + node",
+   "as": "31.812d - 27.092d +1N"
+  },
+  {
+   "period_d": 27.6786,
+   "amp_rel_Mf": 0.0264,
+   "kind": "modulation",
+   "as": "27.555d +1N -1P"
+  },
+  {
+   "period_d": 31.6637,
+   "amp_rel_Mf": 0.0258,
+   "kind": "modulation",
+   "as": "31.812d +1N +0P"
+  },
+  {
+   "period_d": 7.1196,
+   "amp_rel_Mf": 0.0254,
+   "kind": "compound + node",
+   "as": "14.765d + 13.777d +1N"
+  },
+  {
+   "period_d": 27.9174,
+   "amp_rel_Mf": 0.0241,
+   "kind": "modulation",
+   "as": "27.555d +1N -2P"
+  },
+  {
+   "period_d": 32.2957,
+   "amp_rel_Mf": 0.0236,
+   "kind": "modulation",
+   "as": "31.812d +1N -2P"
+  },
+  {
+   "period_d": 14.7016,
+   "amp_rel_Mf": 0.0234,
+   "kind": "modulation",
+   "as": "14.765d +2N +0P"
+  },
+  {
+   "period_d": 27.2004,
+   "amp_rel_Mf": 0.0232,
+   "kind": "modulation",
+   "as": "27.555d -1N +2P"
+  },
+  {
+   "period_d": 31.5172,
+   "amp_rel_Mf": 0.0225,
+   "kind": "modulation",
+   "as": "31.812d +2N +0P"
+  },
+  {
+   "period_d": 24.2154,
+   "amp_rel_Mf": 0.0223,
+   "kind": "compound + node",
+   "as": "31.812d - 13.777d -1N"
+  },
+  {
+   "period_d": 9.1588,
+   "amp_rel_Mf": 0.0216,
+   "kind": "modulation",
+   "as": "9.133d +0N -1P"
+  },
+  {
+   "period_d": 6.8525,
+   "amp_rel_Mf": 0.0216,
+   "kind": "compound",
+   "as": "13.777d + 13.633d"
+  },
+  {
+   "period_d": 27.7916,
+   "amp_rel_Mf": 0.0214,
+   "kind": "modulation",
+   "as": "27.555d +0N -1P"
+  },
+  {
+   "period_d": 32.1275,
+   "amp_rel_Mf": 0.0203,
+   "kind": "modulation",
+   "as": "31.812d +0N -1P"
+  },
+  {
+   "period_d": 13.8335,
+   "amp_rel_Mf": 0.0199,
+   "kind": "modulation",
+   "as": "13.777d -2N +0P"
+  },
+  {
+   "period_d": 7.349,
+   "amp_rel_Mf": 0.0199,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 31.3419,
+   "amp_rel_Mf": 0.0198,
+   "kind": "modulation",
+   "as": "31.812d -1N +2P"
+  },
+  {
+   "period_d": 7.1114,
+   "amp_rel_Mf": 0.0198,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 16.0642,
+   "amp_rel_Mf": 0.0195,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 14.6633,
+   "amp_rel_Mf": 0.0194,
+   "kind": "modulation",
+   "as": "14.765d -1N +2P"
+  },
+  {
+   "period_d": 24.1207,
+   "amp_rel_Mf": 0.0192,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 7.3827,
+   "amp_rel_Mf": 0.0189,
+   "kind": "overtide",
+   "as": "14.765d + 14.765d"
+  },
+  {
+   "period_d": 15.8688,
+   "amp_rel_Mf": 0.0188,
+   "kind": "compound + node",
+   "as": "31.812d + 31.812d +1N"
+  },
+  {
+   "period_d": 31.502,
+   "amp_rel_Mf": 0.0181,
+   "kind": "modulation",
+   "as": "31.812d +0N +1P"
+  },
+  {
+   "period_d": 96.7857,
+   "amp_rel_Mf": 0.0178,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 38.5223,
+   "amp_rel_Mf": 0.0178,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 6.874,
+   "amp_rel_Mf": 0.0176,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 15.9058,
+   "amp_rel_Mf": 0.0174,
+   "kind": "overtide",
+   "as": "31.812d + 31.812d"
+  },
+  {
+   "period_d": 12.8619,
+   "amp_rel_Mf": 0.0174,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 9.2098,
+   "amp_rel_Mf": 0.0173,
+   "kind": "modulation",
+   "as": "9.133d -2N -2P"
+  },
+  {
+   "period_d": 10.0996,
+   "amp_rel_Mf": 0.0172,
+   "kind": "compound + node",
+   "as": "31.812d + 14.765d -1N"
+  },
+  {
+   "period_d": 9.641,
+   "amp_rel_Mf": 0.0172,
+   "kind": "compound + node",
+   "as": "31.812d + 13.777d -2N"
+  },
+  {
+   "period_d": 7.3907,
+   "amp_rel_Mf": 0.0169,
+   "kind": "compound + node",
+   "as": "14.765d + 14.765d -1N"
+  },
+  {
+   "period_d": 37.6265,
+   "amp_rel_Mf": 0.0168,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 14.7301,
+   "amp_rel_Mf": 0.0167,
+   "kind": "modulation",
+   "as": "14.765d -1N +1P"
+  },
+  {
+   "period_d": 9.5851,
+   "amp_rel_Mf": 0.0166,
+   "kind": "compound",
+   "as": "27.321d + 14.765d"
+  },
+  {
+   "period_d": 14.8688,
+   "amp_rel_Mf": 0.0163,
+   "kind": "modulation",
+   "as": "14.765d +1N -2P"
+  },
+  {
+   "period_d": 9.1575,
+   "amp_rel_Mf": 0.0159,
+   "kind": "modulation",
+   "as": "9.133d -2N +0P"
+  },
+  {
+   "period_d": 10.0221,
+   "amp_rel_Mf": 0.0151,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 7.3747,
+   "amp_rel_Mf": 0.0151,
+   "kind": "compound + node",
+   "as": "14.765d + 14.765d +1N"
+  },
+  {
+   "period_d": 31.9766,
+   "amp_rel_Mf": 0.0149,
+   "kind": "modulation",
+   "as": "31.812d +1N -1P"
+  },
+  {
+   "period_d": 13.8054,
+   "amp_rel_Mf": 0.0148,
+   "kind": "modulation",
+   "as": "13.777d -1N +0P"
+  },
+  {
+   "period_d": 13.7464,
+   "amp_rel_Mf": 0.0148,
+   "kind": "modulation",
+   "as": "13.777d -1N +1P"
+  },
+  {
+   "period_d": 8.7562,
+   "amp_rel_Mf": 0.0148,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 12.8351,
+   "amp_rel_Mf": 0.0147,
+   "kind": "compound + node",
+   "as": "31.812d - 9.133d +1N"
+  },
+  {
+   "period_d": 6.8956,
+   "amp_rel_Mf": 0.0147,
+   "kind": "compound + node",
+   "as": "13.777d + 13.777d -1N"
+  },
+  {
+   "period_d": 14.8297,
+   "amp_rel_Mf": 0.0144,
+   "kind": "modulation",
+   "as": "14.765d -2N +0P"
+  },
+  {
+   "period_d": 199.1976,
+   "amp_rel_Mf": 0.0143,
+   "kind": "compound + node",
+   "as": "31.812d - 27.321d +1N"
+  },
+  {
+   "period_d": 6.6382,
+   "amp_rel_Mf": 0.0143,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 9.1712,
+   "amp_rel_Mf": 0.0142,
+   "kind": "modulation",
+   "as": "9.133d -1N -1P"
+  },
+  {
+   "period_d": 21.4477,
+   "amp_rel_Mf": 0.0141,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 13.8958,
+   "amp_rel_Mf": 0.0137,
+   "kind": "modulation",
+   "as": "13.777d +0N -2P"
+  },
+  {
+   "period_d": 219.1839,
+   "amp_rel_Mf": 0.0133,
+   "kind": "compound + node",
+   "as": "31.812d - 27.555d +2N"
+  },
+  {
+   "period_d": 14.6001,
+   "amp_rel_Mf": 0.0132,
+   "kind": "modulation",
+   "as": "14.765d +1N +2P"
+  },
+  {
+   "period_d": 235.9532,
+   "amp_rel_Mf": 0.0131,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 32.607,
+   "amp_rel_Mf": 0.013,
+   "kind": "modulation",
+   "as": "31.812d -1N -2P"
+  },
+  {
+   "period_d": 28.1482,
+   "amp_rel_Mf": 0.013,
+   "kind": "modulation",
+   "as": "27.555d -1N -2P"
+  },
+  {
+   "period_d": 12.9132,
+   "amp_rel_Mf": 0.013,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 9.5988,
+   "amp_rel_Mf": 0.0128,
+   "kind": "compound + node",
+   "as": "27.321d + 14.765d -1N"
+  },
+  {
+   "period_d": 37.8356,
+   "amp_rel_Mf": 0.0127,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 7.1122,
+   "amp_rel_Mf": 0.0127,
+   "kind": "compound + node",
+   "as": "14.765d + 13.777d +2N"
+  },
+  {
+   "period_d": 24.1296,
+   "amp_rel_Mf": 0.0125,
+   "kind": "compound + node",
+   "as": "31.812d - 13.777d -2N"
+  },
+  {
+   "period_d": 9.1724,
+   "amp_rel_Mf": 0.0125,
+   "kind": "modulation",
+   "as": "9.133d +1N -2P"
+  },
+  {
+   "period_d": 9.1601,
+   "amp_rel_Mf": 0.0125,
+   "kind": "modulation",
+   "as": "9.133d +2N -2P"
+  },
+  {
+   "period_d": 24.4777,
+   "amp_rel_Mf": 0.0124,
+   "kind": "compound + node",
+   "as": "31.812d - 13.777d +2N"
+  },
+  {
+   "period_d": 12.8887,
+   "amp_rel_Mf": 0.0123,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 9.6712,
+   "amp_rel_Mf": 0.0119,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 27.223,
+   "amp_rel_Mf": 0.0117,
+   "kind": "modulation",
+   "as": "27.555d +3N +0P"
+  },
+  {
+   "period_d": 37.4171,
+   "amp_rel_Mf": 0.0115,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 26.8673,
+   "amp_rel_Mf": 0.0114,
+   "kind": "modulation",
+   "as": "27.555d +0N +3P"
+  },
+  {
+   "period_d": 27.8936,
+   "amp_rel_Mf": 0.0113,
+   "kind": "modulation",
+   "as": "27.555d -3N +0P"
+  },
+  {
+   "period_d": 9.5865,
+   "amp_rel_Mf": 0.0113,
+   "kind": "compound + node",
+   "as": "31.812d + 13.777d +2N"
+  },
+  {
+   "period_d": 14.6983,
+   "amp_rel_Mf": 0.0107,
+   "kind": "modulation",
+   "as": "14.765d +0N +1P"
+  },
+  {
+   "period_d": 9.6001,
+   "amp_rel_Mf": 0.0105,
+   "kind": "explicit cosine",
+   "as": "14.765d + 13.3093cpy"
+  },
+  {
+   "period_d": 9.5301,
+   "amp_rel_Mf": 0.0105,
+   "kind": "compound",
+   "as": "31.812d + 13.606d"
+  },
+  {
+   "period_d": 9.6288,
+   "amp_rel_Mf": 0.0102,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 213.0386,
+   "amp_rel_Mf": 0.0101,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 10.148,
+   "amp_rel_Mf": 0.0101,
+   "kind": "unmatched",
+   "as": ""
+  },
+  {
+   "period_d": 6.8886,
+   "amp_rel_Mf": 0.0101,
+   "kind": "overtide",
+   "as": "13.777d + 13.777d"
+  }
+ ],
+ "primary_periods_d": [
+  31.8117,
+  27.5549,
+  27.3209,
+  27.0922,
+  14.7653,
+  13.7771,
+  13.6608,
+  13.6335,
+  13.6062,
+  9.133,
+  9.1071
+ ]
+}

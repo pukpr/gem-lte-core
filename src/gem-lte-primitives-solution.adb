@@ -1409,6 +1409,11 @@ package body GEM.LTE.Primitives.Solution is
       Free_ZTilt : constant Boolean := Ada.Strings.Fixed.Index (Zonal_Adj, "ztilt") > 0;
       Free_Ssa : constant Boolean := Ada.Strings.Fixed.Index (Zonal_Adj, "ssa") > 0;
       Sv_ZTau, Sv_ZDist, Sv_ZTilt, Sv_SsaA, Sv_SsaP : Long_Float := 0.0;
+      --  LOCK_IMPULSE (env, default FALSE): the search keeps the impulse timing and weights (delA, delB,
+      --  asym, delC) at their .p values, so a prescribed impulse shape (e.g. a pure one-month delta) is held
+      --  while everything else is searched.
+      Lock_Impulse : constant Boolean := GEM.Getenv ("LOCK_IMPULSE", False);
+      Sv_DelA, Sv_DelB, Sv_Asym, Sv_DelC : Long_Float := 0.0;
       --  IMPULSE_MOD12: see Impulse_Delta (impulse month taken modulo the year).
       --  default on under TIDES=ZONAL, so the semiannual (delA) impulse can fire
       Impulse_Mod12 : constant Boolean := GEM.Getenv ("IMPULSE_MOD12", GEM.Zonal.On);
@@ -3757,6 +3762,7 @@ package body GEM.LTE.Primitives.Solution is
          else
             Sv_ZTau := D.B.ztau; Sv_ZDist := D.B.zdist; Sv_ZTilt := D.B.ztilt;
             Sv_SsaA := D.B.ssaA; Sv_SsaP := D.B.ssaP;
+            Sv_DelA := D.B.DelA; Sv_DelB := D.B.DelB; Sv_Asym := D.B.Asym; Sv_DelC := D.B.delC;
             if Lock_Tidal then
                declare
                   DBLAP : constant Amp_Phases := D.B.LPAP;
@@ -3780,6 +3786,9 @@ package body GEM.LTE.Primitives.Solution is
             if not Free_ZDist then D.B.zdist := Sv_ZDist; end if;
             if not Free_ZTilt then D.B.ztilt := Sv_ZTilt; end if;
             if not Free_Ssa then D.B.ssaA := Sv_SsaA; D.B.ssaP := Sv_SsaP; end if;
+            if Lock_Impulse then
+               D.B.DelA := Sv_DelA; D.B.DelB := Sv_DelB; D.B.Asym := Sv_Asym; D.B.delC := Sv_DelC;
+            end if;
             if Lock_Winding then
                --  Markov perturbs exactly one Set index per call; this
                --  finds whichever one changed (if any) within the ltep
