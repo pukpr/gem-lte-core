@@ -18,6 +18,12 @@
 5. **The annual line is nearly absent from the MEEUS forcing** (≤ 0.035 of the largest low-frequency peak). The annual structure in the fit comes from the impulse, which samples the forcing in a window about 16 days wide (FWHM) near day 135.
 6. **Line widths are the same in every series** (Section 5). All spectra use the same 1962–2019 window, and every line sits at the window limit 2/T. The MEEUS lines only look wider because 27–39 separate lines are packed around each tidal line, against 5–9 for POLY and dLOD.
 7. **The dense line clusters in the MEEUS spectra come from the formula's polynomial, not from the Moon** (Section 4). The linear distance/declination stencil gives a clean set of lunar lines. The M²…M⁴ and M·N products, with the long-period cosines inside them, generate the clusters. An earlier version of this gist also had a floor of 1-cpy sidebands from how the daily series was built; that is now fixed.
+8. **The extra lines have the structure of phase modulation and of shallow-water compound tides** (Section 6).
+   - Around Mf, the lines MEEUS_MAIN adds at ±n × 18.6 yr follow one Bessel pattern J_n(β) with β = 0.87 (R² = 0.997), equal on both sides. The physical tide's nodal satellites are one-sided.
+   - A 10-parameter phase-modulated forcing reproduces the 39-parameter formula at r = 0.965.
+   - Of the 109 added lines, 79 % are nodal/apsidal modulations, compound tides (f_i ± f_j), overtides (2f_i) or nodally modulated compound tides of the 11 primary lines. The chance rate is 1.6 %.
+   - Annual and semiannual lines placed inside the argument add nothing: the solar terms are already in the lunar input, as the variation (Msf) and the evection (MSm).
+9. **A pure one-month delta impulse is not compatible with these fits** (Section 7). The benchmark impulse is already strictly annual: it touches May and June. Forcing it onto May alone drops training r from 0.71 to 0.23–0.36 and the holdout to ≈ 0, and neither refits nor a global search recover it.
 
 ## 1. Daily series
 
@@ -150,6 +156,106 @@ Line width set by the window depends only on the window length, so every spectru
 - On a log scale, their overlapping side lobes fill in the gaps and read as one broad peak.
 - The extra lines come from the polynomial products of Section 4. The products mix in the long-period terms, giving offsets of ±0.054, ±0.059, ±0.113 and ±0.167 cpy, and the solar terms (Mf − Msf and Mm − MSm), giving offsets of about ±2 cpy.
 
+## 6. Phase modulation and compound tides: nonlinear mixing before the manifold
+
+The LTE manifold and its windings distort the spectrum strongly downstream. This section asks whether a related nonlinear mechanism already acts in the forcing, before the impulse and the manifold. If it does, it can be modelled physically.
+
+**Mechanism.** A carrier whose phase is modulated by a slow cycle W expands by the Jacobi–Anger (Bessel) identity:
+
+  sin(ω t + β sin W t) = Σₙ Jₙ(β) sin((ω + n W) t)
+
+The result is a line at every ω + n W, with amplitude |Jₙ(β)|, the same for +n and −n. Amplitude modulation, by contrast, gives n = ±1 only. A linear equilibrium tide has neither: it carries only its own physical lines.
+
+**Test.** MEEUS_MAIN was computed daily over 1700–2300, where every line at carrier + n·N + j·P is resolved (N the 18.6-yr node, P the 8.85-yr perigee, n, j = −3…3). The closest pair, 2N and P, is 0.0055 cpy apart, against a resolution of 0.0033 cpy. An exact sinusoid was fitted at each grid frequency.
+
+![Lines at carrier + nN + jP, 1700–2300](https://raw.githubusercontent.com/pukpr/gem-lte-core/51b8556/experiments/Dec2026/meeus_daily/phase_mod_lines.png)
+
+**Around Mf, along the node axis** (amplitude relative to Mf, n = −3 … +3):
+
+| series | −3 | −2 | −1 | 0 | +1 | +2 | +3 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| pure gravity (physical tide) | 0 | 0 | 0 | 1 | 0.41 | 0.04 | 0.001 |
+| MEEUS_MAIN, linear stencil only | 0.001 | 0.004 | 0.04 | 1 | 0.45 | 0.06 | 0.002 |
+| MEEUS_MAIN, + polynomial, no cosines | 0.001 | 0.004 | 0.04 | 1 | 0.45 | 0.06 | 0.002 |
+| full MEEUS_MAIN | 0.000 | 0.006 | 0.09 | 1 | 0.49 | 0.07 | 0.002 |
+| **added by the nonlinear terms** | 0.001 | 0.010 | 0.050 | — | 0.048 | 0.012 | 0.002 |
+| Bessel J_n(β), β = 0.87 | 0.002 | 0.011 | 0.049 | — | 0.049 | 0.011 | 0.002 |
+
+- **The physical tide is one-sided,** exactly as tidal harmonic analysis describes it. The Mf nodal factors are f = 1.043 + 0.414 cos N (amplitude) and u = −23.7° sin N + 2.7° sin 2N (phase). Amplitude and phase modulation of matching size add coherently on one side and cancel on the other, leaving Mf+N at 0.41 and Mf+2N at 0.04, as measured here for gravity.
+- **The lines MEEUS adds are two-sided and Bessel-shaped.** One index β = 0.87 rad fits them (R² = 0.997), with ±1 and ±2 equal to within 5 % and 23 %. This is phase modulation without matching amplitude modulation, which an equilibrium tide does not produce.
+- **They arise because the slow line enters before the nonlinear step.** The polynomial alone adds nothing along this axis (rows 2 and 3 match). The lines appear only because the formula puts its 18.6-yr cosine inside the declination term N and then multiplies N by powers of M. That is the construction proposed here: put the slow line into the argument first, then let the expansion generate the sidebands.
+- **Around Mm, the strong ±N pair is not generated.** It comes from the formula's explicit 13.20 and 13.31 cpy cosines, which are Mm ∓ N themselves.
+- **The perigee axis shows harmonics, not modulation.** The main extra line, Mf − 2P, is 2Mm, the square of Mm; the Bessel fits fail (R² 0.13, 0.44).
+
+**A phase-modulated forcing with fewer parameters** (`jacobi_anger_test.py`, daily, 1962–2019):
+
+| model (all with the pure annual harmonics regressed out) | physics DOF | r with full MEEUS_MAIN |
+|---|--:|--:|
+| linear distance/declination stencil | 2 | 0.929 |
+| the formula's 10 polynomial terms, refit | 10 | 0.936 |
+| sin(k·u), annual + semiannual lines inside u | 10 | 0.939 |
+| **sin(k·u), 18.6-yr + 8.85-yr cycles inside u** | **10** | **0.965** |
+| (MEEUS_MAIN itself) | 39 | 1 |
+
+![Phase-modulated forcing vs refit polynomial around Mf and the tropical month](https://raw.githubusercontent.com/pukpr/gem-lte-core/51b8556/experiments/Dec2026/meeus_daily/jacobi_anger_spectra.png)
+
+- **Putting the annual and semiannual lines into the argument and then filtering the annual harmonics out gains nothing.** The fit drives their amplitudes to about 0.02.
+- **The solar mixing is already in the lunar input.** The variation, Msf at 14.77 d, sits exactly 2 cpy below Mf. The evection, MSm at 31.81 d, sits 2 cpy below Mm. Both are in the ephemeris distance.
+- **The node in the argument is what matters.** Refit over 1700–2300, the perigee amplitude in the argument falls to 0.035 while the nodal one stays at 1.6, and r stays at 0.965.
+
+**Compound tides, as in shallow water.** In shallow seas, the nonlinear terms of the shallow-water equations generate new constituents from the astronomical ones:
+- **The terms:** advection, quadratic bottom friction and the finite-depth continuity term.
+- **Overtides:** M4 = 2·M2, M6 = 3·M2.
+- **Compound tides:** MS4 = M2 + S2 and MN4 = M2 + N2, plus the long-period MSf = S2 − M2.
+- **Nodal factors:** each compound tide carries the product of its parents' nodal factors, f(MN4) = f(M2)·f(N2) with the u phases adding.
+
+The same census was run on the 600-yr MEEUS_MAIN series (`compound_lines.py`):
+- **Primary lines:** the 11 lines of the linear stencil above 5 % of Mf.
+- **Added lines:** the 109 lines above 1 % of Mf where the linear stencil is under a fifth of MEEUS_MAIN.
+
+| how the added line is built from the primaries | lines | share of added power* | rate for random frequencies |
+|---|--:|--:|--:|
+| primary ± n N ± j P (nodal / apsidal modulation) | 46 | 0.49 | 0.009 |
+| f_i ± f_j (compound tide) | 8 | 0.14 | 0.001 |
+| 2 f_i (overtide) | 3 | 0.01 | 0.001 |
+| f_i ± f_j ± n N (compound tide with its nodal factor) | 22 | 0.17 | 0.006 |
+| primary ± one of the formula's explicit cosines | 5 | 0.09 | 0.001 |
+| unmatched | 23 | 0.10 | 0.984 |
+
+\* Line counts and power shares exclude the Mm ± N pair, which comes directly from the formula's explicit cosines (Section 4).
+
+- **Overtides:** 2Msf (7.38 d), 2MSm (15.91 d) and 2·(13.78 d), the analogues of M4 = 2·M2.
+- **Compound tides:** the evection minus a monthly line gives a 182.6-d line at the semiannual period. This is the analogue of shallow-water MSf, a long-period line generated by differencing two short-period ones. MSm − Mtm gives 12.81 d, and Mm + Mtm lands on the Mqm frequency (6.86 d), just as some shallow-water compound tides coincide with astronomical ones.
+- **79 % of the added lines are explained by these rules** (chance 1.6 %). They carry about 90 % of the added power.
+
+**What this means for the model.** The MEEUS formula already performs a shallow-water-like nonlinear mixing of the lunar lines, together with a nodal phase modulation, before the impulse and before the LTE manifold. The manifold, sin(k·F) summed over its wavenumbers, then applies a second Jacobi–Anger expansion of the same kind. Writing the first stage explicitly could replace most of the 18 cosine parameters with a few physical ones:
+- a nodal phase-modulation index, β ≈ 0.9 at Mf
+- compound-tide coefficients, f_i ± f_j with product nodal factors
+
+Whether NINO3.4 fits as well with that parametrisation has not been tested yet; it needs a `TIDES` mode in the Ada code.
+
+## 7. The annual impulse: a pure delta is not a substitute
+
+A strictly annual delta impulse folds every line onto its carrier modulo 1 cpy, so the solar-mixed (±k cpy) lines become indistinguishable from their carriers. The benchmark impulse asym·|sin(π(t − delB))|^pow already does this on the monthly grid:
+- **It is strictly annual.** It touches two adjacent months, with no half-year component.
+- **It touches May and June,** with weights 0.090 / 0.019 (MAIN) and 0.117 / 0.051 (R3) per unit asym.
+- **The two-month form only reweights the folded lines,** by W(k) = w_May + w_Jun·e^(−2πik/12). That shifts their phases by 5–12° (MAIN) and 9–24° (R3) relative to a delta.
+
+Forcing all the weight onto May, with asym rescaled to the same total (`experiments/Dec2026/delta_impulse/`):
+
+| | MAIN train / holdout r | R3 train / holdout r |
+|---|---|---|
+| benchmark impulse | 0.708 / 0.527 | 0.698 / 0.626 |
+| delta, benchmark parameters | 0.31 / −0.11 | 0.23 / −0.13 |
+| delta, local refit | 0.36 / −0.12 | 0.23 / 0.04 |
+| delta reached in 8 refit steps from the benchmark | 0.34 / −0.06 | 0.25 / 0.10 |
+| global search, impulse held fixed (`LOCK_IMPULSE`), 3 seeds × 10 min: benchmark | 0.71 / 0.52–0.53 | 0.71 / 0.64 |
+| same search: delta | 0.32 / −0.10 to −0.13 | 0.23 / −0.13 |
+
+- **Most of the fit is lost early.** In the stepwise run, removing most of the June tap already drops MAIN's training r from 0.73 to 0.42. The high-wavenumber manifold is very sensitive to those few-degree phase shifts of the folded lines.
+- **Isolating a delta impulse is not the way to remove the mixed lines.** Modelling them explicitly, as in Section 6, is the more promising route.
+- **One limit:** every search started from the benchmark parameters. A full search from scratch built around a delta was not run.
+
 ## Reproduce
 
 ```
@@ -161,6 +267,11 @@ python3 spectra_meeus_daily.py                # meeus_daily_spectra*.png, meeus_
 ./meeus_rd3 1880 2026 > rd3.csv               # raw ephemeris at t, t -/+ 1/12 yr
 python3 decompose_meeus_main.py rd3.csv       # meeus_main_decomposition.png
 python3 linewidth.py rd3.csv                  # linewidth.json, meeus_linewidth.png
+python3 jacobi_anger_test.py rd3.csv          # jacobi_anger.json, jacobi_anger_spectra.png (rd3 must cover 1962-2019)
+./meeus_rd3 1700 2300 > rd3_long.csv
+python3 phase_mod_lines.py rd3_long.csv       # phase_mod_lines.json, phase_mod_lines.png
+python3 compound_lines.py rd3_long.csv        # compound_lines.json
+cd ../delta_impulse && python3 run_delta_impulse.py && python3 run_delta_homotopy.py && TIMEOUT=600 python3 run_delta_global.py
 ```
 
 The POLY tidal sum and observed daily dLOD are read from `experiments/Dec2026/nino34/dlod_compare.csv`. The MEEUS impulse phase is read from `enso_meeus_r3/BM_N34_MEEUS_MAIN/lt.exe.p`.
