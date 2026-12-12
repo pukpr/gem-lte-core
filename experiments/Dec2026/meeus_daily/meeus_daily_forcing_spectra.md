@@ -16,7 +16,8 @@
    - MEEUS_MAIN and R3 add **symmetric Mm ± N sidebands** (≈ 0.4 each), strong evection (MSm) and Msf, and in R3 the tropical and draconic months.
    - MEEUS also carries real **low-frequency power at 18.6, 9.3, 8.85, 6.0 and 4.4 yr**, before any impulse.
 5. **The annual line is nearly absent from the MEEUS forcing** (≤ 0.035 of the largest low-frequency peak). The annual structure in the fit comes from the impulse, which samples the forcing in a window about 16 days wide (FWHM) near day 135.
-6. **The dense line clusters in the MEEUS spectra come from the formula's polynomial, not from the Moon** (Section 4). The linear distance/declination stencil gives a clean set of lunar lines. The M²…M⁴ and M·N products, with the long-period cosines inside them, generate the clusters. An earlier version of this gist also had a floor of 1-cpy sidebands from how the daily series was built; that is now fixed.
+6. **Line widths are the same in every series** (Section 5). All spectra use the same 1962–2019 window, and every line sits at the window limit 2/T. The MEEUS lines only look wider because 27–39 separate lines are packed around each tidal line, against 5–9 for POLY and dLOD.
+7. **The dense line clusters in the MEEUS spectra come from the formula's polynomial, not from the Moon** (Section 4). The linear distance/declination stencil gives a clean set of lunar lines. The M²…M⁴ and M·N products, with the long-period cosines inside them, generate the clusters. An earlier version of this gist also had a floor of 1-cpy sidebands from how the daily series was built; that is now fixed.
 
 ## 1. Daily series
 
@@ -84,22 +85,27 @@ In the table, Mm = s − p, Mf = 2s, Msf = 2s − 2h, MSm = s − 2h + p, Mstm =
 
 ## 3. Power spectra: low frequency (the daily forcing itself)
 
-![Low-frequency amplitude spectra, cycles per year](https://raw.githubusercontent.com/pukpr/gem-lte-core/9cf5f92/experiments/Dec2026/meeus_daily/meeus_daily_spectra_lowfreq.png)
+![Low-frequency amplitude spectra, cycles per year](https://raw.githubusercontent.com/pukpr/gem-lte-core/d4d3688/experiments/Dec2026/meeus_daily/meeus_daily_spectra_lowfreq.png)
 
-The MEEUS and gravity series use the full 1880–2026 span; POLY can only use 1962–2019. Each spectrum is scaled to its largest peak below 2.2 cpy.
+Every series uses the same 1962–2019 window (T = 57 yr), the window POLY is limited to. An earlier version used 1880–2026 for the MEEUS and gravity series, which made their lines narrower than POLY's. Each spectrum is scaled to its largest peak below 2.2 cpy.
+
+At T = 57 yr the half-maximum line width is 2/T = 0.035 cpy, so two pairs cannot be separated:
+- 18.6 yr and 16.9 yr (0.0538 vs 0.0592 cpy)
+- 9.3 yr and 8.85 yr (0.1075 vs 0.1130 cpy)
+
+Each pair is one peak, and the table reports one value per pair.
 
 | line | POLY sum | MEEUS_MAIN | MEEUS_R3 | gravity |
 |---|--:|--:|--:|--:|
-| 18.6 yr (nodal) | 0.000 | **1.00** | 0.59 | **1.00** |
-| 9.3 yr (half nodal) | 0.000 | 0.23 | **1.00** | 0.01 |
-| 8.85 yr (apsidal) | 0.000 | 0.33 | 0.81 | 0.01 |
-| 6.0 yr (8.85 & 18.6 combination) | 0.000 | 0.14 | 0.77 | 0.00 |
-| 4.4 yr (half apsidal) | 0.000 | 0.19 | 0.53 | 0.00 |
-| annual | 0.55 | 0.015 | 0.034 | 0.002 |
-| semiannual | 1.00 | 0.27 | 0.27 | 0.002 |
+| 18.6 / 16.9 yr (unresolved) | 0.000 | **1.00** | 0.69 | **1.00** |
+| 9.3 / 8.85 yr (unresolved) | 0.000 | 0.24 | **1.00** | 0.01 |
+| 6.0 yr | 0.000 | 0.09 | 0.45 | 0.00 |
+| 4.4 yr | 0.000 | 0.19 | 0.23 | 0.00 |
+| annual | 0.55 | 0.015 | 0.019 | 0.002 |
+| semiannual | 1.00 | 0.28 | 0.18 | 0.002 |
 
 - **POLY has no low-frequency lunar content.** The 18.6-yr cycle lives only in the beat of its Mf/Mf+N pair. Its annual and semiannual lines are the Sa/Ssa terms of the fitted sum.
-- **The MEEUS series contain the nodal and apsidal cycles and their combinations before any impulse** (18.6, 9.3, 8.85, 6.0 and 4.4 yr). Most of this is put in directly: the formula has explicit cosines at 18.6, 9.3, 8.85, 6.0 and 16.9 yr, and its polynomial mixes them. MEEUS_MAIN is dominated by 18.6 yr; R3 is spread across 9.3, 8.85 and 6.0 yr.
+- **The MEEUS series contain the nodal and apsidal cycles and their combinations before any impulse** (18.6, 9.3, 8.85, 6.0 and 4.4 yr). Most of this is put in directly: the formula has explicit cosines at 18.6, 9.3, 8.85, 6.0 and 16.9 yr, and its polynomial mixes them. MEEUS_MAIN is dominated by the 18.6/16.9-yr peak; R3 by the 9.3/8.85-yr peak, with 18.6 and 6.0 yr next.
 - **Pure gravity's low-frequency content is the 18.6-yr shift in its mean only**, about 100× above anything else below 0.5 cpy.
 - **The annual line is essentially absent from all three lunar series.** The MEEUS series show a comb of lines between 1.7 and 2.2 cpy, sidebands of the 2h (Mf − Msf) beat. The fit's annual timing therefore comes from the impulse, not from the forcing.
 
@@ -123,6 +129,27 @@ After the fix, the MEEUS spectra still show dense clusters of lines around each 
 - **The cosines widen the clusters further (D),** because they sit inside M and N before the powers are taken. Every 18.6, 8.85, 6.0 and 16.9-yr term and the 13.2/13.3-cpy pair is mixed into every lunar line.
 - **These lines are part of the MEEUS_MAIN formula, not a property of the Moon.** At monthly sampling, which is what the fit was tuned on, they fold onto a small set of aliased frequencies. MEEUS_R3 uses power-law terms (Base^AG) that would act the same way; it was not taken apart here.
 
+## 5. Line widths: every spectrum uses the same window
+
+Line width set by the window depends only on the window length, so every spectrum here uses the same 1962–2019 daily window (20,829 samples). `spectra_meeus_daily.py` now refuses any other window. The width of each line was measured as the full width at half maximum of the amplitude, Hann window, 64× zero padding, in units of 1/T. A single steady line under a Hann window is 2.00/T wide.
+
+| series | Mf width | Mm width | separate lines > 1 % of Mf within ±2.2 cpy of Mf | same, of Mm |
+|---|--:|--:|--:|--:|
+| observed dLOD | 2.01/T | 2.02/T | 8 | 9 |
+| POLY tidal sum | 2.01/T | 2.02/T | 6 | 5 |
+| pure gravity | 2.01/T | 2.02/T | 6 | 6 |
+| MEEUS_MAIN, linear stencil only (A) | 2.01/T | 2.02/T | 7 | 12 |
+| MEEUS_MAIN, polynomial without cosines (C) | 2.01/T | 2.02/T | 16 | 29 |
+| **MEEUS_MAIN** | 2.01/T | 2.02/T | **27** | **35** |
+| **MEEUS_R3** | 2.00/T | 2.00/T | **28** | **39** |
+
+![Around Mf on a linear scale: same line width, more lines](https://raw.githubusercontent.com/pukpr/gem-lte-core/d4d3688/experiments/Dec2026/meeus_daily/meeus_linewidth.png)
+
+**No MEEUS line is wider than its POLY or dLOD counterpart.** All are at the window limit of 2/T. What looks like a wide MEEUS line on the overview's log scale is a cluster of separate lines, each 2/T wide, packed within about ±2 cpy of the carrier:
+- 27–39 lines in MEEUS, against 5–9 in POLY, gravity and dLOD.
+- On a log scale, their overlapping side lobes fill in the gaps and read as one broad peak.
+- The extra lines come from the polynomial products of Section 4. The products mix in the long-period terms, giving offsets of ±0.054, ±0.059, ±0.113 and ±0.167 cpy, and the solar terms (Mf − Msf and Mm − MSm), giving offsets of about ±2 cpy.
+
 ## Reproduce
 
 ```
@@ -133,6 +160,7 @@ python3 plot_meeus_daily.py                   # meeus_daily_series.png, meeus_da
 python3 spectra_meeus_daily.py                # meeus_daily_spectra*.png, meeus_daily_spectra.json
 ./meeus_rd3 1880 2026 > rd3.csv               # raw ephemeris at t, t -/+ 1/12 yr
 python3 decompose_meeus_main.py rd3.csv       # meeus_main_decomposition.png
+python3 linewidth.py rd3.csv                  # linewidth.json, meeus_linewidth.png
 ```
 
 The POLY tidal sum and observed daily dLOD are read from `experiments/Dec2026/nino34/dlod_compare.csv`. The MEEUS impulse phase is read from `enso_meeus_r3/BM_N34_MEEUS_MAIN/lt.exe.p`.
