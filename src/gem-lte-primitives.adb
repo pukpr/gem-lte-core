@@ -195,11 +195,11 @@ package body GEM.LTE.Primitives is
    --  With legs, ALPHA_GAIN may be set in a leg's own response file. The
    --  values are read once here (the gain is used per sample, too often for
    --  a lookup each time) and picked by the calling task's leg number.
-   type Leg_Gains is array (0 .. 9) of Long_Float;
+   type Leg_Gains is array (0 .. 16) of Long_Float;
    function Read_Leg_Gains return Leg_Gains is
       G : Leg_Gains := (others => Alpha_Boost);
    begin
-      for L in 1 .. 9 loop
+      for L in 1 .. 16 loop
          GEM.Set_Leg (L);
          G (L) := GEM.Getenv ("ALPHA_GAIN", Alpha_Boost);
       end loop;
@@ -211,7 +211,7 @@ package body GEM.LTE.Primitives is
    function Alpha_Gain (F, M_Min, Alpha : Long_Float) return Long_Float is
    begin
       if Alpha > 0.0 and then F - M_Min <= Alpha * abs M_Min then
-         return Leg_Boost (Integer'Min (9, GEM.Leg));
+         return Leg_Boost (Integer'Min (16, GEM.Leg));
       else
          return 1.0;
       end if;
@@ -969,8 +969,11 @@ package body GEM.LTE.Primitives is
          end loop;
          return Res;
       end if;
-      --  TIDES=MEEUS_R3 / MEEUS_MAIN / MEEUS_DRAC: analytic Meeus ch. 47
-      if GEM.Zonal.Meeus_R3 or else GEM.Zonal.Meeus_Main or else GEM.Zonal.Meeus_Drac then
+      --  TIDES=MEEUS_R3 / MEEUS_MAIN / MEEUS_DRAC / MEEUS_PM / MEEUS_NA / MEEUS_NA43 / MEEUS_JA / MEEUS_JA_EXYR
+      if GEM.Zonal.Meeus_R3 or else GEM.Zonal.Meeus_Main or else GEM.Zonal.Meeus_Drac
+        or else GEM.Zonal.Meeus_PM or else GEM.Zonal.Meeus_NA or else GEM.Zonal.Meeus_NA43
+        or else GEM.Zonal.Meeus_JA or else GEM.Zonal.Meeus_JA_ExYr
+      then
          declare
             T : GEM.Zonal.LF_Vec (Template'Range);
          begin
@@ -983,6 +986,16 @@ package body GEM.LTE.Primitives is
                   then GEM.Zonal.Meeus_Main_Series (T)
                   elsif GEM.Zonal.Meeus_Drac
                   then GEM.Zonal.Meeus_Drac_Series (T)
+                  elsif GEM.Zonal.Meeus_PM
+                  then GEM.Zonal.Meeus_PM_Series (T)
+                  elsif GEM.Zonal.Meeus_NA
+                  then GEM.Zonal.Meeus_NA_Series (T)
+                  elsif GEM.Zonal.Meeus_NA43
+                  then GEM.Zonal.Meeus_NA43_Series (T)
+                  elsif GEM.Zonal.Meeus_JA
+                  then GEM.Zonal.Meeus_JA_Series (T)
+                  elsif GEM.Zonal.Meeus_JA_ExYr
+                  then GEM.Zonal.Meeus_JA_ExYr_Series (T)
                   else GEM.Zonal.Meeus_R3_Series (T));
             begin
                for I in Res'Range loop
@@ -2603,6 +2616,7 @@ package body GEM.LTE.Primitives is
       Uncompensated_Mode : constant Boolean :=
         GEM.Getenv ("UNCOMPENSATED", False);
       Year_Lag : constant Integer := IR_Lag_Samples;
+      Leg_Diff : constant Integer := Integer'Max (0, GEM.Getenv ("LEG_DIFF", 0));
       --  WRIDGE: per-column penalty on the winding columns 3 .. Base
       WR_On : constant Boolean := Winding_Penalty and then Winding_Ridge > 0.0;
       Penalty : Vector (1 .. (if WR_On then Base else 0)) := (others => 0.0);
@@ -2795,6 +2809,30 @@ package body GEM.LTE.Primitives is
                   end loop;
                end loop;
             end if;
+            if Leg_Diff > 0 then
+               for J in 1 .. Num_Coefficients loop
+                  declare
+                     Ss_Raw, Ss_Dif, Dv : Long_Float := 0.0;
+                  begin
+                     for Row in Leg_Diff + 1 .. Last - First + 1 loop
+                        Dv := Pass1_Matrix (Row, J) - Pass1_Matrix (Row - Leg_Diff, J);
+                        Ss_Dif := Ss_Dif + Dv * Dv;
+                        Ss_Raw := Ss_Raw + Pass1_Matrix (Row, J) * Pass1_Matrix (Row, J);
+                     end loop;
+                     --  a column the difference annihilates (constant, annual, semi-annual) is
+                     --  kept raw: its coefficient comes out ~0 on D_L data and the output
+                     --  difference cancels it, instead of a singular solve
+                     if Ss_Dif > 1.0E-9 * Ss_Raw then
+                        for Row in reverse 1 .. Last - First + 1 loop
+                           Pass1_Matrix (Row, J) :=
+                             (if Row > Leg_Diff
+                              then Pass1_Matrix (Row, J) - Pass1_Matrix (Row - Leg_Diff, J)
+                              else 0.0);
+                        end loop;
+                     end if;
+                  end;
+               end loop;
+            end if;
             declare
                C1 : constant Vector :=
                  Regression_Coefficients
@@ -2836,6 +2874,32 @@ package body GEM.LTE.Primitives is
                Factors_Matrix (Row, J) :=
                  Factors_Matrix (Row, J) - IR * Factors_Matrix (Row - Year_Lag, J);
             end loop;
+         end loop;
+      end if;
+      --  LEG_DIFF L: the leg's data are D_L y; difference the basis the same way (exact),
+      --  rows <= L zeroed. The model output gets the same difference in Solution.
+      if Leg_Diff > 0 then
+         for J in 1 .. Num_Coefficients loop
+            declare
+               Ss_Raw, Ss_Dif, Dv : Long_Float := 0.0;
+            begin
+               for Row in Leg_Diff + 1 .. Last - First + 1 loop
+                  Dv := Factors_Matrix (Row, J) - Factors_Matrix (Row - Leg_Diff, J);
+                  Ss_Dif := Ss_Dif + Dv * Dv;
+                  Ss_Raw := Ss_Raw + Factors_Matrix (Row, J) * Factors_Matrix (Row, J);
+               end loop;
+               --  a column the difference annihilates (constant, annual, semi-annual) is
+               --  kept raw: its coefficient comes out ~0 on D_L data and the output
+               --  difference cancels it, instead of a singular solve
+               if Ss_Dif > 1.0E-9 * Ss_Raw then
+                  for Row in reverse 1 .. Last - First + 1 loop
+                     Factors_Matrix (Row, J) :=
+                       (if Row > Leg_Diff
+                        then Factors_Matrix (Row, J) - Factors_Matrix (Row - Leg_Diff, J)
+                        else 0.0);
+                  end loop;
+               end if;
+            end;
          end loop;
       end if;
 

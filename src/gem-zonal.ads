@@ -93,12 +93,42 @@ package GEM.Zonal is
    function Meeus_Main_Series (T : LF_Vec) return LF_Vec;
    function Meeus_Drac_Series (T : LF_Vec) return LF_Vec;
 
-   --  Mutable front-end constants for TIDES=MEEUS_R3 (38) and TIDES=MEEUS_MAIN (39),
-   --  allowing REFINE_MEEUS=TRUE to optimize them inside the homotopy/refine loop
-   --  and persist them in lt.exe.p ("meeus_c"). Defaults reproduce the frozen
-   --  soi_fit.xlsm constants bit-for-bit.
+   --  TIDES=MEEUS_PM: phase-modulated (Jacobi-Anger) form of the MEEUS_MAIN front end. Same distance /
+   --  declination stencils (11 constants) as MEEUS_MAIN; its polynomial and 18 explicit long-period cosine
+   --  constants are replaced by one wavenumber acting on an argument that carries the 18.6-yr node and the
+   --  8.85-yr perigee:  u = M + alpha N + bN cos(2 pi t/18.612958 + pN) + bP cos(2 pi t/8.847 + pP),
+   --  F = c1 M + c2 N + c3 sin(k u) + c4 cos(k u).  21 constants (vs 39); defaults fitted to MEEUS_MAIN's
+   --  May/June impulse samples (experiments/Dec2026/meeus_daily/fit_meeus_pm.py).
+   function Meeus_PM return Boolean;
+   function Meeus_PM_Series (T : LF_Vec) return LF_Vec;
+
+   --  TIDES=MEEUS_NA / MEEUS_NA43: na_forcing.xlsm front end (15 lunar cosines across M/N/O with
+   --  effective year E4 = 365.2374649700474 d/yr, 51 constants; MEEUS_NA43 drops the 4 low-amplitude
+   --  M cosines Mm, Mm2, Mm-P, perigee/2 -> 43 constants for improved post-2017 generalization).
+   function Meeus_NA return Boolean;
+   function Meeus_NA43 return Boolean;
+   function Meeus_NA_Series (T : LF_Vec) return LF_Vec;
+   function Meeus_NA43_Series (T : LF_Vec) return LF_Vec;
+
+   --  TIDES=MEEUS_JA / MEEUS_JA_EXYR: compact 31-constant bounded 2-harmonic Jacobi-Anger front end.
+   --  Replaces MEEUS_NA's unbounded 4th-degree polynomial (10 terms) and B21 |sin dec| kink with
+   --  O = c0 + (aN1*cos(kM*M + pM1) + aN2*cos(2*kM*M + pM2))*N + aM*sin(k2*M + p0) plus only the
+   --  6 dominant lunar cosines (Mf', evective, Mm-, nodal/2, Mm+, nodal). MEEUS_JA uses E4 =
+   --  365.2374649700474 d/yr; MEEUS_JA_EXYR uses the exact tropical year 365.242189 d/yr (zero clock detuning).
+   function Meeus_JA return Boolean;
+   function Meeus_JA_ExYr return Boolean;
+   function Meeus_JA_Series (T : LF_Vec) return LF_Vec;
+   function Meeus_JA_ExYr_Series (T : LF_Vec) return LF_Vec;
+
+   --  Mutable front-end constants for TIDES=MEEUS_R3 (38), MEEUS_MAIN (39), MEEUS_PM (21),
+   --  MEEUS_NA (51), MEEUS_NA43 (43), and MEEUS_JA / MEEUS_JA_EXYR (31), allowing
+   --  REFINE_MEEUS=TRUE to optimize them inside the homotopy/refine loop and persist them in lt.exe.p ("meeus_c").
    Meeus_R3_N   : constant := 38;
    Meeus_Main_N : constant := 39;
+   Meeus_PM_N   : constant := 21;
+   Meeus_NA_N   : constant := 51;
+   Meeus_NA43_N : constant := 43;
+   Meeus_JA_N   : constant := 31;
    function Meeus_Param_Count return Natural;
    function Meeus_Defaults return LF_Vec;
    function Get_Meeus_Params return LF_Vec;
