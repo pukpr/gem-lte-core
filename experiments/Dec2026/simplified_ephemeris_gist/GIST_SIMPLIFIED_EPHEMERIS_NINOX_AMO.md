@@ -16,24 +16,77 @@ Rather than fitting 50+ unconstrained tidal constituents or unbounded high-degre
 
 ---
 
-## 1. How the Simplified Ephemeris Generates the Hidden Forcing Manifold $R(t)$
+## 1. Mathematical Formulation of the Simplified Ephemeris & Hidden Forcing Manifold $R(t)$
 
-Every index in both basins is driven by the exact same 5-stage deterministic pipeline:
+Every index in both basins is driven by the exact same 5-stage deterministic pipeline, starting solely from calendar time $t$ (decimal years).
 
-1. **Pure Meeus Lunar Coordinates**: Evaluate lunar distance $K(t) = r(t)/400{,}000\text{ km}$ and declination $\delta(t)$ on the monthly grid (zero planetary tables, zero climate inputs).
-2. **3-Point Monthly Stencils + Lunar Cosines**:
-   - Distance channel: $M(t) = B_{15}(K_{t-1}-E_9) + B_{16}(K_t-E_9) + B_{17}(K_{t+1}-E_9) + \sum c_j \cos(2\pi f_j t + \phi_j)$
-   - Declination shape (smooth, no $|\sin\delta|$ kink): $L(\delta) = B_{22}\cos(\delta + B_{23}) + B_{24}\cos(2\delta + B_{25})$
-   - Declination channel: $N(t) = B_{18}L_{t-1} + B_{19}L_t + B_{20}L_{t+1} + \sum d_j \cos(2\pi g_j t + \psi_j)$
-3. **Bounded Jacobi-Anger Phase Coupling**:
-   - **Indo-Pacific (`MEEUS_JA`, 31 active constants)**:
-     $$O_{\text{JA}}(t) = c_0 + \big(a_{N1}\cos(k_M M + \phi_{M1}) + a_{N2}\cos(2 k_M M + \phi_{M2})\big) N + a_M\sin(k_2 M + \phi_0) + c_{37}\cos(2\pi f_{Mf'} t + \phi_{37})$$
-   - **North Atlantic (`MEEUS_JA_AMO`, 54 bounded constants)**: extends to 3 harmonics in $M$, adds $C_{12} N^2$ (bounded since $N$ is bounded), and activates the explicit ter-monthly cosine $c_{40}\cos(2\pi f_{M_t} t + \phi_{40})$ (`9.133 d`, $40 - f_{M_t} \approx 0.0088\text{ yr}^{-1} \implies \sim 113\text{–}121\text{ yr}$ beat) plus the 8 secondary lunar cosines needed to hold phase error $\text{rms}(R) < 0.004$ at AMO's high winding $k \approx 9.56$.
-4. **Annual Solar Impulse + AR(2) Ocean-Memory Integrator (`Amplify` + `IIR_AR2`)**:
-   $$u_t = \big(O(t) + B_3\big) \cdot B_5\,|\sin(\pi(t - B_6))|^{B_7}, \qquad R_t = u_t + B_8 R_{t-1} + C_8 R_{t-2}$$
-   with an optional second impulse pole `mb = 0.01` for the Indo-Pacific manifold.
-5. **LTE Winding Projection (Single-Leg Climate Output)**:
-   Each climate index maps the shared hidden manifold $R(t)$ through its own small set of nonlinear windings $\sin(2\pi k_m R(t)), \cos(2\pi k_m R(t))$ (plus lag-6 thermocline quadrature `IR_LAG = 6`), or for atmospheric **NAO**, through the normalized forcing time derivative `FORCE_DERIV = TRUE` ($dV/dt$) or 12-month delayed differential (`LEG_DIFF = 12`).
+### Stage 1 — Pure Meeus Lunar Orbital Coordinates ($K(t), \delta(t)$)
+At each monthly sample $t$ (Julian Date $\text{JD}(t) = 2451545.0 + 365.25\,(t - 2000.0)$, Julian centuries $T = (\text{JD} - 2451545.0)/36525.0$), the simplified ephemeris evaluates only the truncated Meeus lunar longitude, latitude, and distance sums from the five Delaunay arguments $(L', D, M, M', F)$:
+
+$$\lambda(t) = L'(T) + \frac{1}{10^6}\sum_i a_i \sin(\mathbf{n}_i \cdot \mathbf{\Theta}), \qquad \beta(t) = \frac{1}{10^6}\sum_j b_j \sin(\mathbf{m}_j \cdot \mathbf{\Theta})$$
+
+$$r(t) = 385000.56 + \frac{1}{10^3}\sum_i c_i \cos(\mathbf{n}_i \cdot \mathbf{\Theta})\;\text{km}, \qquad K(t) = \frac{r(t)}{400{,}000\;\text{km}}$$
+
+$$\sin\delta(t) = \sin\beta(t)\cos\varepsilon + \cos\beta(t)\sin\varepsilon\sin\lambda(t)$$
+
+where $\varepsilon \approx 23.4393^\circ$ is the mean obliquity of the ecliptic. Only the two scalar time series $K(t)$ (reduced lunar distance) and $\delta(t)$ (lunar declination) enter the climate forcing — no planetary perturbations and no empirical climate inputs.
+
+### Stage 2 — 3-Point Monthly Stencils & Lunar Cosine Channels ($M(t), N(t)$)
+To capture monthly aliasing and lunar-phase velocity across adjacent months $(t - \Delta t,\; t,\; t + \Delta t)$ with $\Delta t = \tfrac{1}{12}\text{ yr}$, the declination is mapped through a smooth two-harmonic trigonometric shape (dropping the non-analytic $B_{21}|\sin\delta|$ kink of `MEEUS_NA`):
+
+$$L(\delta) = B_{22}\cos(\delta + B_{23}) + B_{24}\cos(2\delta + B_{25})$$
+
+and combined into a **distance channel** $M(t)$ and a **declination channel** $N(t)$:
+
+$$M(t) = B_{15}\big(K_{t-1} - E_9\big) + B_{16}\big(K_t - E_9\big) + B_{17}\big(K_{t+1} - E_9\big) + \sum_{j \in \mathcal{C}_M} A_j \cos\!\big(2\pi f_j t + \phi_j\big)$$
+
+$$N(t) = B_{18}\,L(\delta_{t-1}) + B_{19}\,L(\delta_t) + B_{20}\,L(\delta_{t+1}) + \sum_{j \in \mathcal{C}_N} B_j \cos\!\big(2\pi g_j t + \psi_j\big)$$
+
+with fixed mean reduced distance $E_9 = 0.962464665789425$ and astronomical frequencies derived from the tropical ($P_{\text{trop}} = 27.32166155\text{ d}$), anomalistic ($P_{\text{anom}} = 27.55454988\text{ d}$), and draconic ($P_{\text{drac}} = 27.21222082\text{ d}$) months over the effective year $Y = 365.23746497\text{ d}$ (or exact tropical year $365.242189\text{ d}$ in `MEEUS_JA_EXYR`):
+
+$$f_{\text{trop}} = \frac{Y}{P_{\text{trop}}}, \quad f_{M_m} = \frac{Y}{P_{\text{anom}}}, \quad f_{M_f} = 2 f_{\text{trop}}, \quad f_N = \left(\frac{1}{P_{\text{drac}}} - \frac{1}{P_{\text{trop}}}\right) Y, \quad f_{M_t} = f_{M_f} + f_{M_m}$$
+
+- **`MEEUS_JA` (Indo-Pacific, 6 cosines total)**: $\mathcal{C}_M = \{M_m^-, M_m^+\}$, $\mathcal{C}_N = \{\text{evective } (f_{M_f}-f_{M_m}),\; 2f_N\; (9.30\text{ yr}),\; f_N\; (18.60\text{ yr})\}$, plus output cosine $M_f'$ ($13.634\text{ d}$).
+- **`MEEUS_JA_AMO` (North Atlantic, 14 cosines total)**: adds $\mathcal{C}_M \cup \{M_m,\; p\;(8.85\text{ yr}),\; 2M_m,\; M_m-p,\; 2p\;(4.425\text{ yr})\}$, $\mathcal{C}_N \cup \{M_f,\; f_{\text{trop}}\}$, and the explicit output ter-monthly line $M_t$ ($9.133\text{ d}$).
+
+### Stage 3 — Bounded Jacobi-Anger Phase Coupling ($O(t)$)
+Instead of `MEEUS_NA`'s unbounded 4th-degree polynomial ($M^2, M^3, M^4, M^4 N$), the distance and declination channels couple through bounded trigonometric Jacobi-Anger expansions:
+
+- **Indo-Pacific (`TIDES=MEEUS_JA`, 31 active constants; $c_{32}=0$):**
+
+$$O_{\text{JA}}(t) = c_0 + \Big[a_{N1}\cos(k_M M + \phi_{M1}) + a_{N2}\cos(2 k_M M + \phi_{M2})\Big] N + a_M \sin(k_2 M + \phi_0) + c_{20}\cos\!\big(2\pi f_{M_f'} t + c_{21}\big)$$
+
+- **North Atlantic (`TIDES=MEEUS_JA_AMO`, 54 bounded constants):**
+
+$$O_{\text{JA-AMO}}(t) = c_0 + \left[\sum_{m=1}^{3} a_{Nm}\cos(m\,k_M M + \phi_{Mm})\right] N + \sum_{m=1}^{3} a_{Mm}\sin(m\,k_2 M + \theta_m) + C_{12} N^2 + c_{27}\cos\!\big(2\pi f_{M_f'} t + c_{28}\big) + c_{29}\cos\!\big(2\pi f_{M_t} t + c_{30}\big)$$
+
+Because both $M(t)$ and $N(t)$ are finite trigonometric sums, $O_{\text{JA}}$ and $O_{\text{JA-AMO}}$ are strictly bounded for all $t$ (zero polynomial blowup).
+
+### Stage 4 — Annual Solar Impulse & AR(2) Ocean-Memory Integrator ($O(t) \to R(t)$)
+The pre-impulse tidal forcing $O(t)$ is modulated by a sharp annual solar impulse (`Amplify`) and integrated through a second-order autoregressive ocean-memory filter (`IIR_AR2`) to form the hidden forcing manifold $R(t)$:
+
+$$I(t) = B_5\,\big|\sin\!\big(\pi(t - B_6)\big)\big|^{B_7}, \qquad u_t = \big(O(t) + B_3\big)\,I(t)$$
+
+$$R_t = u_t + B_8\,R_{t-1} + C_8\,R_{t-2}, \qquad \big(B_8 = 1 - m_a,\; C_8 = m_p\big)$$
+
+with initial state $R(1882.0) = R_0$ (`init`) integrated forward for $t > 1882$ and algebraically inverted backward for $t < 1882$, plus an optional second impulse pole $m_b = 0.01$ in the Indo-Pacific manifold. Because $f_{M_t} = 39.9911785\text{ yr}^{-1}$ lies within $0.022\%$ of the 40th annual harmonic, the annual impulse $I(t)$ aliases $M_t$ directly into a centennial multidecadal beat:
+
+$$T_{\text{beat}} = \frac{1}{|40 - f_{M_t}|} \approx 113\text{–}121\;\text{yr}$$
+
+which is amplified by the slow ocean memory $B_8 \approx 0.99$ into AMO's ~60-yr oscillation.
+
+### Stage 5 — Single-Leg LTE Winding Projection & Atmospheric Operators ($R(t) \to \hat{y}(t)$)
+Each individual climate index maps the shared hidden manifold $R(t)$ through a compact set of nonlinear phase windings ($m = 1,\dots,N_M$, plus harmonic $h = 7\,k_{N_M}$) with lag-6 thermocline quadrature (`IR_LAG = 6`):
+
+$$\Phi(R_t) = \alpha_0 + \alpha_1 t + \beta_0 R_t + \sum_{m=1}^{N_M}\Big[a_m \sin(2\pi k_m R_t) + b_m \cos(2\pi k_m R_t)\Big] + a_h \sin(2\pi h R_t) + b_h \cos(2\pi h R_t)$$
+
+$$\hat{y}_t = \Phi(R_t) + \text{IR}\cdot \Phi(R_{t - 6})$$
+
+For the atmospheric **NAO**, two additional linear operators act natively in Ada without adding forcing degrees of freedom:
+- **Normalized forcing time derivative (`FORCE_DERIV = TRUE`)**: replaces $O(t)$ with its 6-hour central difference normalized by $\omega_{M_f} = 2\pi / 13.66083\text{ d}$:
+  $$O'(t) = \frac{1}{\omega_{M_f}}\frac{O(t + \Delta) - O(t - \Delta)}{2\Delta}, \qquad \Delta = 0.25\;\text{d}$$
+- **12-month delayed differential (`LEG_DIFF = 12`, `LEG_IR = 0`)**: fits both target and model in the annual difference domain:
+  $$\Delta_{12} y_t = y_t - y_{t-12}, \qquad \Delta_{12}\hat{y}_t = \Phi(R_t) - \Phi(R_{t-12})$$
 
 ![Hidden Lunisolar Forcing Manifolds: NINOx vs AMO Basins](https://raw.githubusercontent.com/pukpr/gem-lte-core/3fb4fdf/experiments/Dec2026/simplified_ephemeris_gist/fig0_manifolds_ninox_vs_amo.png)
 
