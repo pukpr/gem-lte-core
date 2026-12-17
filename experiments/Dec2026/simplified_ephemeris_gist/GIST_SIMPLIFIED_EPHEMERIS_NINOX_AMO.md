@@ -47,21 +47,21 @@ $$
 and combined into a **distance channel** $M(t)$ and a **declination channel** $N(t)$:
 
 $$
-M(t) = B_{15}(K_{t-1} - E_9) + B_{16}(K_t - E_9) + B_{17}(K_{t+1} - E_9) + \sum_{j \in \mathcal{C}_M} A_j \cos(2\pi f_j t + \phi_j)
+M(t) = B_{15}(K_{t-1} - E_9) + B_{16}(K_t - E_9) + B_{17}(K_{t+1} - E_9) + \sum_{j \in C_M} A_j \cos(2\pi f_j t + \phi_j)
 $$
 
 $$
-N(t) = B_{18} L(\delta_{t-1}) + B_{19} L(\delta_t) + B_{20} L(\delta_{t+1}) + \sum_{j \in \mathcal{C}_N} B_j \cos(2\pi g_j t + \psi_j)
+N(t) = B_{18} L(\delta_{t-1}) + B_{19} L(\delta_t) + B_{20} L(\delta_{t+1}) + \sum_{j \in C_N} B_j \cos(2\pi g_j t + \psi_j)
 $$
 
-with fixed mean reduced distance $E_9 = 0.962464665789425$ and astronomical frequencies derived from the tropical ($P_{\text{trop}} = 27.32166155\text{ d}$), anomalistic ($P_{\text{anom}} = 27.55454988\text{ d}$), and draconic ($P_{\text{drac}} = 27.21222082\text{ d}$) months over the effective year $Y = 365.23746497\text{ d}$ (or exact tropical year $365.242189\text{ d}$ in `MEEUS_JA_EXYR`):
+with fixed mean reduced distance `E9 = 0.962464665789425` and astronomical frequencies derived from the tropical (`P_trop = 27.32166155 d`), anomalistic (`P_anom = 27.55454988 d`), and draconic (`P_drac = 27.21222082 d`) months over the effective year `Y = 365.23746497 d` (or exact tropical year `365.242189 d` in `MEEUS_JA_EXYR`):
 
 $$
 f_{\text{trop}} = \frac{Y}{P_{\text{trop}}}, \quad f_{M_m} = \frac{Y}{P_{\text{anom}}}, \quad f_{M_f} = 2 f_{\text{trop}}, \quad f_N = \left(\frac{1}{P_{\text{drac}}} - \frac{1}{P_{\text{trop}}}\right) Y, \quad f_{M_t} = f_{M_f} + f_{M_m}
 $$
 
-- **`MEEUS_JA` (Indo-Pacific, 6 cosines total)**: $\mathcal{C}_M$ = ($M_m^-$, $M_m^+$), $\mathcal{C}_N$ = (evective $f_{M_f}-f_{M_m}$, $2f_N$ at 9.30 yr, $f_N$ at 18.60 yr), plus output cosine $M_f'$ (13.634 d).
-- **`MEEUS_JA_AMO` (North Atlantic, 14 cosines total)**: adds to $\mathcal{C}_M$ ($M_m$, perigee $p$ at 8.85 yr, $2M_m$, $M_m-p$, $2p$ at 4.425 yr), adds to $\mathcal{C}_N$ ($M_f$, $f_{\text{trop}}$), and adds the explicit output ter-monthly line $M_t$ (9.133 d).
+- **`MEEUS_JA` (Indo-Pacific, 6 cosines total)**: `C_M` = (`Mm-`, `Mm+`), `C_N` = (evective `Mf - Mm`, `2N` at 9.30 yr, `N` at 18.60 yr), plus output cosine `Mf'` (13.634 d).
+- **`MEEUS_JA_AMO` (North Atlantic, 14 cosines total)**: adds to `C_M` (`Mm`, perigee `p` at 8.85 yr, `2Mm`, `Mm - p`, `2p` at 4.425 yr), adds to `C_N` (`Mf`, `trop`), and adds the explicit output ter-monthly line `Mt` (9.133 d).
 
 ### Stage 3 — Bounded Jacobi-Anger Phase Coupling ($O(t)$)
 Instead of `MEEUS_NA`'s unbounded 4th-degree polynomial ($M^2, M^3, M^4, M^4 N$), the distance and declination channels couple through bounded trigonometric Jacobi-Anger expansions:
@@ -78,7 +78,7 @@ $$
 O_{\text{JA-AMO}}(t) = c_0 + \left[\sum_{m=1}^{3} a_{Nm}\cos(m k_M M + \phi_{Mm})\right] N + \sum_{m=1}^{3} a_{Mm}\sin(m k_2 M + \theta_m) + C_{12} N^2 + c_{27}\cos(2\pi f_{M_f'} t + c_{28}) + c_{29}\cos(2\pi f_{M_t} t + c_{30})
 $$
 
-Because both $M(t)$ and $N(t)$ are finite trigonometric sums, $O_{\text{JA}}$ and $O_{\text{JA-AMO}}$ are strictly bounded for all $t$ (zero polynomial blowup).
+Because both $M(t)$ and $N(t)$ are finite trigonometric sums, `O_JA` and `O_JA-AMO` are strictly bounded for all $t$ (zero polynomial blowup).
 
 ### Stage 4 — Annual Solar Impulse & AR(2) Ocean-Memory Integrator ($O(t) \to R(t)$)
 The pre-impulse tidal forcing $O(t)$ is modulated by a sharp annual solar impulse (`Amplify`) and integrated through a second-order autoregressive ocean-memory filter (`IIR_AR2`) to form the hidden forcing manifold $R(t)$:
@@ -91,7 +91,7 @@ $$
 R_t = u_t + B_8 R_{t-1} + C_8 R_{t-2}, \quad (B_8 = 1 - m_a, \quad C_8 = m_p)
 $$
 
-with initial state $R(1882.0) = R_0$ (`init`) integrated forward for $t > 1882$ and algebraically inverted backward for $t < 1882$, plus an optional second impulse pole $m_b = 0.01$ in the Indo-Pacific manifold. Because $f_{M_t} = 39.9911785\text{ yr}^{-1}$ lies within $0.022\%$ of the 40th annual harmonic, the annual impulse $I(t)$ aliases $M_t$ directly into a centennial multidecadal beat:
+with initial state `R(1882.0) = R0` (`init`) integrated forward for `t > 1882` and algebraically inverted backward for `t < 1882`, plus an optional second impulse pole `mb = 0.01` in the Indo-Pacific manifold. Because `f_Mt = 39.9911785 /yr` lies within `0.022%` of the 40th annual harmonic, the annual impulse `I(t)` aliases `Mt` directly into a centennial multidecadal beat:
 
 $$
 T_{\text{beat}} = \frac{1}{|40 - f_{M_t}|} \approx 113\text{--}121 \text{ yr}
@@ -100,7 +100,7 @@ $$
 which is amplified by the slow ocean memory $B_8 \approx 0.99$ into AMO's ~60-yr oscillation.
 
 ### Stage 5 — Single-Leg LTE Winding Projection & Atmospheric Operators ($R(t) \to \hat{y}(t)$)
-Each individual climate index maps the shared hidden manifold $R(t)$ through a compact set of nonlinear phase windings ($m = 1, \dots, N_M$, plus harmonic $h = 7 k_{N_M}$) with lag-6 thermocline quadrature (`IR_LAG = 6`):
+Each individual climate index maps the shared hidden manifold $R(t)$ through a compact set of nonlinear phase windings (`m = 1..NM`, plus harmonic `h = 7 * k_NM`) with lag-6 thermocline quadrature (`IR_LAG = 6`):
 
 $$
 \Phi(R_t) = \alpha_0 + \alpha_1 t + \beta_0 R_t + \sum_{m=1}^{N_M}\left[a_m \sin(2\pi k_m R_t) + b_m \cos(2\pi k_m R_t)\right] + a_h \sin(2\pi h R_t) + b_h \cos(2\pi h R_t)
@@ -112,7 +112,7 @@ $$
 
 For the atmospheric **NAO**, two additional linear operators act natively in Ada without adding forcing degrees of freedom:
 
-**Normalized forcing time derivative (`FORCE_DERIV = TRUE`)** — replaces $O(t)$ with its 6-hour central difference normalized by $\omega_{M_f} = 2\pi / 13.66083\text{ d}$:
+**Normalized forcing time derivative (`FORCE_DERIV = TRUE`)** — replaces $O(t)$ with its 6-hour central difference normalized by `w_Mf = 2*pi / 13.66083 d`:
 
 $$
 O'(t) = \frac{1}{\omega_{M_f}}\frac{O(t + \Delta) - O(t - \Delta)}{2\Delta}, \quad \Delta = 0.25 \text{ d}
