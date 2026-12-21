@@ -174,7 +174,7 @@ python3 experiments/Dec2026/na_forcing_py/cohcv_pruner.py
 - `mode_b_ceq_depth5_indopacific.png` — Mode B winner (`CEQ-5cos`, 13 total DOF, zero spreadsheet priors) across 5 Indo-Pacific indices
 - `daily_tidal_forcing_mode_b.png` — Non-impulsed daily tidal forcing $`V(t)`$ of the Mode B winner (66% pure $`(r_0/r)^3`$ + 17% $`0.5\cos(2\delta)`$ + 5 lunar lines)
 - `mode_b_lte_modulation.png` — Composed LTE modulation $`f(U)`$ vs empirical data $`y(U)`$ (unconstrained `k_max=60`)
-- `mode_b_lowk_depth2_lte_modulation.png` — Canonical Low-Winding Integral-Harmonic Mode B (`Depth 2`, **ONLY 7 Total DOF**, exact `2:4:6` integer harmonics, `SOI HO +0.517`, `PDO HO +0.452`)
+- `soi_lowk_harmonic_modulation.png` — Canonical Low-Winding Integral-Harmonic $`f(U)`$ on `SOI_SHEET` (exact `3.1 : 6.2 : 9.3` integer harmonics, `NINO3.4 TR +0.635 / HO +0.542`, `NINO4 +0.613 / +0.594`, `SOI +0.555 / +0.548`, `PDO +0.416 / +0.446`)
 - `cohcv_pruning_log.json` — Full `CohCV` pruning trajectory, Ada polish results, and 4-index cross-validation metrics
 - `cohneg_pruning_log.json` — Full `CohNeg` pruning trajectory
 
@@ -214,16 +214,18 @@ Plotting the composed LTE modulation $`f(U)`$ directly against empirical monthly
 
 ![Mode B Composed LTE Modulation f(U) vs Empirical y(U)](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/mode_b_lte_modulation.png)
 
-### 6.4 Clean Fix: Low-Winding Integral-Harmonic NegEntropy (`Depth 2`, ONLY 7 Total DOF)
+### 6.4 Low-Winding Integral-Harmonic NegEntropy: Canonical `3 : 6 : 9` Wave vs. Scratch-Seeded Ceiling
 
-Unconstrained `k_max=60` allowed high-valued windings (`18–49` folds) without a clear low-winding fundamental. Enforcing a strict low-winding fundamental cap ($`k_0 \le 6`$) with an **integral-harmonic order bonus** ($`k_0, 2k_0, 3k_0, 4k_0`$, weighted by $`1/k`$, implemented in `mode_b_lowk_harmonic.py`) immediately produces a smooth, textbook harmonic generator at **Depth 2 (ONLY 7 total physical DOF, zero spreadsheet priors)** — blindly discovering **`Perigee-Syzygy (411.8 d)`** and **`Mf' [201] (13.633 d)`** on top of $`(r_0/r)^3 + 0.5\cos(2\delta)`$ (`phi = 91 d`, `rho1 = 0.985`):
+Unconstrained `k_max=60` allowed high-valued windings (`18–49` folds) without a clear low-winding fundamental. Enforcing a strict low-winding fundamental cap ($`k_0 \le 6`$) with an **integral-harmonic order bonus** ($`k_0, 2k_0, 3k_0, 4k_0`$, weighted by $`1/k`$, implemented in `mode_b_lowk_harmonic.py`) separates genuinely canonical manifolds from weak local basins:
 
-| Index (7 Total DOF, Zero Winding Opt) | Extracted Integer-Harmonic Folds | Integral Order $`H_{\mathrm{int}}`$ | `TR (1882–2000)` | `BLIND HO (2000–2024)` |
-|---|---|---:|---:|---:|
-| **`SOI (sheet)`** | **`[2.00, 4.00, 6.01]`** | **0.90** | `+0.341` | **`+0.517`** |
-| **`PDO`** | **`[1.00, 2.00, 3.00, 6.00]`** | **1.00** | `+0.285` | **`+0.452`** |
-| **`NINO4`** | **`[2.11, 4.23, 6.34]`** | **0.79** | `+0.392` | **`+0.323`** |
-| **`NINO3.4`** | **`[2.04, 4.07, 6.11]`** | **0.88** | `+0.398` | **`+0.278`** |
-| **Mean across 5 Indo-Pacific Indices** | **Exact `1:2:3` harmonics** | **0.92** | — | **`+0.314`** *(vs. Placebo `-0.015`)* |
+- **On `SOI_SHEET` (zero winding optimization):** The integral-harmonic metric immediately locks onto **a single shared fundamental ($`k_0 \approx 3.10`$) and its exact `1 : 2 : 3` integer harmonics (`[3.1, 6.2, 9.3]`)** across all four Indo-Pacific indices simultaneously, achieving **strong training AND strong blind holdout** on a smooth 3-cycle transfer curve $`f(U)`$:
 
-![Canonical Low-Winding Integral-Harmonic Mode B Depth 2 (7 Total DOF)](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/mode_b_lowk_depth2_lte_modulation.png)
+| Model (Strict Low-Winding Integral-Harmonic $`f(U)`$) | `NINO3.4` (`folds` / `TR` / `HO`) | `SOI` (`folds` / `TR` / `HO`) | `NINO4` (`folds` / `TR` / `HO`) | `PDO` (`folds` / `TR` / `HO`) |
+|---|---|---|---|---|
+| **`SOI_SHEET`** ($`H_{\mathrm{int}} = 0.72–0.85`$) | **`[3.1, 6.2, 9.3]`** / **`+0.635`** / **`+0.542`** | **`[3.1, 6.2, 9.3]`** / **`+0.555`** / **`+0.548`** | **`[3.1, 6.2, 9.3]`** / **`+0.613`** / **`+0.594`** | **`[1.0, 3.0, 6.0, 9.1]`** / **`+0.416`** / **`+0.446`** |
+| **`TnoNa-Lean`** (40 DOF) | `[6.0, 8.0, 12.0]` / **`+0.614`** / `+0.467` | `[6.0, 8.0, 12.0]` / **`+0.528`** / `+0.489` | `[1.0, 6.0, 12.0]` / **`+0.601`** / `+0.467` | `[1.0, 2.6, 5.3, 7.9]` / `+0.288` / `+0.089` |
+| `CEQ-NL` scratch-seeded (21 DOF, AR2 + `M*N` + 5 lines) | `[3.2, 6.4, 8.0, 9.6]` / `+0.458` / `+0.000` | `[3.3, 5.0, 6.5, 9.8]` / `+0.409` / `-0.203` | `[3.2, 6.4, 8.0, 9.6]` / `+0.469` / `-0.075` | `[3.2, 6.3, 8.0, 9.5]` / `+0.299` / `+0.044` |
+
+- **Honest scientific boundary:** While the low-winding integral-harmonic metric cleanly isolates the canonical `[3.1, 6.2, 9.3]` wave on `SOI_SHEET` (`TR +0.635 / HO +0.542`) and `TnoNa-Lean` (`TR +0.614`), purely local Powell optimization from a naive scratch seed (`CEQ-NL`, 21 DOF) plateaus around `TR = +0.46` (`HO ~ 0.00`), confirming that reaching the narrow `TR > 0.60` 120-year phase-lock valley requires either a physically calibrated dLOD/`TnoNa` homotopy seed or global evolutionary search rather than local gradient/Powell refinement alone.
+
+![Canonical Low-Winding Integral-Harmonic f(U) on SOI_SHEET](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/soi_lowk_harmonic_modulation.png)
