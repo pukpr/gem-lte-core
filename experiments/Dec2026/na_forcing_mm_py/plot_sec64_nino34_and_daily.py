@@ -77,22 +77,29 @@ def main():
 
     p_soi = nm.NAForcingParams.from_json(DEC / "na_forcing_py/seed_SOI.json")
     U_soi = mod.compute_forcing(p_soi)["R"][m_ep]
+    p_tn_lean = build_tnona_lean()
+    import na_forcing_tnona_model as tnm
+    U_tn = tnm.forward(mod.t, mod.K * 400000.0, mod.J, p_tn_lean)["U"][m_ep]
+    m_fut = (t >= 2018.0) & (t <= 2024.5)
 
-    # 1x-3x fundamental & full 1x+7x+15x ordered spectrum fits (strictly 1882-2000!)
-    _, _, _, tr_lo, ho_lo, _, flds_lo, kl_lo, b_lo = lowk_harmonic_cohcv(U_soi, y, m_tr, folds, m_ho)
-    _, _, flds_hi, kl_hi = cohneg_fft(U_soi, y, m_tr, m_h1, m_h2, k_max_folds=60, n_peaks=6)
+    # Full ordered NegEntropy fits (strictly 1882-2000, zero winding opt!) for BOTH SOI_SHEET and TnoNa-Lean
+    _, _, _, kl_soi = cohneg_fft(U_soi, y, m_tr, m_h1, m_h2, k_max_folds=60, n_peaks=6)
+    _, _, _, kl_tn  = cohneg_fft(U_tn,  y, m_tr, m_h1, m_h2, k_max_folds=60, n_peaks=6)
 
-    def pred_from(kl, b_in=None):
-        cols = [np.ones_like(U_soi), U_soi]
+    def pred_from(Uv, kl):
+        cols = [np.ones_like(Uv), Uv]
         for kv in kl:
-            a = 2 * np.pi * kv * U_soi; cols.extend([np.sin(a), np.cos(a)])
+            a = 2 * np.pi * kv * Uv; cols.extend([np.sin(a), np.cos(a)])
         X = np.column_stack(cols)
-        b = b_in if b_in is not None else np.linalg.lstsq(X[m_tr], y[m_tr], rcond=None)[0]
+        b = np.linalg.lstsq(X[m_tr], y[m_tr], rcond=None)[0]
         p = X @ b
-        return p, float(np.corrcoef(p[m_tr], y[m_tr])[0, 1]), float(np.corrcoef(p[m_ho], y[m_ho])[0, 1])
+        return (p,
+                float(np.corrcoef(p[m_tr], y[m_tr])[0, 1]),
+                float(np.corrcoef(p[m_ho], y[m_ho])[0, 1]),
+                float(np.corrcoef(p[m_fut], y[m_fut])[0, 1]))
 
-    p_lo, tr_lo, ho_lo = pred_from(kl_lo, b_lo)
-    p_hi, tr_hi, ho_hi = pred_from(kl_hi)
+    p_soi_y, tr_soi, ho_soi, fut_soi = pred_from(U_soi, kl_soi)
+    p_tn_y,  tr_tn,  ho_tn,  fut_tn  = pred_from(U_tn,  kl_tn)
 
     # Non-impulsed daily tidal forcing (2015-2018) vs pure astronomical 1/R^3
     n_days = int(4.5 * 365.25)
@@ -112,22 +119,24 @@ def main():
 
     fig, axes = plt.subplots(3, 1, figsize=(14.0, 11.2), gridspec_kw={"height_ratios": [1.25, 1.0, 1.0]})
     fig.suptitle(
-        "Section 6.4: NINO3.4 Fit (Ordered 1x + 7x + 15x NegEntropy Harmonics) & Physical Plausibility vs Pure Astronomical 1/R^3",
-        fontsize=12.0, fontweight="bold"
+        "Section 6.4: Direct Comparison — TnoNa-Lean (40 DOF, 1/R^3-like) vs SOI_SHEET (53 DOF, Fortnightly Mf-dominated)\n"
+        "Matched Colors Across All Panels: Orange = TnoNa-Lean, Blue = SOI_SHEET (Zero Winding Optimization, F9 = -1)",
+        fontsize=11.8, fontweight="bold"
     )
 
-    # Panel A: NINO3.4 time series (1882-2024)
+    # Panel A: NINO3.4 time series (1882-2024) — BOTH TnoNa-Lean and SOI_SHEET cleanly separated!
     ax = axes[0]
     m_pl = (t >= 1882.0) & (t <= 2024.5)
-    ax.axvspan(2000.0, 2024.5, color="#fff2e2", zorder=0)
+    ax.axvspan(2000.0, 2018.0, color="#fff2e2", zorder=0)
+    ax.axvspan(2018.0, 2024.5, color="#fde4cf", zorder=0)
     ax.plot(t[m_pl], y[m_pl], color="#8c8c8c", lw=0.75, alpha=0.85, label="NINO3.4 (raw data/nino34.dat, F9 = -1)")
-    ax.plot(t[m_pl], p_lo[m_pl], color="#124ea6", lw=0.95, ls="--", alpha=0.8,
-            label=f"1x–3x Smooth Fundamental [3.1, 6.2, 9.3]: TR={tr_lo:+.3f}, BLIND HO={ho_lo:+.3f}")
-    ax.plot(t[m_pl], p_hi[m_pl], color="#d62728", lw=1.05,
-            label=f"Full Ordered NegEntropy (1x + 7x + 15x, zero winding opt): TR={tr_hi:+.3f}, BLIND HO={ho_hi:+.3f}")
+    ax.plot(t[m_pl], p_tn_y[m_pl], color="#d95f02", lw=1.05,
+            label=f"TnoNa-Lean (40 DOF, 1/R^3-like |r|=0.861): TR={tr_tn:+.3f}, HO={ho_tn:+.3f}, 2018–24={fut_tn:+.3f}")
+    ax.plot(t[m_pl], p_soi_y[m_pl], color="#1f6fd6", lw=0.95, ls="--", alpha=0.85,
+            label=f"SOI_SHEET (53 DOF, Mf-dominated |r|=0.228): TR={tr_soi:+.3f}, HO={ho_soi:+.3f}, 2018–24={fut_soi:+.3f}")
     ax.set_xlim(1882.0, 2024.5)
     ax.set_ylabel("NINO3.4 (°C)")
-    ax.set_title("A. NINO3.4 Model Fit (Strictly 1882–2000 Training; Shaded 2000–2024 Blind Holdout)", fontsize=10, fontweight="bold")
+    ax.set_title("A. NINO3.4 Model Fits: TnoNa-Lean (Orange) vs SOI_SHEET (Blue) — Strictly 1882–2000 Training", fontsize=10, fontweight="bold")
     ax.legend(loc="upper left", fontsize=8.3, frameon=False)
     ax.grid(True, alpha=0.25)
 
