@@ -176,7 +176,8 @@ python3 experiments/Dec2026/na_forcing_py/cohcv_pruner.py
 - `mode_b_lte_modulation.png` — Composed LTE modulation $`f(U)`$ vs empirical data $`y(U)`$ (unconstrained `k_max=60`)
 - `soi_lowk_harmonic_modulation.png` — Canonical Low-Winding Integral-Harmonic $`f(U)`$ on `SOI_SHEET` (exact `3.1 : 6.2 : 9.3` integer harmonics, `NINO3.4 TR +0.635 / HO +0.542`, `NINO4 +0.613 / +0.594`, `SOI +0.555 / +0.548`, `PDO +0.416 / +0.446`)
 - `soi_negentropy_harmonics_spectrum.png` — Full Phase-Coherent NegEntropy Cross-Spectrum $`\mathrm{Re}(F_1(k) F_2^*(k))`$ (`k = 1..60`) showing the ordered `1x (k≈3.1)`, `2x (k≈6)`, `7x (k≈21–23)`, and `15x (k≈46–48)` harmonic peaks and how `7x + 15x` sharpen the `1x` fundamental (`TR +0.635 -> +0.707`, `HO +0.542 -> +0.604`)
-- `sec64_nino34_and_daily_r3.png` — Section 6.4 companion: `NINO3.4` time-series fit (`TR +0.707 / HO +0.604`) and non-impulsed daily tidal forcing $`O(t)`$ vs pure astronomical $`1/R^3`$ (`|r(TnoNa-Lean)| = 0.861`)
+- `sec64_nino34_and_daily_r3.png` — Section 6.4 companion: `NINO3.4` time-series fit (`TR +0.707 / HO +0.604`) and zoomed non-impulsed daily tidal forcing $`O(t)`$ vs pure astronomical $`1/R^3`$ (`|r(TnoNa-Lean)| = 0.861`)
+- `daily_tidal_forcing_tnona.png` — Zoomed-out 1960–2026 non-impulsed daily tidal forcing $`O(t)`$ (`TnoNa`) with 18.6-yr lunar standstill envelope, 2015–2018 & Jan–Apr 2016 views, and full daily amplitude spectrum
 - `cohcv_pruning_log.json` — Full `CohCV` pruning trajectory, Ada polish results, and 4-index cross-validation metrics
 - `cohneg_pruning_log.json` — Full `CohNeg` pruning trajectory
 
@@ -239,3 +240,7 @@ Crucially, inspecting the full split-half phase-coherent cross-spectrum $`\mathr
 Finally, comparing the resulting `NINO3.4` time-series fit (`1882–2024`, `F9 = -1`, strictly trained on `1882–2000`) directly alongside the **non-impulsed daily tidal forcing $`O(t)`$ vs. pure astronomical $`(r_0/r(t))^3`$ (`1/R^3`)** demonstrates physical plausibility directly: `TnoNa-Lean`'s daily forcing tracks pure Newtonian $`1/R^3`$ cycle-for-cycle at **`|r| = 0.861`**, while `SOI_SHEET` emphasizes the fortnightly equatorial-crossing $`M_f`$ (`13.66 d`) harmonic:
 
 ![Section 6.4 NINO3.4 Fit and Non-Impulsed Daily Tidal Forcing vs Pure 1/R^3](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/sec64_nino34_and_daily_r3.png)
+
+Complementing the zoomed-in $`1/R^3`$ alignment above, the zoomed-out 1960–2026 non-impulsed daily view (`daily_tidal_forcing_tnona.png`) shows the full 18.6-year lunar standstill envelope, fortnightly/monthly beats, and clean line spectrum across 66 years:
+
+![Zoomed-Out 1960-2026 Non-Impulsed Daily Tidal Forcing O(t) and Spectrum (TnoNa)](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/daily_tidal_forcing_tnona.png)
