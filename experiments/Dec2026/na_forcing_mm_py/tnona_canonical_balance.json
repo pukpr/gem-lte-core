@@ -1,0 +1,345 @@
+{
+  "sweet_spot": {
+    "step": 2,
+    "dof": 43,
+    "n_cos": 9,
+    "joint_cv": 0.5066,
+    "surviving_cosines": [
+      "cos26:trop2",
+      "cos27:anom",
+      "cos28:nodal/2",
+      "cos29:satellites",
+      "cos31:Mf'",
+      "cos32:Mf'+Mm",
+      "cos33:perigee",
+      "cos34:drac",
+      "cos35:drac2"
+    ]
+  },
+  "lean": {
+    "step": 4,
+    "dof": 40,
+    "n_cos": 8,
+    "joint_cv": 0.4856,
+    "surviving_cosines": [
+      "cos26:trop2",
+      "cos27:anom",
+      "cos28:nodal/2",
+      "cos29:satellites",
+      "cos31:Mf'",
+      "cos32:Mf'+Mm",
+      "cos33:perigee",
+      "cos34:drac"
+    ]
+  },
+  "stage2_comparison": {
+    "Full TnoNa (46 DOF, 10 cos)": {
+      "NINO3.4": {
+        "TR": 0.6966,
+        "HO": 0.4884,
+        "FUT18": -0.0289
+      },
+      "SOI (sheet)": {
+        "TR": 0.5736,
+        "HO": 0.6616,
+        "FUT18": NaN
+      },
+      "NINO4": {
+        "TR": 0.6526,
+        "HO": 0.4892,
+        "FUT18": 0.0149
+      },
+      "IODW": {
+        "TR": 0.5299,
+        "HO": 0.4057,
+        "FUT18": -0.0047
+      },
+      "PDO": {
+        "TR": 0.5091,
+        "HO": 0.3361,
+        "FUT18": -0.282
+      }
+    },
+    "TnoNa-Sweet (43 DOF, 9 cos)": {
+      "NINO3.4": {
+        "TR": 0.6421,
+        "HO": 0.5035,
+        "FUT18": 0.0149
+      },
+      "SOI (sheet)": {
+        "TR": 0.5756,
+        "HO": 0.4831,
+        "FUT18": NaN
+      },
+      "NINO4": {
+        "TR": 0.6589,
+        "HO": 0.4718,
+        "FUT18": 0.0587
+      },
+      "IODW": {
+        "TR": 0.4759,
+        "HO": 0.1858,
+        "FUT18": -0.2075
+      },
+      "PDO": {
+        "TR": 0.4603,
+        "HO": 0.5252,
+        "FUT18": -0.1706
+      }
+    },
+    "TnoNa-Lean (40 DOF, 8 cos)": {
+      "NINO3.4": {
+        "TR": 0.6705,
+        "HO": 0.5868,
+        "FUT18": 0.4347
+      },
+      "SOI (sheet)": {
+        "TR": 0.5713,
+        "HO": 0.5342,
+        "FUT18": NaN
+      },
+      "NINO4": {
+        "TR": 0.6752,
+        "HO": 0.5639,
+        "FUT18": 0.3784
+      },
+      "IODW": {
+        "TR": 0.4773,
+        "HO": 0.4151,
+        "FUT18": 0.3385
+      },
+      "PDO": {
+        "TR": 0.4544,
+        "HO": 0.3459,
+        "FUT18": -0.0597
+      }
+    },
+    "TnoNa-Lean-Rec (40 DOF, 8 cos)": {
+      "NINO3.4": {
+        "TR": 0.6851,
+        "HO": 0.5783,
+        "FUT18": 0.4038
+      },
+      "SOI (sheet)": {
+        "TR": 0.5885,
+        "HO": 0.5396,
+        "FUT18": NaN
+      },
+      "NINO4": {
+        "TR": 0.661,
+        "HO": 0.4225,
+        "FUT18": 0.1312
+      },
+      "IODW": {
+        "TR": 0.537,
+        "HO": 0.261,
+        "FUT18": -0.2243
+      },
+      "PDO": {
+        "TR": 0.4941,
+        "HO": 0.3532,
+        "FUT18": 0.3262
+      }
+    }
+  },
+  "history": [
+    {
+      "step": 0,
+      "dropped": "NONE (full TnoNa)",
+      "dof": 46,
+      "n_cos": 10,
+      "joint_cv": 0.5207,
+      "n34_tr": 0.6702,
+      "n34_ho": 0.6018,
+      "n34_fut": 0.4016,
+      "soi_ho": 0.6176
+    },
+    {
+      "step": 1,
+      "dropped": "core:B4",
+      "dof": 45,
+      "n_cos": 10,
+      "joint_cv": 0.5188,
+      "n34_tr": 0.6544,
+      "n34_ho": 0.407,
+      "n34_fut": -0.1877,
+      "soi_ho": 0.4757
+    },
+    {
+      "step": 2,
+      "dropped": "cos30:trop",
+      "dof": 43,
+      "n_cos": 9,
+      "joint_cv": 0.5066,
+      "n34_tr": 0.6367,
+      "n34_ho": 0.5185,
+      "n34_fut": 0.0175,
+      "soi_ho": 0.4956
+    },
+    {
+      "step": 3,
+      "dropped": "cos35:drac2",
+      "dof": 41,
+      "n_cos": 8,
+      "joint_cv": 0.4994,
+      "n34_tr": 0.6636,
+      "n34_ho": 0.5737,
+      "n34_fut": 0.3747,
+      "soi_ho": 0.5417
+    },
+    {
+      "step": 4,
+      "dropped": "core:B2",
+      "dof": 40,
+      "n_cos": 8,
+      "joint_cv": 0.4856,
+      "n34_tr": 0.6592,
+      "n34_ho": 0.5774,
+      "n34_fut": 0.4994,
+      "soi_ho": 0.5149
+    },
+    {
+      "step": 5,
+      "dropped": "cos28:nodal/2",
+      "dof": 38,
+      "n_cos": 7,
+      "joint_cv": 0.4524,
+      "n34_tr": 0.6331,
+      "n34_ho": 0.5399,
+      "n34_fut": 0.2119,
+      "soi_ho": 0.555
+    },
+    {
+      "step": 6,
+      "dropped": "cos26:trop2",
+      "dof": 36,
+      "n_cos": 6,
+      "joint_cv": 0.419,
+      "n34_tr": 0.6086,
+      "n34_ho": 0.4266,
+      "n34_fut": 0.1176,
+      "soi_ho": 0.4166
+    },
+    {
+      "step": 7,
+      "dropped": "core:B15",
+      "dof": 35,
+      "n_cos": 6,
+      "joint_cv": 0.2975,
+      "n34_tr": 0.4291,
+      "n34_ho": -0.2812,
+      "n34_fut": -0.6005,
+      "soi_ho": 0.1607
+    },
+    {
+      "step": 8,
+      "dropped": "core:B21",
+      "dof": 34,
+      "n_cos": 6,
+      "joint_cv": 0.3136,
+      "n34_tr": 0.4478,
+      "n34_ho": -0.0699,
+      "n34_fut": -0.2966,
+      "soi_ho": -0.1383
+    },
+    {
+      "step": 9,
+      "dropped": "dec:cos",
+      "dof": 32,
+      "n_cos": 6,
+      "joint_cv": 0.2936,
+      "n34_tr": 0.4273,
+      "n34_ho": -0.0743,
+      "n34_fut": -0.4797,
+      "soi_ho": 0.0651
+    },
+    {
+      "step": 10,
+      "dropped": "cos31:Mf'",
+      "dof": 30,
+      "n_cos": 5,
+      "joint_cv": 0.3127,
+      "n34_tr": 0.4301,
+      "n34_ho": -0.0829,
+      "n34_fut": -0.4226,
+      "soi_ho": 0.0968
+    },
+    {
+      "step": 11,
+      "dropped": "core:B20",
+      "dof": 29,
+      "n_cos": 5,
+      "joint_cv": 0.3132,
+      "n34_tr": 0.4301,
+      "n34_ho": -0.0828,
+      "n34_fut": -0.4224,
+      "soi_ho": 0.0993
+    },
+    {
+      "step": 12,
+      "dropped": "core:B18",
+      "dof": 28,
+      "n_cos": 5,
+      "joint_cv": 0.3132,
+      "n34_tr": 0.4301,
+      "n34_ho": -0.0831,
+      "n34_fut": -0.4222,
+      "soi_ho": 0.0966
+    },
+    {
+      "step": 13,
+      "dropped": "cos34:drac",
+      "dof": 26,
+      "n_cos": 4,
+      "joint_cv": 0.3082,
+      "n34_tr": 0.4173,
+      "n34_ho": -0.1233,
+      "n34_fut": -0.4793,
+      "soi_ho": 0.0663
+    },
+    {
+      "step": 14,
+      "dropped": "core:B3",
+      "dof": 25,
+      "n_cos": 4,
+      "joint_cv": 0.3077,
+      "n34_tr": 0.4173,
+      "n34_ho": -0.1226,
+      "n34_fut": -0.4782,
+      "soi_ho": 0.0666
+    },
+    {
+      "step": 15,
+      "dropped": "cos33:perigee",
+      "dof": 23,
+      "n_cos": 3,
+      "joint_cv": 0.2891,
+      "n34_tr": 0.4088,
+      "n34_ho": -0.0965,
+      "n34_fut": -0.3748,
+      "soi_ho": -0.0365
+    },
+    {
+      "step": 16,
+      "dropped": "cos29:satellites",
+      "dof": 21,
+      "n_cos": 2,
+      "joint_cv": 0.2644,
+      "n34_tr": 0.3841,
+      "n34_ho": 0.1956,
+      "n34_fut": 0.4332,
+      "soi_ho": 0.0616
+    },
+    {
+      "step": 17,
+      "dropped": "dec:cos2",
+      "dof": 19,
+      "n_cos": 2,
+      "joint_cv": 0.2932,
+      "n34_tr": 0.4021,
+      "n34_ho": -0.1004,
+      "n34_fut": -0.0227,
+      "soi_ho": 0.2554
+    }
+  ]
+}
