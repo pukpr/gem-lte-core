@@ -42,6 +42,10 @@ package GEM.Random_Descent is
    -- Random number generator reset, otherwise it will start from fixed seed
    procedure Reset;
 
+   --  Indices Lo .. Hi of Set are never picked by Markov (default none). Used to keep the search off
+   --  parameters that cannot change the result, e.g. the lpap table under TIDES=MEEUS_*.
+   procedure Set_Skip (Lo, Hi : Natural);
+
    function Small_Random (Last : in Long_Float) return Long_Float;
 
    --  Snap Value to whichever entry of Candidates it is closest to. Used

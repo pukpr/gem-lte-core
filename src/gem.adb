@@ -65,11 +65,12 @@ package body GEM is
       HYBRID_LAMBDA, ZONAL_ADJ, ZONAL_SIDEREAL, ZONAL_SIDEREAL_SUN, TROPICAL, IMPULSE_EXACT,
       FB_LO, FB_HI, FB_LO2, FB_HI2, LEGS, LEG_WEIGHT,
       SELECT_TOP, SELECT_TIE, LEG_IR, LEG_COMMON, LEG_SCALE, LEG_SCORE, FORECAST_YEARS,
-      LEG_WINDINGS, LEG_BESSEL, LEG_P, DLOD_SHIFT, DLOD_SHIFT_STEP,
+      LEG_WINDINGS, LEG_BESSEL, LEG_P, LEG_DIFF, LEG_HP, LEG_LP, DLOD_SHIFT, DLOD_SHIFT_STEP,
       WISDOM_REF, WISDOM_P, MANIFOLD_PRE, VALIDATE_START,
       IIR_AR2, IMPULSE_BG, IMPULSE_DC, IMPULSE_SIN_POW, EXT_TIDE_FILE, LTE_LEAD,
       INPUT_FIR1, INPUT_FIR2,
-      HI_ORDER_AMP, HI_ORDER_K, HI_ORDER_PHASE, HI_ORDER_POW, OUT_FILTER );
+      HI_ORDER_AMP, HI_ORDER_K, HI_ORDER_PHASE, HI_ORDER_POW, OUT_FILTER, FORCE_DERIV,
+      MEEUS_MT_WEIGHT, MEEUS_MT_AMP, MEEUS_MT_PHASE, REFINE_LT_FIX, MEEUS_DRAC_FREQ );
 
    type Option_Pair is record
       Name, Value : Ada.Command_Line.Response_File.String_Access;
@@ -80,7 +81,7 @@ package body GEM is
 
    --  Leg-specific response files (<executable>.resp.1, .resp.2) and the
    --  per-task leg number that selects one of them in Getenv.
-   Max_Legs : constant := 9;
+   Max_Legs : constant := 16;
    OL_Leg : array (1 .. Max_Legs) of Options_list;
    package Leg_Attr is new Ada.Task_Attributes (Natural, 0);
 
@@ -93,8 +94,9 @@ package body GEM is
 
    function Leg_Tag return String is
       L : constant Natural := Leg_Attr.Value;
+      Img : constant String := Natural'Image (L);
    begin
-      return (if L = 0 then "" else "." & Character'Val (Character'Pos ('0') + L));
+      return (if L = 0 then "" else "." & Img (Img'First + 1 .. Img'Last));
    end Leg_Tag;
 
    --  TODO: Can remove - Original idea was to directly rename Environment_Variables.Value
@@ -302,7 +304,7 @@ package body GEM is
          declare
             FN : constant String :=
               Ada.Directories.Simple_Name (Ada.Command_Line.Command_Name) &
-              ".resp." & Character'Val (Character'Pos ('0') + Lg);
+              ".resp." & Integer'Image (Lg) (2 .. Integer'Image (Lg)'Last);
          begin
             declare
                L : constant Ada.Command_Line.Response_File.Argument_List :=

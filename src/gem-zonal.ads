@@ -110,15 +110,31 @@ package GEM.Zonal is
    function Meeus_NA_Series (T : LF_Vec) return LF_Vec;
    function Meeus_NA43_Series (T : LF_Vec) return LF_Vec;
 
-   --  TIDES=MEEUS_JA / MEEUS_JA_EXYR: compact 31-constant bounded 2-harmonic Jacobi-Anger front end.
-   --  Replaces MEEUS_NA's unbounded 4th-degree polynomial (10 terms) and B21 |sin dec| kink with
-   --  O = c0 + (aN1*cos(kM*M + pM1) + aN2*cos(2*kM*M + pM2))*N + aM*sin(k2*M + p0) plus only the
-   --  6 dominant lunar cosines (Mf', evective, Mm-, nodal/2, Mm+, nodal). MEEUS_JA uses E4 =
-   --  365.2374649700474 d/yr; MEEUS_JA_EXYR uses the exact tropical year 365.242189 d/yr (zero clock detuning).
+   --  TIDES=MEEUS_JA / MEEUS_JA_EXYR / MEEUS_JA_PA / MEEUS_JA_AMO: compact 33-constant bounded
+   --  2-harmonic Jacobi-Anger front end. Replaces MEEUS_NA's unbounded 4th-degree polynomial (10 terms)
+   --  and B21 |sin dec| kink with O = c0 + (aN1*cos(kM*M + pM1) + aN2*cos(2*kM*M + pM2))*N
+   --  + aM*sin(k2*M + p0) plus 7 lunar cosines (Mf', evective, Mm-, nodal/2, Mm+, nodal, and
+   --  optional O:Mt at 32..33 which defaults to 0 for Indo-Pacific modes and enables the 121-yr
+   --  multidecadal staircase for amo_ersst_vo).
+   --    MEEUS_JA      : Indo-Pacific default (E4 = 365.2374649700474 d/yr, O:Mt = 0).
+   --    MEEUS_JA_EXYR : Exact tropical year (365.242189 d/yr, zero clock detuning, O:Mt = 0).
+   --    MEEUS_JA_PA   : Joint 7-leg Pacific-Atlantic commonality merge (O:Mt = 0).
+   --    MEEUS_JA_AMO  : North Atlantic AMO (54-constant bounded 3-harmonic Jacobi-Anger + N^2 +
+   --                    14 lunar cosines without B21 |sin dec| or N:Drac, reproducing
+   --                    na_forcing.xlsm::AMO R(t) to r=0.999988, rms=0.0034 for amo_ersst_vo).
    function Meeus_JA return Boolean;
    function Meeus_JA_ExYr return Boolean;
+   function Meeus_JA_PA return Boolean;
+   function Meeus_JA_AMO return Boolean;
+   function Meeus_JA_Pot return Boolean;
    function Meeus_JA_Series (T : LF_Vec) return LF_Vec;
    function Meeus_JA_ExYr_Series (T : LF_Vec) return LF_Vec;
+   function Meeus_JA_PA_Series (T : LF_Vec) return LF_Vec;
+   function Meeus_JA_AMO_Series (T : LF_Vec) return LF_Vec;
+   --  TIDES=MEEUS_JA_POT: 31-constant pure-dLOD tropical-longitude (L = F + N) tidal potential V(t).
+   --  Deriv=False evaluates V(t) (dLOD/AMO potential basin); Deriv=True evaluates exact analytical
+   --  normalized time derivative (1/w_Mf)*dV/dt (equatorial/ENSO/NAO rate basin, 0 extra DOF).
+   function Meeus_JA_Pot_Series (T : LF_Vec; Deriv : Boolean := False) return LF_Vec;
 
    --  Mutable front-end constants for TIDES=MEEUS_R3 (38), MEEUS_MAIN (39), MEEUS_PM (21),
    --  MEEUS_NA (51), MEEUS_NA43 (43), and MEEUS_JA / MEEUS_JA_EXYR (31), allowing
@@ -126,12 +142,26 @@ package GEM.Zonal is
    Meeus_R3_N   : constant := 38;
    Meeus_Main_N : constant := 39;
    Meeus_PM_N   : constant := 21;
-   Meeus_NA_N   : constant := 51;
+   Meeus_NA_N   : constant := 53;   --  51 + draconic (27.212 d) cosine in N; a 51-value meeus_c still loads
    Meeus_NA43_N : constant := 43;
-   Meeus_JA_N   : constant := 31;
+   Meeus_JA_N     : constant := 35;  --  33 + draconic (27.2122 d) cosine in N; a 33-value meeus_c still loads
+   Meeus_JA_AMO_N : constant := 56;  --  54 + draconic (27.2122 d) cosine in N; a 54-value meeus_c still loads
+   Meeus_JA_Pot_N : constant := 31;
    function Meeus_Param_Count return Natural;
    function Meeus_Defaults return LF_Vec;
+   --  The meeus_c first loaded from lt.exe.p (Note_Meeus_Loaded, once); Meeus_Anchor is that vector when
+   --  REFINE_MEEUS_ANCHOR LOADED is set and one was loaded, else Meeus_Defaults. The REFINE_MEEUS prior uses it.
+   procedure Note_Meeus_Loaded (P : LF_Vec);
+   function Meeus_Anchor return LF_Vec;
    function Get_Meeus_Params return LF_Vec;
    procedure Set_Meeus_Params (P : LF_Vec);
    function Meeus_Params_Modified return Boolean;
+   --  Name of constant I of the active TIDES mode's meeus_c vector (e.g. "B15 M: K(t-1mo) weight",
+   --  "M: cos 8.85 yr (p) amp"); "c<I>" if none is defined. Written to lt.exe.p as "meeus_c_names".
+   function Meeus_Param_Name (I : Positive) return String;
+   --  The TIDES mode the meeus_c vector belongs to, written to lt.exe.p as "meeus_tides".
+   function Meeus_Tides_Name return String;
+   --  True for every TIDES=MEEUS_* mode: the forcing comes from the Meeus ephemeris and meeus_c, and the
+   --  lpap constituent table is not used (Tide_Sum returns before reading it).
+   function Meeus_Any return Boolean;
 end GEM.Zonal;

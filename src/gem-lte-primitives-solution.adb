@@ -1,6 +1,7 @@
 with Ada.Strings.Fixed;
 with Ada.Strings.Maps.Constants;
 with GEM.Zonal;
+with GEM.Seg_HP;
 --  ============================================================================
 --  GEM.LTE.Primitives.Solution - Parallel Optimization Solver
 --  ============================================================================
@@ -85,11 +86,11 @@ package body GEM.LTE.Primitives.Solution is
    --  rejects on. One parameter file is saved; results and windings are
    --  saved per leg (lte_results.1.csv, lte_results.2.csv, ...).
    --  Default 0: no legs, everything as before.
-   --  LEGS = N (2 .. 9) generalizes the pair to a group of N tasks: one
+   --  LEGS = N (2 .. 16) generalizes the pair to a group of N tasks: one
    --  leader on leg 1 and a follower on each of legs 2 .. N, with settings
    --  from "<exe>.resp.1" .. "<exe>.resp.N". The composite is the
    --  LEG_WEIGHT-weighted mean over all N legs.
-   Max_Group : constant := 9;
+   Max_Group : constant := 16;
    Legs_N : constant Integer :=
      Integer'Min (Max_Group, Integer'(GEM.Getenv ("LEGS", 0)));
    Paired : constant Boolean := Legs_N >= 2;
@@ -1111,6 +1112,16 @@ package body GEM.LTE.Primitives.Solution is
         Follower and then Common_Split > 0
         and then GEM.Getenv ("LEG_SCORE", "FULL") = "FAST";
       Has_Leg_IR : constant Boolean := GEM.Getenv ("LEG_IR", "") /= "";
+      --  LEG_DIFF L (leg response file): data file holds D_L y; the model is differenced
+      --  the same way (basis in Regression_Factors, output below). Use with LEG_IR 0.
+      Leg_Diff : constant Integer := Integer'Max (0, GEM.Getenv ("LEG_DIFF", 0));
+      --  LEG_HP K (leg response file): data hold the segment-aware high-pass (GEM.Seg_HP,
+      --  split at TRAIN_END); the model output gets the same filter before scoring.
+      Leg_HP : constant Integer :=
+        (if Integer'(GEM.Getenv ("LEG_LP", 0)) > 0 then -Integer'(GEM.Getenv ("LEG_LP", 0))   -- LEG_LP K: low-pass twin
+         else Integer'Max (0, GEM.Getenv ("LEG_HP", 0)));
+      HP_Split : constant Long_Float := GEM.Getenv ("TRAIN_END", 9999.0);
+      HP_Start : constant Long_Float := GEM.Getenv ("IDATE", 0.0);
       --  LEG_WINDINGS TRUE (LEGS runs): ltep, the harmonic multipliers and
       --  IR are each leg's own -- read from lt.exe.p.<leg> when it exists
       --  (else the shared lt.exe.p values), searched by the leg's own task
@@ -2903,6 +2914,15 @@ package body GEM.LTE.Primitives.Solution is
       
       -- Verify overlay layout before optimization begins (use full size)
       GEM.LTE.Primitives.Param_B_Overlay.Verify_Layout (D.B, Full_Size);
+
+      --  TIDES=MEEUS_*: the lpap table does not enter the forcing, so a Markov step on it can never change
+      --  the score; keep the search off it (it was ~78% of the steps with 52 constituents).
+      if GEM.Zonal.Meeus_Any and then D.B.NLP > 0 then
+         Walker.Set_Skip (GEM.LTE.Primitives.Param_B_Overlay.First_LPAP_Index,
+                          GEM.LTE.Primitives.Param_B_Overlay.First_LPAP_Index + 2 * D.B.NLP - 1);
+         Text_IO.Put_Line ("TIDES=MEEUS_*: search skips the" & Integer'Image (2 * D.B.NLP)
+                               & " lpap entries (not used by the Meeus forcing)");
+      end if;
       
       -- Optional debug: print field-by-field mapping (set OVERLAY_DEBUG=1)
       declare
@@ -3322,6 +3342,31 @@ package body GEM.LTE.Primitives.Solution is
                         if Side (I - IR_Lag) then
                            Model (I).Value := Model (I).Value - D.B.IR*Model (I - IR_Lag).Value;
                         end if;
+                     end loop;
+                  end;
+               end if;
+
+               --  LEG_DIFF L: the leg is compared in the delay-difference domain
+               if Leg_Diff > 0 then
+                  for I in reverse Model'Range loop
+                     Model (I).Value :=
+                       (if I - Leg_Diff >= Model'First
+                        then Model (I).Value - Model (I - Leg_Diff).Value else 0.0);
+                  end loop;
+               end if;
+
+               --  LEG_HP K: the leg is compared in the high-passed domain
+               if Leg_HP /= 0 then
+                  declare
+                     Tv, Cv : GEM.Seg_HP.Vec (1 .. Model'Length);
+                  begin
+                     for I in Model'Range loop
+                        Tv (I - Model'First + 1) := Model (I).Date;
+                        Cv (I - Model'First + 1) := Model (I).Value;
+                     end loop;
+                     GEM.Seg_HP.Apply (Cv, Tv, Leg_HP, HP_Split, HP_Start);
+                     for I in Model'Range loop
+                        Model (I).Value := Cv (I - Model'First + 1);
                      end loop;
                   end;
                end if;

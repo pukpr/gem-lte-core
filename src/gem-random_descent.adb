@@ -70,6 +70,8 @@ package body GEM.Random_Descent is
    H : HR.Generator; -- Floating point for values
    
    Seed_Value : constant Integer := GEM.Getenv ("SEED", 0);
+   Skip_Lo : Natural := 1;
+   Skip_Hi : Natural := 0;   --  empty range: nothing skipped
 
    --  =========================================================================
    --  Markov: Apply random perturbation to parameter array
@@ -102,6 +104,10 @@ package body GEM.Random_Descent is
       I : Set_Index := DR.Random (D);
    begin
       Ref := Set; -- keep in case of error?
+      if Skip_Lo <= Skip_Hi and then I in Skip_Lo .. Skip_Hi then
+         Markov (Set, Ref, Spread, Cal);  -- skipped range: pick another
+         return;
+      end if;
       --  TODO: Can remove - Original gradient descent idea was to update all
       --  parameters simultaneously (full gradient). Random descent instead
       --  updates one parameter at a time (line 51) for simpler Markov chain.
@@ -225,13 +231,20 @@ package body GEM.Random_Descent is
       Ref := Reference;
    end Random_Harmonic;
 
-   --  Reset all random number generators to time-based seed
+   --  Reset all random number generators: to the SEED value when SEED is set
+   --  (so a per-run Walker.Reset keeps runs reproducible), else to a time-based seed.
    --  Used with RESET environment variable for fresh start
    procedure Reset is
    begin
-      DR.Reset (D);
-      FR.Reset (G);
-      HR.Reset (H);
+      if Seed_Value /= 0 then
+         DR.Reset (D, Seed_Value);
+         FR.Reset (G, Seed_Value);
+         HR.Reset (H, Seed_Value);
+      else
+         DR.Reset (D);
+         FR.Reset (G);
+         HR.Reset (H);
+      end if;
    end Reset;
 
    --  Generate small random noise for mixing into forcing signal
@@ -260,6 +273,12 @@ package body GEM.Random_Descent is
       end loop;
       return Best;
    end Nearest_In_Set;
+
+   procedure Set_Skip (Lo, Hi : Natural) is
+   begin
+      Skip_Lo := Lo;
+      Skip_Hi := Hi;
+   end Set_Skip;
 
 begin
    --  Initialize random number generators

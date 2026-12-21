@@ -10,6 +10,7 @@ with GEM.LTE.Primitives.Shared;
 --    REFINE_LAM           (default 1.0)    dLOD Tikhonov prior strength
 --    REFINE_HOMOTOPY      (default FALSE)  coarse-to-fine |k| continuation
 --    REFINE_HOMOTOPY_LAM  (default -1.0)   homotopy lam (<0 => REFINE_LAM)
+--    REFINE_PARETO        (default FALSE)  superimposed low-to-high winding Pareto cascade
 --    REFINE_ROUNDS        (default 4)      alternating A/B/C rounds
 --    REFINE_ITERS         (default 8)      GN iterations per round/stage
 --    REFINE_STEP          (default 0.3)    initial lpap trust-region scale

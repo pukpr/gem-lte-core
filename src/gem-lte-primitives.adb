@@ -1,4 +1,5 @@
 with GEM.Zonal;
+with GEM.Seg_HP;
 with GEM.Tidal_Poly;
 --  GEM.LTE.Primitives - Core Algorithms for Laplace's Tidal Equation Modeling
 --
@@ -969,61 +970,130 @@ package body GEM.LTE.Primitives is
          end loop;
          return Res;
       end if;
-      --  TIDES=MEEUS_R3 / MEEUS_MAIN / MEEUS_DRAC / MEEUS_PM / MEEUS_NA / MEEUS_NA43 / MEEUS_JA / MEEUS_JA_EXYR
+      --  TIDES=MEEUS_R3 / MEEUS_MAIN / MEEUS_DRAC / MEEUS_PM / MEEUS_NA / MEEUS_NA43 / MEEUS_JA / MEEUS_JA_EXYR / MEEUS_JA_PA / MEEUS_JA_AMO / MEEUS_JA_POT
       if GEM.Zonal.Meeus_R3 or else GEM.Zonal.Meeus_Main or else GEM.Zonal.Meeus_Drac
         or else GEM.Zonal.Meeus_PM or else GEM.Zonal.Meeus_NA or else GEM.Zonal.Meeus_NA43
-        or else GEM.Zonal.Meeus_JA or else GEM.Zonal.Meeus_JA_ExYr
+        or else GEM.Zonal.Meeus_JA or else GEM.Zonal.Meeus_JA_ExYr or else GEM.Zonal.Meeus_JA_PA
+        or else GEM.Zonal.Meeus_JA_AMO or else GEM.Zonal.Meeus_JA_Pot
       then
          declare
+            Force_Deriv : constant Boolean := GEM.Getenv ("FORCE_DERIV", False);
             T : GEM.Zonal.LF_Vec (Template'Range);
+
+            function Eval_Meeus (Tv : GEM.Zonal.LF_Vec) return GEM.Zonal.LF_Vec is
+            begin
+               if GEM.Zonal.Meeus_Main then
+                  return GEM.Zonal.Meeus_Main_Series (Tv);
+               elsif GEM.Zonal.Meeus_Drac then
+                  return GEM.Zonal.Meeus_Drac_Series (Tv);
+               elsif GEM.Zonal.Meeus_PM then
+                  return GEM.Zonal.Meeus_PM_Series (Tv);
+               elsif GEM.Zonal.Meeus_NA then
+                  return GEM.Zonal.Meeus_NA_Series (Tv);
+               elsif GEM.Zonal.Meeus_NA43 then
+                  return GEM.Zonal.Meeus_NA43_Series (Tv);
+               elsif GEM.Zonal.Meeus_JA then
+                  return GEM.Zonal.Meeus_JA_Series (Tv);
+               elsif GEM.Zonal.Meeus_JA_ExYr then
+                  return GEM.Zonal.Meeus_JA_ExYr_Series (Tv);
+               elsif GEM.Zonal.Meeus_JA_PA then
+                  return GEM.Zonal.Meeus_JA_PA_Series (Tv);
+               elsif GEM.Zonal.Meeus_JA_AMO then
+                  return GEM.Zonal.Meeus_JA_AMO_Series (Tv);
+               else
+                  return GEM.Zonal.Meeus_R3_Series (Tv);
+               end if;
+            end Eval_Meeus;
          begin
             for I in T'Range loop
                T (I) := Template (I).Date;
             end loop;
-            declare
-               F : constant GEM.Zonal.LF_Vec :=
-                 (if GEM.Zonal.Meeus_Main
-                  then GEM.Zonal.Meeus_Main_Series (T)
-                  elsif GEM.Zonal.Meeus_Drac
-                  then GEM.Zonal.Meeus_Drac_Series (T)
-                  elsif GEM.Zonal.Meeus_PM
-                  then GEM.Zonal.Meeus_PM_Series (T)
-                  elsif GEM.Zonal.Meeus_NA
-                  then GEM.Zonal.Meeus_NA_Series (T)
-                  elsif GEM.Zonal.Meeus_NA43
-                  then GEM.Zonal.Meeus_NA43_Series (T)
-                  elsif GEM.Zonal.Meeus_JA
-                  then GEM.Zonal.Meeus_JA_Series (T)
-                  elsif GEM.Zonal.Meeus_JA_ExYr
-                  then GEM.Zonal.Meeus_JA_ExYr_Series (T)
-                  else GEM.Zonal.Meeus_R3_Series (T));
-            begin
-               for I in Res'Range loop
-                  Res (I).Value := F (I);
-               end loop;
-            end;
+            if GEM.Zonal.Meeus_JA_Pot then
+               declare
+                  F : constant GEM.Zonal.LF_Vec :=
+                    GEM.Zonal.Meeus_JA_Pot_Series (T, Deriv => Force_Deriv);
+               begin
+                  for I in Res'Range loop
+                     Res (I).Value := F (I);
+                  end loop;
+               end;
+            elsif not Force_Deriv then
+               declare
+                  F : constant GEM.Zonal.LF_Vec := Eval_Meeus (T);
+               begin
+                  for I in Res'Range loop
+                     Res (I).Value := F (I);
+                  end loop;
+               end;
+            else
+               --  Generic 6-hour central difference normalized by w_Mf (2*pi/13.6608d)
+               declare
+                  Eps_D : constant Long_Float := 0.25;
+                  Eps_Y : constant Long_Float := Eps_D / 365.242189;
+                  Scale : constant Long_Float := 13.66083 / (2.0 * Ada.Numerics.Pi * 2.0 * Eps_D);
+                  Tp, Tm : GEM.Zonal.LF_Vec (T'Range);
+               begin
+                  for I in T'Range loop
+                     Tp (I) := T (I) + Eps_Y;
+                     Tm (I) := T (I) - Eps_Y;
+                  end loop;
+                  declare
+                     Fp : constant GEM.Zonal.LF_Vec := Eval_Meeus (Tp);
+                     Fm : constant GEM.Zonal.LF_Vec := Eval_Meeus (Tm);
+                  begin
+                     for I in Res'Range loop
+                        Res (I).Value := (Fp (I) - Fm (I)) * Scale;
+                     end loop;
+                  end;
+               end;
+            end if;
          end;
          return Res;
       end if;
       --  TIDES=POLY: Meeus-free compact gravitational polynomial forcing
       if GEM.Tidal_Poly.On then
          declare
-            T : GEM.Tidal_Poly.LF_Vec (Template'Range);
+            Force_Deriv : constant Boolean := GEM.Getenv ("FORCE_DERIV", False);
+            YL : constant Long_Float := (if Tide_Legacy then Year_Length else Year_Len);
+            Ig : constant Long_Float := (if Tide_Legacy then 0.0 else Integ);
+            T  : GEM.Tidal_Poly.LF_Vec (Template'Range);
          begin
             for I in T'Range loop
                T (I) := Template (I).Date;
             end loop;
-            declare
-               F : constant GEM.Tidal_Poly.LF_Vec :=
-                 GEM.Tidal_Poly.Forcing_Series
-                   (T, Constituents,
-                    (if Tide_Legacy then Year_Length else Year_Len),
-                    (if Tide_Legacy then 0.0 else Integ), Lod);
-            begin
-               for I in Res'Range loop
-                  Res (I).Value := F (I);
-               end loop;
-            end;
+            if not Force_Deriv then
+               declare
+                  F : constant GEM.Tidal_Poly.LF_Vec :=
+                    GEM.Tidal_Poly.Forcing_Series (T, Constituents, YL, Ig, Lod);
+               begin
+                  for I in Res'Range loop
+                     Res (I).Value := F (I);
+                  end loop;
+               end;
+            else
+               --  6-hour central difference normalized by w_Mf (2*pi/13.6608d)
+               declare
+                  Eps_D : constant Long_Float := 0.25;
+                  Eps_Y : constant Long_Float := Eps_D / 365.242189;
+                  Scale : constant Long_Float := 13.66083 / (2.0 * Ada.Numerics.Pi * 2.0 * Eps_D);
+                  Tp, Tm : GEM.Tidal_Poly.LF_Vec (T'Range);
+               begin
+                  for I in T'Range loop
+                     Tp (I) := T (I) + Eps_Y;
+                     Tm (I) := T (I) - Eps_Y;
+                  end loop;
+                  declare
+                     Fp : constant GEM.Tidal_Poly.LF_Vec :=
+                       GEM.Tidal_Poly.Forcing_Series (Tp, Constituents, YL, Ig, Lod);
+                     Fm : constant GEM.Tidal_Poly.LF_Vec :=
+                       GEM.Tidal_Poly.Forcing_Series (Tm, Constituents, YL, Ig, Lod);
+                  begin
+                     for I in Res'Range loop
+                        Res (I).Value := (Fp (I) - Fm (I)) * Scale;
+                     end loop;
+                  end;
+               end;
+            end if;
          end;
          return Res;
       end if;
@@ -1948,6 +2018,7 @@ package body GEM.LTE.Primitives is
 
    function Min_Entropy_Power_Spectrum (X, Y : in Data_Pairs) return Long_Float
    is
+      use Ada.Numerics.Long_Elementary_Functions;
       First : Positive := X'First;
       Last : Positive := X'Last;
       Mid : Positive := (First + Last) / 2;
@@ -1955,7 +2026,59 @@ package body GEM.LTE.Primitives is
       LD : Data_Pairs := Y (Mid .. Last);
       RMS : Long_Float;
    begin
-      if GEM.Getenv ("MERMS", False) then
+      if GEM.Getenv ("ME_COHERENT", False) then
+         --  Phase-coherent split-half cross-spectrum in manifold space U:
+         --  Re(F1(k) * conj(F2(k))) = C1*C2 + S1*S2, weighted by 1/sqrt(k).
+         --  Rewards only windings with matching amplitude AND phase in both halves.
+         declare
+            F : Long_Float := F_Start;
+            M1, M2 : Long_Float := 0.0;
+            N1 : constant Integer := Mid - First - 7;
+            N2 : constant Integer := Last - Mid - 7;
+            S1, C1, S2, C2, P1_Sum, P2_Sum, X_Sum, W_K : Long_Float := 0.0;
+            Ang : Long_Float;
+         begin
+            if N1 < 16 or else N2 < 16 then
+               return 0.0;
+            end if;
+            for I in First + 8 .. Mid loop
+               M1 := M1 + Y (I).Value;
+            end loop;
+            M1 := M1 / Long_Float (N1);
+            for I in Mid + 8 .. Last loop
+               M2 := M2 + Y (I).Value;
+            end loop;
+            M2 := M2 / Long_Float (N2);
+            loop
+               S1 := 0.0; C1 := 0.0;
+               for I in First + 8 .. Mid loop
+                  Ang := 2.0 * Ada.Numerics.Pi * F * X (I).Value;
+                  S1 := S1 + Sin (Ang) * (Y (I).Value - M1);
+                  C1 := C1 + Cos (Ang) * (Y (I).Value - M1);
+               end loop;
+               S2 := 0.0; C2 := 0.0;
+               for I in Mid + 8 .. Last loop
+                  Ang := 2.0 * Ada.Numerics.Pi * F * X (I).Value;
+                  S2 := S2 + Sin (Ang) * (Y (I).Value - M2);
+                  C2 := C2 + Cos (Ang) * (Y (I).Value - M2);
+               end loop;
+               W_K := 1.0 / Sqrt (Long_Float'Max (F, 1.0e-6));
+               X_Sum  := X_Sum  + W_K * (C1 * C2 + S1 * S2);
+               P1_Sum := P1_Sum + W_K * (C1 * C1 + S1 * S1);
+               P2_Sum := P2_Sum + W_K * (C2 * C2 + S2 * S2);
+               if Linear_Step then
+                  F := F + Step;
+               else
+                  F := F * Mult;
+               end if;
+               exit when F > F_End;
+            end loop;
+            if P1_Sum <= 0.0 or else P2_Sum <= 0.0 then
+               return 0.0;
+            end if;
+            return X_Sum / Sqrt (P1_Sum * P2_Sum);
+         end;
+      elsif GEM.Getenv ("MERMS", False) then
          return Min_Entropy_RMS (X, Y);
       else
          ME_Power_Spectrum (X, FD, LD, FD, LD, RMS, False);
@@ -2617,6 +2740,11 @@ package body GEM.LTE.Primitives is
         GEM.Getenv ("UNCOMPENSATED", False);
       Year_Lag : constant Integer := IR_Lag_Samples;
       Leg_Diff : constant Integer := Integer'Max (0, GEM.Getenv ("LEG_DIFF", 0));
+      Leg_HP : constant Integer :=
+        (if Integer'(GEM.Getenv ("LEG_LP", 0)) > 0 then -Integer'(GEM.Getenv ("LEG_LP", 0))   -- LEG_LP K: low-pass twin
+         else Integer'Max (0, GEM.Getenv ("LEG_HP", 0)));
+      HP_Split : constant Long_Float := GEM.Getenv ("TRAIN_END", 9999.0);
+      HP_Start : constant Long_Float := GEM.Getenv ("IDATE", 0.0);
       --  WRIDGE: per-column penalty on the winding columns 3 .. Base
       WR_On : constant Boolean := Winding_Penalty and then Winding_Ridge > 0.0;
       Penalty : Vector (1 .. (if WR_On then Base else 0)) := (others => 0.0);
@@ -2833,6 +2961,37 @@ package body GEM.LTE.Primitives is
                   end;
                end loop;
             end if;
+            --  LEG_HP K: segment-aware high-pass of every basis column (GEM.Seg_HP), exact match
+            --  of the data-side transform; a column it annihilates (the constant) is kept raw.
+            if Leg_HP /= 0 then
+               declare
+                  NR : constant Natural := Last - First + 1;
+                  Tv : GEM.Seg_HP.Vec (1 .. NR);
+                  Cv : GEM.Seg_HP.Vec (1 .. NR);
+                  Ss_Raw, Ss_Hp : Long_Float;
+               begin
+                  for Row in 1 .. NR loop
+                     Tv (Row) := Forcing (First + Row - 1).Date;
+                  end loop;
+                  for J in 1 .. Num_Coefficients loop
+                     for Row in 1 .. NR loop
+                        Cv (Row) := Pass1_Matrix (Row, J);
+                     end loop;
+                     GEM.Seg_HP.Apply (Cv, Tv, Leg_HP, HP_Split, HP_Start);
+                     Ss_Raw := 0.0;
+                     Ss_Hp := 0.0;
+                     for Row in 1 .. NR loop
+                        Ss_Raw := Ss_Raw + Pass1_Matrix (Row, J) ** 2;
+                        Ss_Hp := Ss_Hp + Cv (Row) ** 2;
+                     end loop;
+                     if Ss_Hp > 1.0E-9 * Ss_Raw then
+                        for Row in 1 .. NR loop
+                           Pass1_Matrix (Row, J) := Cv (Row);
+                        end loop;
+                     end if;
+                  end loop;
+               end;
+            end if;
             declare
                C1 : constant Vector :=
                  Regression_Coefficients
@@ -2901,6 +3060,37 @@ package body GEM.LTE.Primitives is
                end if;
             end;
          end loop;
+      end if;
+      --  LEG_HP K: segment-aware high-pass of every basis column (GEM.Seg_HP), exact match
+      --  of the data-side transform; a column it annihilates (the constant) is kept raw.
+      if Leg_HP /= 0 then
+         declare
+            NR : constant Natural := Last - First + 1;
+            Tv : GEM.Seg_HP.Vec (1 .. NR);
+            Cv : GEM.Seg_HP.Vec (1 .. NR);
+            Ss_Raw, Ss_Hp : Long_Float;
+         begin
+            for Row in 1 .. NR loop
+               Tv (Row) := Forcing (First + Row - 1).Date;
+            end loop;
+            for J in 1 .. Num_Coefficients loop
+               for Row in 1 .. NR loop
+                  Cv (Row) := Factors_Matrix (Row, J);
+               end loop;
+               GEM.Seg_HP.Apply (Cv, Tv, Leg_HP, HP_Split, HP_Start);
+               Ss_Raw := 0.0;
+               Ss_Hp := 0.0;
+               for Row in 1 .. NR loop
+                  Ss_Raw := Ss_Raw + Factors_Matrix (Row, J) ** 2;
+                  Ss_Hp := Ss_Hp + Cv (Row) ** 2;
+               end loop;
+               if Ss_Hp > 1.0E-9 * Ss_Raw then
+                  for Row in 1 .. NR loop
+                     Factors_Matrix (Row, J) := Cv (Row);
+                  end loop;
+               end if;
+            end loop;
+         end;
       end if;
 
       declare

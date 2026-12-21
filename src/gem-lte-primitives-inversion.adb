@@ -9,7 +9,7 @@ package body GEM.LTE.Primitives.Inversion is
    use Ada.Numerics.Long_Elementary_Functions;
 
    type Method_Kind is (GN, Viterbi);
-   Max_Legs : constant := 9;
+   Max_Legs : constant := 16;
    N_Legs : constant Positive :=
      Integer'Max (1, Integer'Min (Max_Legs, Integer'(GEM.Getenv ("LEGS", 0))));
    Method_Asked : constant Method_Kind :=

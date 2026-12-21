@@ -1,4 +1,6 @@
 with Ada.Task_Attributes;
+with Ada.Text_IO;
+with Ada.Strings.Fixed;
 with GEM.LTE;
 with Ada.Unchecked_Deallocation;
 with Ada.Numerics.Long_Elementary_Functions;
@@ -531,6 +533,15 @@ package body GEM.Zonal is
    function Meeus_JA_ExYr return Boolean is
      (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_JA_EXYR");
 
+   function Meeus_JA_PA return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_JA_PA");
+
+   function Meeus_JA_AMO return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_JA_AMO");
+
+   function Meeus_JA_Pot return Boolean is
+     (GEM.Getenv ("TIDES", "TABLE") = "MEEUS_JA_POT");
+
    procedure Lunar_RDB (JD : Long_Float; Dist_Km, Dec_Rad, Bet_Rad : out Long_Float) is
       T  : constant Long_Float := (JD - 2451545.0) / 36525.0;
       L  : constant Long_Float := 218.3164477 + (481267.88123421 + (-0.0015786 + (1.85584E-6 - 1.53388E-8 * T) * T) * T) * T;
@@ -686,7 +697,8 @@ package body GEM.Zonal is
       44 => 10.113315771399026,     45 => -0.05238501985224646,  -- N: evective
       46 => -1.2676819045511691,    47 => -0.14361646745926113,  -- N: tropical
       48 => 12.639473830053237,     49 => 6.157020960391411,     -- O: Mf'
-      50 => 0.11177835303263635,    51 => 4.4682165517721995);   -- O: Mt
+      50 => 0.11177835303263635,    51 => 4.4682165517721995,    -- O: Mt
+      52 => 0.0,                    53 => 0.0);                  -- N: draconic 27.212 d (SOI sheet; 0 = main/AMO)
 
    --  TIDES=MEEUS_NA43 defaults: pruned 43-constant na_forcing front end (drops the 4 low-amplitude
    --  M cosines Mm, Mm2, Mm-P, perigee/2), refitted on NINO3.4 1882-2000 only.
@@ -726,7 +738,41 @@ package body GEM.Zonal is
 
    --  TIDES=MEEUS_JA defaults: 31-constant bounded 2-harmonic Jacobi-Anger + 6 cosines
    --  (YR_NA = 365.2374649700474 d/yr), refined on 1882-2000 IP5 (NINO3.4, SOI, PDO, IODW-2m, IODE-6m).
+   --  2026-12-16: relaxed (REFINE_MEEUS, lam 0.02) on a 2-leg NINO3.4 + NINO4 fit trained on 1880-2000 only
+   --  (experiments/Dec2026/nino34_nino4_ja/N2_1880_RELAX). With frozen forcing it raised the 2000+ holdout r
+   --  on 14 of 15 Indo-Pacific legs vs the previous JA_DEEP_L002 values (crosscheck_relaxed.json). The
+   --  previous values are kept below as Meeus_JA_Deep_L002 for reference.
    Meeus_JA_Def : constant LF_Vec (1 .. Meeus_JA_N) :=
+     (1  => 12.5623524344689,        -- B15
+      2  => -26.8473322996531,       -- B16
+      3  => 8.57945960576073,        -- B17
+      4  => -37.1901242422007,       -- B18
+      5  => 137.416016704305,        -- B19
+      6  => -86.9648140886941,       -- B20
+      7  => -12.3530111020222,       -- B22
+      8  => 3.23215605319112,        -- B23
+      9  => 4.99956577139503,        -- B24
+      10 => -3.00697288847399,       -- B25
+      11 => 61.5761751806147,        -- c0
+      12 => 0.853441874219326,       -- aN1
+      13 => 1.56444316025513,        -- kM
+      14 => 0.47319886793987,        -- pM1
+      15 => -0.18081339256094,       -- aN2
+      16 => 0.560699358158393,       -- pM2
+      17 => 143.631706487927,        -- aM
+      18 => 0.65767400926063,        -- k2
+      19 => -1.02957829516671,       -- p0
+      20 => 12.7281825760456, 21 => 6.13658115363129,  -- O: cos 13.634 d (Mf+N)
+      22 => 6.38210026091797, 23 => -0.0267256679708579,  -- N: cos 27.093 d
+      24 => 0.0612153748910504, 25 => 3.40113630748909,  -- M: cos 27.444 d (Mm+N)
+      26 => -2.96641967006887, 27 => -1.48456916372065,  -- N: cos 9.30 yr (2N)
+      28 => -0.0215759225203835, 29 => 1.45599751882035,  -- M: cos 27.667 d (Mm-N)
+      30 => 1.86675477296349, 31 => -1.79689229762338,    -- N: cos 18.60 yr (N)
+      32 => 0.0, 33 => 0.0,                                -- O: cos 9.133 d (Mt, off for IP)
+      34 => 0.0, 35 => 5.95850805533569);                  -- N: cos 27.2122 d (drac, Row 41)
+
+   --  Previous MEEUS_JA defaults (JA_DEEP_L002, 5-leg Indo-Pacific REFINE_MEEUS on 1882-2000); not used.
+   Meeus_JA_Deep_L002 : constant LF_Vec (1 .. Meeus_JA_N) :=
      (1  => 12.4965222704227,        -- B15
       2  => -26.7900621775724,       -- B16
       3  => 8.48648291610214,        -- B17
@@ -751,7 +797,10 @@ package body GEM.Zonal is
       24 => 0.0605590544794546,      25 => 3.41875196636101,     -- M: Mm-
       26 => -2.99365838208853,       27 => -1.49776693729702,    -- N: nodal/2
       28 => -0.0219104180377183,     29 => 1.47032964027696,     -- M: Mm+
-      30 => 1.89755969001511,        31 => -1.8031996612996);    -- N: nodal
+      30 => 1.89755969001511,        31 => -1.8031996612996,     -- N: nodal
+      32 => 0.0,                     33 => 0.0,                  -- O: Mt (off)
+      34 => 0.0,                     35 => 5.95850805533569);    -- N: drac (27.2122 d)
+   pragma Unreferenced (Meeus_JA_Deep_L002);
 
    --  TIDES=MEEUS_JA_EXYR defaults: same 31-constant bounded Jacobi-Anger form using the exact
    --  tropical year (365.242189 d/yr, zero clock detuning), fitted on 1882-2000 only.
@@ -780,7 +829,75 @@ package body GEM.Zonal is
       24 => 0.0776925184861563,     25 => 1.3854173785370014,    -- M: Mm-
       26 => -2.6752129888282377,    27 => -1.573989332783652,    -- N: nodal/2
       28 => -0.020862458732154303,  29 => -0.7644147402499892,   -- M: Mm+
-      30 => 2.5751969382443507,     31 => -2.0238992160814204);  -- N: nodal
+      30 => 2.5751969382443507,     31 => -2.0238992160814204,   -- N: nodal
+      32 => 0.0,                    33 => 0.0,                   -- O: Mt (off)
+      34 => 0.0,                    35 => 5.95850805533569);     -- N: drac (27.2122 d)
+
+   --  TIDES=MEEUS_JA_PA defaults: 31-constant bounded Jacobi-Anger jointly optimized across
+   --  7 strategic Pacific-Atlantic legs (NINO3.4, NINO4, SOI, PDO, IODW-2m, TNA-5m, AMO-6m)
+   --  on 1882-2000 only, paired with merged ocean memory (ma=0.010, mp=+0.00419, k=[0.775, 3.782]).
+   Meeus_JA_PA_Def : constant LF_Vec (1 .. Meeus_JA_N) :=
+     (1  => 11.7622755384907,        -- B15
+      2  => -25.0505887594365,       -- B16
+      3  => 8.06368437465891,        -- B17
+      4  => -36.9955605773638,       -- B18
+      5  => 137.448584429199,        -- B19
+      6  => -86.9350168606999,       -- B20
+      7  => -12.3973891271157,       -- B22
+      8  => 3.22838429902911,        -- B23
+      9  => 4.99847724626754,        -- B24
+      10 => -3.01258765781437,       -- B25
+      11 => 59.8584440147493,        -- c0
+      12 => 0.857958800493567,       -- aN1
+      13 => 1.67044821110638,        -- kM
+      14 => 0.482938205044425,       -- pM1
+      15 => -0.181216070470374,      -- aN2
+      16 => 0.584638649133936,       -- pM2
+      17 => 143.610374489393,        -- aM
+      18 => 0.722117468106408,       -- k2
+      19 => -1.03047375473054,       -- p0
+      20 => 12.5392998270209,        21 => 6.14121464995784,     -- O: Mf'
+      22 => 6.48893391251672,        23 => -0.0331157085989423,  -- N: evective
+      24 => 0.0561422224818909,      25 => 3.38466437487217,     -- M: Mm-
+      26 => -2.97388459248805,       27 => -1.51222115457511,    -- N: nodal/2
+      28 => -0.020484776042412,      29 => 1.49321228295496,     -- M: Mm+
+      30 => 1.80838106614273,        31 => -1.82255699085387,    -- N: nodal
+      32 => 0.0,                     33 => 0.0,                  -- O: Mt (off)
+      34 => 0.0,                     35 => 5.95850805533569);    -- N: drac (27.2122 d)
+
+   --  TIDES=MEEUS_JA_AMO defaults: 54-constant bounded 3-harmonic Jacobi-Anger + N^2 + 14 lunar
+   --  cosines (no M^2..M^4 blowup, no B21 |sin dec| kink, no N:Drac), reproducing
+   --  na_forcing.xlsm::AMO O(t) and integrated R(t) to r(O)=0.999989, r(R)=0.999988 (rms=0.0034)
+   --  for simultaneous multidecadal and rapid-excursion matching of amo_ersst_vo.dat.
+   Meeus_JA_AMO_Def : constant LF_Vec (1 .. Meeus_JA_AMO_N) :=
+     ( 1 => -0.637863522856081,       2 => -25.7091623794012,
+       3 => -49.0993434913099,        4 => -12.4572073523067,
+       5 => 63.2273985020356,         6 => -51.4283668344145,
+       7 => -4.8929183352957,         8 => 3.43778312860721,
+       9 => 4.38033897348478,        10 => -2.88258633256362,
+      11 => -84.7237860578976,       12 => 102.845453340215,
+      13 => 0.0416644881580956,      14 => -0.272193238799128,
+      15 => -161.6897399845,         16 => -0.140125773518952,
+      17 => 61.6554788673824,        18 => -0.0907336722724856,
+      19 => 99.2563129530348,        20 => 0.0655078985407392,
+      21 => 2.79277662227042,        22 => -116.223006131432,
+      23 => -2.0702228010837,        24 => 51.2454820624522,
+      25 => -1.59680426002378,       26 => -0.0005552915292142,
+      27 => 6.74542645861533,        28 => 6.1580817126727,
+      29 => 0.332018292754326,       30 => 4.09826240872977,
+      31 => 8.14552829196013,        32 => -0.216425833841738,
+      33 => 1.03747774970232,        34 => 4.06304899094233,
+      35 => -4.56675096291582,       36 => -1.31223853111079,
+      37 => -0.332157283219868,      38 => 1.47182990352307,
+      39 => 1.51554676746171,        40 => -0.40866001446677,
+      41 => -0.138986958168224,      42 => 2.07366976515487,
+      43 => -0.232095107308179,      44 => 3.52909443682659,
+      45 => 0.215200597427427,       46 => 7.66758672492022,
+      47 => 0.142920761070823,       48 => -1.40738285299755,
+      49 => -0.124677082191999,      50 => 1.25134240760974,
+      51 => -1.00480743033162,       52 => 6.44890627781248,
+      53 => -3.63770065953803,       54 => -0.465647070975834,
+      55 => 0.0,                     56 => 5.95850805533569);    -- N: drac (27.2122 d)
 
    Meeus_R3_Cur      : LF_Vec (1 .. Meeus_R3_N)   := Meeus_R3_Def;
    Meeus_Main_Cur    : LF_Vec (1 .. Meeus_Main_N) := Meeus_Main_Def;
@@ -789,40 +906,119 @@ package body GEM.Zonal is
    Meeus_NA43_Cur    : LF_Vec (1 .. Meeus_NA43_N) := Meeus_NA43_Def;
    Meeus_JA_Cur      : LF_Vec (1 .. Meeus_JA_N)   := Meeus_JA_Def;
    Meeus_JA_ExYr_Cur : LF_Vec (1 .. Meeus_JA_N)   := Meeus_JA_ExYr_Def;
+   Meeus_JA_PA_Cur   : LF_Vec (1 .. Meeus_JA_N)   := Meeus_JA_PA_Def;
+   Meeus_JA_AMO_Cur  : LF_Vec (1 .. Meeus_JA_AMO_N) := Meeus_JA_AMO_Def;
+   --  TIDES=MEEUS_JA_POT defaults: 31-constant pure-dLOD tropical-longitude (L = F + N)
+   --  zonal tidal potential V(t) (r(V, dLOD) = +0.9694, zero climate data used).
+   Meeus_JA_Pot_Def  : constant LF_Vec (1 .. Meeus_JA_Pot_N) := (
+       1 => -9.379159643537E-05,  2 => +1.840297760142E-01,  3 => -2.553934866224E-01,  4 => +7.635671025766E-02,
+       5 => -1.048075865329E-01,  6 => +6.290753609680E-03,  7 => -9.066007695575E-03,  8 => +2.603529557102E-02,
+       9 => -8.157365930151E-02, 10 => -1.009618905790E-03, 11 => +4.042745830050E-03, 12 => -3.993292427332E-03,
+      13 => +6.375368492846E-03, 14 => +6.891807873112E-02, 15 => -4.990686722035E-02, 16 => +2.864687788830E-02,
+      17 => -2.096930425483E-02, 18 => +1.450626347418E-02, 19 => -2.053663165811E-02, 20 => +3.538197269494E-03,
+      21 => -1.490979533531E-02, 22 => -1.295380363353E-03, 23 => +4.777075047638E-03, 24 => +1.404140914668E-02,
+      25 => -4.901410762688E-03, 26 => +2.010845380677E-02, 27 => -1.283989294413E-02, 28 => +6.016283915574E-03,
+      29 => -1.121132789678E-02, 30 => +6.647511873415E-04, 31 => -4.106458105901E-04);
+   Meeus_JA_Pot_Cur  : LF_Vec (1 .. Meeus_JA_Pot_N) := Meeus_JA_Pot_Def;
    Meeus_Mod      : Boolean := False;
 
    --  Ephemeris cache for Lunar_RD (K_Arr = Dist_Km / 400_000, Dec_Arr = Dec_Rad)
    --  so perturbing the 38/39 Meeus constants during REFINE_MEEUS=TRUE avoids
    --  re-evaluating the 174-term Meeus Ch. 47 trigonometric series.
    type LF_Vec_Acc is access LF_Vec;
-   RD_Cache_First : Integer := 1;
-   RD_Cache_Last  : Integer := 0;
-   RD_Cache_T0    : Long_Float := 0.0;
-   RD_Cache_T1    : Long_Float := 0.0;
-   RD_Cache_K     : LF_Vec_Acc := null;
-   RD_Cache_Dec   : LF_Vec_Acc := null;
+   --  Lunar distance K (= km / 400000) and declination on the time grid T, with one extra sample at each end
+   --  (index T'First - 1 .. T'Last + 1). Several threads evaluate the forcing at once (one per leg in the global
+   --  search), often on different grids (legs of different length or shifted), so the cache is a protected store
+   --  of per-grid entries. An entry is never modified once built and never freed, so a caller can keep using the
+   --  vectors it was handed even after the entry is replaced. (Before 2026-12-16 a single shared entry was
+   --  rebuilt in place, and a leg reading it while another leg rebuilt it for a different grid failed with
+   --  CONSTRAINT_ERROR, which made every global search with unequal leg grids score -inf.)
+   type RD_Pair is record
+      K, Dec : LF_Vec_Acc;
+   end record;
 
-   procedure Ensure_RD_Cache (T : LF_Vec) is
+   function Compute_RD (T : LF_Vec; Yr_Days : Long_Float) return RD_Pair is
       First : constant Integer := T'First;
       Last  : constant Integer := T'Last;
       Dt : constant Long_Float :=
         (if Last > First then T (First + 1) - T (First) else 1.0 / 12.0);
+      R : constant RD_Pair := (K   => new LF_Vec (First - 1 .. Last + 1),
+                               Dec => new LF_Vec (First - 1 .. Last + 1));
+      Ephem_File : constant String := GEM.Getenv ("MEEUS_EPHEM_FILE", "");
       Ti, JD, Dist_Km, Dec_Rad : Long_Float;
-      --  MEEUS_CLOCK (days, default 0 = unchanged): added to the 365.25 d per decimal year used to map the
-      --  data's time axis onto the lunar ephemeris. A forcing-side "wrong clock" null for the MEEUS tides:
-      --  YEAR does not reach this path, so the ephemeris drifts against the calendar only through this term.
-      Yr_Days : constant Long_Float := 365.25 + GEM.Getenv ("MEEUS_CLOCK", 0.0);
    begin
-      if RD_Cache_K /= null
-        and then RD_Cache_First = First
-        and then RD_Cache_Last = Last
-        and then abs (RD_Cache_T0 - T (First)) < 1.0E-12
-        and then abs (RD_Cache_T1 - T (Last)) < 1.0E-12
-      then
-         return;
+      if Ephem_File /= "" then
+         --  Load exact (date, lunar_dist_km, lunar_decl_rad) CSV from na_forcing.xlsm so
+         --  high-k windings (k~136, k~299) have zero ephemeris phase drift vs Excel.
+         declare
+            Max_Rows : constant := 8192;
+            ET, EK, ED : array (1 .. Max_Rows) of Long_Float;
+            NE : Natural := 0;
+            F_In : Ada.Text_IO.File_Type;
+            Line : String (1 .. 256);
+            Len  : Natural;
+            C1, C2 : Natural;
+         begin
+            Ada.Text_IO.Open (F_In, Ada.Text_IO.In_File, Ephem_File);
+            while not Ada.Text_IO.End_Of_File (F_In) and then NE < Max_Rows loop
+               Ada.Text_IO.Get_Line (F_In, Line, Len);
+               if Len > 0 and then (Line (1) in '0' .. '9' or else Line (1) = '-') then
+                  C1 := Ada.Strings.Fixed.Index (Line (1 .. Len), ",");
+                  if C1 > 0 then
+                     C2 := Ada.Strings.Fixed.Index (Line (C1 + 1 .. Len), ",");
+                     if C2 > 0 then
+                        NE := NE + 1;
+                        ET (NE) := Long_Float'Value (Line (1 .. C1 - 1));
+                        EK (NE) := Long_Float'Value (Line (C1 + 1 .. C2 - 1)) / 400_000.0;
+                        ED (NE) := Long_Float'Value (Line (C2 + 1 .. Len));
+                     end if;
+                  end if;
+               end if;
+            end loop;
+            Ada.Text_IO.Close (F_In);
+            if NE >= 2 then
+               for I in First - 1 .. Last + 1 loop
+                  if I = First - 1 then
+                     Ti := T (First) - Dt;
+                  elsif I = Last + 1 then
+                     Ti := T (Last) + Dt;
+                  else
+                     Ti := T (I);
+                  end if;
+                  if Ti <= ET (1) then
+                     R.K (I) := EK (1); R.Dec (I) := ED (1);
+                  elsif Ti >= ET (NE) then
+                     R.K (I) := EK (NE); R.Dec (I) := ED (NE);
+                  else
+                     declare
+                        Lo : Positive := 1;
+                        Hi : Positive := NE;
+                        Mid : Positive;
+                        Frac : Long_Float;
+                     begin
+                        while Hi - Lo > 1 loop
+                           Mid := (Lo + Hi) / 2;
+                           if ET (Mid) <= Ti then
+                              Lo := Mid;
+                           else
+                              Hi := Mid;
+                           end if;
+                        end loop;
+                        Frac := (Ti - ET (Lo)) / Long_Float'Max (ET (Hi) - ET (Lo), 1.0E-12);
+                        R.K (I)   := EK (Lo) + Frac * (EK (Hi) - EK (Lo));
+                        R.Dec (I) := ED (Lo) + Frac * (ED (Hi) - ED (Lo));
+                     end;
+                  end if;
+               end loop;
+               return R;
+            end if;
+         exception
+            when others =>
+               if Ada.Text_IO.Is_Open (F_In) then
+                  Ada.Text_IO.Close (F_In);
+               end if;
+         end;
       end if;
-      RD_Cache_K   := new LF_Vec (First - 1 .. Last + 1);
-      RD_Cache_Dec := new LF_Vec (First - 1 .. Last + 1);
       for I in First - 1 .. Last + 1 loop
          if I = First - 1 then
             Ti := T (First) - Dt;
@@ -833,14 +1029,55 @@ package body GEM.Zonal is
          end if;
          JD := 2451544.5 + (Ti - 2000.0) * Yr_Days;
          Lunar_RD (JD, Dist_Km, Dec_Rad);
-         RD_Cache_K (I)   := Dist_Km / 400_000.0;
-         RD_Cache_Dec (I) := Dec_Rad;
+         R.K (I)   := Dist_Km / 400_000.0;
+         R.Dec (I) := Dec_Rad;
       end loop;
-      RD_Cache_First := First;
-      RD_Cache_Last  := Last;
-      RD_Cache_T0    := T (First);
-      RD_Cache_T1    := T (Last);
-   end Ensure_RD_Cache;
+      return R;
+   end Compute_RD;
+
+   RD_Slots : constant := 16;
+   type RD_Entry is record
+      First, Last : Integer := 1;
+      T0, T1, Yr  : Long_Float := 0.0;
+      Data        : RD_Pair := (null, null);
+   end record;
+   type RD_Entries is array (1 .. RD_Slots) of RD_Entry;
+
+   protected RD_Store is
+      procedure Get (T : LF_Vec; Yr_Days : Long_Float; R : out RD_Pair);
+   private
+      Entries : RD_Entries;
+      Next    : Positive := 1;
+   end RD_Store;
+
+   protected body RD_Store is
+      procedure Get (T : LF_Vec; Yr_Days : Long_Float; R : out RD_Pair) is
+      begin
+         for E of Entries loop
+            if E.Data.K /= null and then E.First = T'First and then E.Last = T'Last
+              and then abs (E.T0 - T (T'First)) < 1.0E-12 and then abs (E.T1 - T (T'Last)) < 1.0E-12
+              and then E.Yr = Yr_Days
+            then
+               R := E.Data;
+               return;
+            end if;
+         end loop;
+         R := Compute_RD (T, Yr_Days);
+         Entries (Next) := (T'First, T'Last, T (T'First), T (T'Last), Yr_Days, R);
+         Next := (if Next = RD_Slots then 1 else Next + 1);
+      end Get;
+   end RD_Store;
+
+   function Get_RD (T : LF_Vec) return RD_Pair is
+      --  MEEUS_CLOCK (days, default 0 = unchanged): added to the 365.25 d per decimal year used to map the
+      --  data's time axis onto the lunar ephemeris. A forcing-side "wrong clock" null for the MEEUS tides:
+      --  YEAR does not reach this path, so the ephemeris drifts against the calendar only through this term.
+      Yr_Days : constant Long_Float := 365.25 + GEM.Getenv ("MEEUS_CLOCK", 0.0);
+      R : RD_Pair;
+   begin
+      RD_Store.Get (T, Yr_Days, R);
+      return R;
+   end Get_RD;
 
    function Meeus_Param_Count return Natural is
    begin
@@ -854,12 +1091,38 @@ package body GEM.Zonal is
          return Meeus_NA_N;
       elsif Meeus_NA43 then
          return Meeus_NA43_N;
-      elsif Meeus_JA or else Meeus_JA_ExYr then
+      elsif Meeus_JA or else Meeus_JA_ExYr or else Meeus_JA_PA then
          return Meeus_JA_N;
+      elsif Meeus_JA_AMO then
+         return Meeus_JA_AMO_N;
+      elsif Meeus_JA_Pot then
+         return Meeus_JA_Pot_N;
       else
          return 0;
       end if;
    end Meeus_Param_Count;
+
+   Loaded_Set : Boolean := False;
+   Loaded_N   : Natural := 0;
+   Loaded_Vec : LF_Vec (1 .. 64) := (others => 0.0);
+
+   procedure Note_Meeus_Loaded (P : LF_Vec) is
+   begin
+      if not Loaded_Set and then P'Length <= Loaded_Vec'Length then
+         Loaded_N := P'Length;
+         Loaded_Vec (1 .. Loaded_N) := P;
+         Loaded_Set := True;
+      end if;
+   end Note_Meeus_Loaded;
+
+   function Meeus_Anchor return LF_Vec is
+   begin
+      if Loaded_Set and then GEM.Getenv ("REFINE_MEEUS_ANCHOR", "DEFAULT") = "LOADED" then
+         return Loaded_Vec (1 .. Loaded_N);
+      else
+         return Meeus_Defaults;
+      end if;
+   end Meeus_Anchor;
 
    function Meeus_Defaults return LF_Vec is
    begin
@@ -877,6 +1140,12 @@ package body GEM.Zonal is
          return Meeus_JA_Def;
       elsif Meeus_JA_ExYr then
          return Meeus_JA_ExYr_Def;
+      elsif Meeus_JA_PA then
+         return Meeus_JA_PA_Def;
+      elsif Meeus_JA_AMO then
+         return Meeus_JA_AMO_Def;
+      elsif Meeus_JA_Pot then
+         return Meeus_JA_Pot_Def;
       else
          return (1 .. 0 => 0.0);
       end if;
@@ -898,6 +1167,12 @@ package body GEM.Zonal is
          return Meeus_JA_Cur;
       elsif Meeus_JA_ExYr then
          return Meeus_JA_ExYr_Cur;
+      elsif Meeus_JA_PA then
+         return Meeus_JA_PA_Cur;
+      elsif Meeus_JA_AMO then
+         return Meeus_JA_AMO_Cur;
+      elsif Meeus_JA_Pot then
+         return Meeus_JA_Pot_Cur;
       else
          return (1 .. 0 => 0.0);
       end if;
@@ -920,8 +1195,9 @@ package body GEM.Zonal is
             Meeus_PM_Cur (I) := P (P'First + I - 1);
          end loop;
          Meeus_Mod := True;
-      elsif Meeus_NA and then P'Length = Meeus_NA_N then
-         for I in 1 .. Meeus_NA_N loop
+      elsif Meeus_NA and then (P'Length = Meeus_NA_N or else P'Length = Meeus_NA_N - 2) then
+         --  a legacy 51-value meeus_c leaves the draconic cosine (52, 53) at its default, 0
+         for I in 1 .. P'Length loop
             Meeus_NA_Cur (I) := P (P'First + I - 1);
          end loop;
          Meeus_Mod := True;
@@ -930,20 +1206,192 @@ package body GEM.Zonal is
             Meeus_NA43_Cur (I) := P (P'First + I - 1);
          end loop;
          Meeus_Mod := True;
-      elsif Meeus_JA and then P'Length = Meeus_JA_N then
-         for I in 1 .. Meeus_JA_N loop
+      elsif Meeus_JA and then (P'Length = Meeus_JA_N or else P'Length = Meeus_JA_N - 2) then
+         for I in 1 .. P'Length loop
             Meeus_JA_Cur (I) := P (P'First + I - 1);
          end loop;
          Meeus_Mod := True;
-      elsif Meeus_JA_ExYr and then P'Length = Meeus_JA_N then
-         for I in 1 .. Meeus_JA_N loop
+      elsif Meeus_JA_ExYr and then (P'Length = Meeus_JA_N or else P'Length = Meeus_JA_N - 2) then
+         for I in 1 .. P'Length loop
             Meeus_JA_ExYr_Cur (I) := P (P'First + I - 1);
+         end loop;
+         Meeus_Mod := True;
+      elsif Meeus_JA_PA and then (P'Length = Meeus_JA_N or else P'Length = Meeus_JA_N - 2) then
+         for I in 1 .. P'Length loop
+            Meeus_JA_PA_Cur (I) := P (P'First + I - 1);
+         end loop;
+         Meeus_Mod := True;
+      elsif Meeus_JA_AMO and then (P'Length = Meeus_JA_AMO_N or else P'Length = Meeus_JA_AMO_N - 2) then
+         for I in 1 .. P'Length loop
+            Meeus_JA_AMO_Cur (I) := P (P'First + I - 1);
+         end loop;
+         Meeus_Mod := True;
+      elsif Meeus_JA_Pot and then P'Length = Meeus_JA_Pot_N then
+         for I in 1 .. Meeus_JA_Pot_N loop
+            Meeus_JA_Pot_Cur (I) := P (P'First + I - 1);
          end loop;
          Meeus_Mod := True;
       end if;
    end Set_Meeus_Params;
 
    function Meeus_Params_Modified return Boolean is (Meeus_Mod);
+
+   --  Names of the meeus_c constants, in position order, one ';'-separated list per TIDES mode.
+   --  "M", "N", "L", "O" refer to the quantities inside the series functions below: M = 3-point stencil on
+   --  K = lunar distance / 400000 km (minus E9), N = 3-point stencil on L(dec), L = declination shape, O = output.
+   --  "u", "k", "out" (MEEUS_PM) and "V" (MEEUS_JA_POT) likewise. Spreadsheet cell names (B15, E6, ...) are kept
+   --  where the constant came from soi_fit.xlsm. Periods are those of the fixed cosine frequencies in the code.
+   --  These are written next to "meeus_c" in lt.exe.p as "meeus_c_names" (documentation only; never read back).
+   Meeus_R3_Names : constant String :=
+     "E7 O: N;B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;"
+     & "B18 N: L(t-1mo) weight;B19 N: L(t) weight;B20 N: L(t+1mo) weight;B21 L: |sin dec| amp;"
+     & "B22 L: cos(dec) amp;B23 L: cos(dec) phase;B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;"
+     & "AE1 O: power term 1 scale;AF1 O: power term 1 amp (times N);AG1 O: power term 1 exponent;"
+     & "AH1 O: power term 1 M offset;AK1 O: power term 2 scale;AL1 O: power term 2 amp;"
+     & "AM1 O: power term 2 exponent;AN1 O: power term 2 M offset;M: cos 8.85 yr (p) amp;"
+     & "M: cos 8.85 yr (p) phase;M: cos 27.666 d (Mm-N) amp;M: cos 27.666 d (Mm-N) phase;"
+     & "M: cos 27.443 d (Mm+N) amp;M: cos 27.443 d (Mm+N) phase;N: cos 18.60 yr (N) amp;"
+     & "N: cos 18.60 yr (N) phase;O: cos 18.60 yr (N) amp;O: cos 18.60 yr (N) phase;"
+     & "O: cos 5.997 yr (p+N) amp;O: cos 5.997 yr (p+N) phase;O: cos 16.885 yr (p-N) amp;"
+     & "O: cos 16.885 yr (p-N) phase;O: cos 9.30 yr (2N) amp;O: cos 9.30 yr (2N) phase;"
+     & "O: cos 8.85 yr (p) amp;O: cos 8.85 yr (p) phase";
+   Meeus_Main_Names : constant String :=
+     "E6 O: M;E7 O: N;B10 O: M*N;B11 O: M^2*N;B12 O: M^2;B13 O: M^3*N;B14 O: M^3;C12 O: N^2;"
+     & "C13 O: M^4*N;C14 O: M^4;B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;"
+     & "B18 N: L(t-1mo) weight;B19 N: L(t) weight;B20 N: L(t+1mo) weight;B21 L: |sin dec| amp;"
+     & "B22 L: cos(dec) amp;B23 L: cos(dec) phase;B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;"
+     & "M: cos 8.85 yr (p) amp;M: cos 8.85 yr (p) phase;M: cos 27.666 d (Mm-N) amp;"
+     & "M: cos 27.666 d (Mm-N) phase;M: cos 27.443 d (Mm+N) amp;M: cos 27.443 d (Mm+N) phase;"
+     & "N: cos 18.60 yr (N) amp;N: cos 18.60 yr (N) phase;O: cos 18.60 yr (N) amp;"
+     & "O: cos 18.60 yr (N) phase;O: cos 5.997 yr (p+N) amp;O: cos 5.997 yr (p+N) phase;"
+     & "O: cos 16.885 yr (p-N) amp;O: cos 16.885 yr (p-N) phase;O: cos 9.30 yr (2N) amp;"
+     & "O: cos 9.30 yr (2N) phase;O: cos 8.85 yr (p) amp;O: cos 8.85 yr (p) phase";
+   Meeus_PM_Names : constant String :=
+     "B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;B18 N: L(t-1mo) weight;"
+     & "B19 N: L(t) weight;B20 N: L(t+1mo) weight;B21 L: |sin dec| amp;B22 L: cos(dec) amp;"
+     & "B23 L: cos(dec) phase;B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;"
+     & "u: alpha (N in argument);u: cos 18.61 yr (N) amp;u: cos 18.61 yr (N) phase;"
+     & "u: cos 8.847 yr (p) amp;u: cos 8.847 yr (p) phase;k: wavenumber of sin/cos(k u);"
+     & "out: M weight;out: N weight;out: sin(k u) weight;out: cos(k u) weight";
+   Meeus_NA_Names : constant String :=
+     "E6 O: M;E7 O: N;B10 O: M*N;B11 O: M^2*N;B12 O: M^2;B13 O: M^3*N;B14 O: M^3;C12 O: N^2;"
+     & "C13 O: M^4*N;C14 O: M^4;B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;"
+     & "B18 N: L(t-1mo) weight;B19 N: L(t) weight;B20 N: L(t+1mo) weight;B21 L: |sin dec| amp;"
+     & "B22 L: cos(dec) amp;B23 L: cos(dec) phase;B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;"
+     & "M: cos 27.555 d (Mm) amp;M: cos 27.555 d (Mm) phase;M: cos 27.666 d (Mm-N) amp;"
+     & "M: cos 27.666 d (Mm-N) phase;M: cos 27.443 d (Mm+N) amp;M: cos 27.443 d (Mm+N) phase;"
+     & "M: cos 8.85 yr (p) amp;M: cos 8.85 yr (p) phase;M: cos 13.777 d (2Mm) amp;"
+     & "M: cos 13.777 d (2Mm) phase;M: cos 27.792 d (Mm-p) amp;M: cos 27.792 d (Mm-p) phase;"
+     & "M: cos 4.425 yr (2p) amp;M: cos 4.425 yr (2p) phase;N: cos 18.60 yr (N) amp;"
+     & "N: cos 18.60 yr (N) phase;N: cos 13.661 d (Mf) amp;N: cos 13.661 d (Mf) phase;"
+     & "N: cos 9.30 yr (2N) amp;N: cos 9.30 yr (2N) phase;N: cos 13.606 d (Mf+2N) amp;"
+     & "N: cos 13.606 d (Mf+2N) phase;N: cos 27.093 d (Mm+2p) amp;N: cos 27.093 d (Mm+2p) phase;"
+     & "N: cos 27.322 d (Mm+p, tropical month) amp;N: cos 27.322 d (Mm+p, tropical month) phase;"
+     & "O: cos 13.634 d (Mf+N) amp;O: cos 13.634 d (Mf+N) phase;O: cos 9.133 d (Mt) amp;"
+     & "O: cos 9.133 d (Mt) phase;N: cos 27.212 d (draconic) amp;N: cos 27.212 d (draconic) phase";
+   Meeus_NA43_Names : constant String :=
+     "E6 O: M;E7 O: N;B10 O: M*N;B11 O: M^2*N;B12 O: M^2;B13 O: M^3*N;B14 O: M^3;C12 O: N^2;"
+     & "C13 O: M^4*N;C14 O: M^4;B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;"
+     & "B18 N: L(t-1mo) weight;B19 N: L(t) weight;B20 N: L(t+1mo) weight;B21 L: |sin dec| amp;"
+     & "B22 L: cos(dec) amp;B23 L: cos(dec) phase;B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;"
+     & "M: cos 8.85 yr (p) amp;M: cos 8.85 yr (p) phase;M: cos 27.666 d (Mm-N) amp;"
+     & "M: cos 27.666 d (Mm-N) phase;M: cos 27.443 d (Mm+N) amp;M: cos 27.443 d (Mm+N) phase;"
+     & "N: cos 18.60 yr (N) amp;N: cos 18.60 yr (N) phase;N: cos 13.661 d (Mf) amp;"
+     & "N: cos 13.661 d (Mf) phase;N: cos 9.30 yr (2N) amp;N: cos 9.30 yr (2N) phase;"
+     & "N: cos 13.606 d (Mf+2N) amp;N: cos 13.606 d (Mf+2N) phase;N: cos 27.093 d (Mm+2p) amp;"
+     & "N: cos 27.093 d (Mm+2p) phase;N: cos 27.322 d (Mm+p, tropical month) amp;"
+     & "N: cos 27.322 d (Mm+p, tropical month) phase;O: cos 13.634 d (Mf+N) amp;"
+     & "O: cos 13.634 d (Mf+N) phase;O: cos 9.133 d (Mt) amp;O: cos 9.133 d (Mt) phase";
+   Meeus_JA_Names : constant String :=
+     "B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;B18 N: L(t-1mo) weight;"
+     & "B19 N: L(t) weight;B20 N: L(t+1mo) weight;B22 L: cos(dec) amp;B23 L: cos(dec) phase;"
+     & "B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;C0 out: offset;"
+     & "AN1 out: N * cos(kM M + PM1) amp;KM out: Jacobi-Anger wavenumber kM;"
+     & "PM1 out: harmonic 1 phase;AN2 out: N * cos(2 kM M + PM2) amp;PM2 out: harmonic 2 phase;"
+     & "AM out: sin(k2 M + P0) amp;K2 out: wavenumber k2;P0 out: sin phase;"
+     & "O: cos 13.634 d (Mf+N) amp;O: cos 13.634 d (Mf+N) phase;"
+     & "N: cos 27.093 d (Mf-Mm = Mm+2p) amp;N: cos 27.093 d (Mf-Mm = Mm+2p) phase;"
+     & "M: cos 27.444 d (Mm+N) amp;M: cos 27.444 d (Mm+N) phase;N: cos 9.30 yr (2N) amp;"
+     & "N: cos 9.30 yr (2N) phase;M: cos 27.667 d (Mm-N) amp;M: cos 27.667 d (Mm-N) phase;"
+     & "N: cos 18.60 yr (N) amp;N: cos 18.60 yr (N) phase;"
+     & "O: cos 9.133 d (Mt) amp;O: cos 9.133 d (Mt) phase;"
+     & "N: cos 27.2122 d (drac) amp;N: cos 27.2122 d (drac) phase";
+   Meeus_JA_AMO_Names : constant String :=
+     "B15 M: K(t-1mo) weight;B16 M: K(t) weight;B17 M: K(t+1mo) weight;B18 N: L(t-1mo) weight;"
+     & "B19 N: L(t) weight;B20 N: L(t+1mo) weight;B22 L: cos(dec) amp;B23 L: cos(dec) phase;"
+     & "B24 L: cos(2 dec) amp;B25 L: cos(2 dec) phase;C0 out: offset;"
+     & "AN1 out: N*cos(kM M+PM1) amp;KM out: JA wavenumber kM;PM1 out: N harm 1 phase;"
+     & "AN2 out: N*cos(2kM M+PM2) amp;PM2 out: N harm 2 phase;"
+     & "AN3 out: N*cos(3kM M+PM3) amp;PM3 out: N harm 3 phase;"
+     & "AM1 out: sin(k2 M+P1) amp;K2 out: M wavenumber k2;P1 out: M harm 1 phase;"
+     & "AM2 out: sin(2k2 M+P2) amp;P2 out: M harm 2 phase;"
+     & "AM3 out: sin(3k2 M+P3) amp;P3 out: M harm 3 phase;C12 out: N^2;"
+     & "O: cos 13.634 d (Mf+N) amp;O: cos 13.634 d (Mf+N) phase;"
+     & "O: cos 9.133 d (Mt) amp;O: cos 9.133 d (Mt) phase;"
+     & "N: cos 27.093 d (Mm+2p) amp;N: cos 27.093 d (Mm+2p) phase;"
+     & "M: cos 27.444 d (Mm+N) amp;M: cos 27.444 d (Mm+N) phase;"
+     & "N: cos 9.30 yr (2N) amp;N: cos 9.30 yr (2N) phase;"
+     & "M: cos 27.667 d (Mm-N) amp;M: cos 27.667 d (Mm-N) phase;"
+     & "N: cos 18.60 yr (N) amp;N: cos 18.60 yr (N) phase;"
+     & "M: cos 27.555 d (Mm) amp;M: cos 27.555 d (Mm) phase;"
+     & "M: cos 8.85 yr (p) amp;M: cos 8.85 yr (p) phase;"
+     & "M: cos 13.777 d (2Mm) amp;M: cos 13.777 d (2Mm) phase;"
+     & "M: cos 27.792 d (Mm-p) amp;M: cos 27.792 d (Mm-p) phase;"
+     & "M: cos 4.425 yr (2p) amp;M: cos 4.425 yr (2p) phase;"
+     & "N: cos 13.661 d (Mf) amp;N: cos 13.661 d (Mf) phase;"
+     & "N: cos 27.322 d (trop) amp;N: cos 27.322 d (trop) phase;"
+     & "N: cos 27.2122 d (drac) amp;N: cos 27.2122 d (drac) phase";
+   Meeus_Pot_Names : constant String :=
+     "V: offset;V: cos 2L (Mf);V: sin 2L (Mf);V: cos 2L-N;V: sin 2L-N;V: cos 2L-2N;V: sin 2L-2N;"
+     & "V: cos Mp (Mm);V: sin Mp (Mm);V: cos Mp-N;V: sin Mp-N;V: cos Mp+N;V: sin Mp+N;"
+     & "V: cos 2L+Mp (Mt);V: sin 2L+Mp (Mt);V: cos 2L+Mp-N;V: sin 2L+Mp-N;V: cos 2D (MSf);"
+     & "V: sin 2D (MSf);V: cos 2D-Mp (MSm);V: sin 2D-Mp (MSm);V: cos 2L-Mp;V: sin 2L-Mp;"
+     & "V: cos 2L+2Mp;V: sin 2L+2Mp;V: cos 2(L-D);V: sin 2(L-D);V: cos M (solar anomaly, annual);"
+     & "V: sin M (solar anomaly, annual);V: cos N (node);V: sin N (node)";
+
+   function Nth_Field (S : String; N : Positive) return String is
+      Count : Natural := 1;
+      Start : Integer := S'First;
+   begin
+      for I in S'Range loop
+         if S (I) = ';' then
+            if Count = N then
+               return S (Start .. I - 1);
+            end if;
+            Count := Count + 1;
+            Start := I + 1;
+         end if;
+      end loop;
+      if Count = N then
+         return S (Start .. S'Last);
+      end if;
+      return "";
+   end Nth_Field;
+
+   function Meeus_Param_Name (I : Positive) return String is
+      Name : constant String :=
+        (if Meeus_R3 then Nth_Field (Meeus_R3_Names, I)
+         elsif Meeus_Main then Nth_Field (Meeus_Main_Names, I)
+         elsif Meeus_PM then Nth_Field (Meeus_PM_Names, I)
+         elsif Meeus_NA then Nth_Field (Meeus_NA_Names, I)
+         elsif Meeus_NA43 then Nth_Field (Meeus_NA43_Names, I)
+         elsif Meeus_JA or else Meeus_JA_ExYr or else Meeus_JA_PA then
+            Nth_Field (Meeus_JA_Names, I)
+         elsif Meeus_JA_AMO then
+            Nth_Field (Meeus_JA_AMO_Names, I)
+         elsif Meeus_JA_Pot then Nth_Field (Meeus_Pot_Names, I)
+         else "");
+      Img : constant String := Positive'Image (I);
+   begin
+      return (if Name = "" then "c" & Img (Img'First + 1 .. Img'Last) else Name);
+   end Meeus_Param_Name;
+
+   function Meeus_Tides_Name return String is (GEM.Getenv ("TIDES", "TABLE"));
+
+   function Meeus_Any return Boolean is
+     (Meeus_R3 or else Meeus_Main or else Meeus_Drac or else Meeus_PM or else Meeus_NA
+      or else Meeus_NA43 or else Meeus_JA or else Meeus_JA_ExYr or else Meeus_JA_PA
+      or else Meeus_JA_AMO or else Meeus_JA_Pot);
 
    function Meeus_R3_Series (T : LF_Vec) return LF_Vec is
       Pi2 : constant Long_Float := 2.0 * Ada.Numerics.Pi;
@@ -975,8 +1423,10 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val, Base1, Base2, O_Val : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
    begin
-      Ensure_RD_Cache (T);
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
@@ -1018,8 +1468,10 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res   : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val, U : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
    begin
-      Ensure_RD_Cache (T);
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * C (7)
@@ -1089,8 +1541,10 @@ package body GEM.Zonal is
       Dec_Rad, Ti, M_Val, N_Val, M2, M3, M4, O_Val : Long_Float;
       Mt_W  : constant Long_Float := GEM.Getenv ("MEEUS_MT_WEIGHT", 0.0);
       Rm3_Mean, Hm_Mean : Long_Float := 0.0;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
    begin
-      Ensure_RD_Cache (T);
       if Mt_W /= 0.0 then
          for I in First .. Last loop
             declare
@@ -1177,8 +1631,12 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res   : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val, M2, M3, M4 : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
+      --  MEEUS_DRAC_FREQ (cyc/yr, default the draconic 13.4218): a placebo detune of the C (52), C (53) term
+      Drac_F : constant Long_Float := GEM.Getenv ("MEEUS_DRAC_FREQ", 13.421817623264731);
    begin
-      Ensure_RD_Cache (T);
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
@@ -1203,7 +1661,8 @@ package body GEM.Zonal is
            + C (40) * Cos (Pi2 * 0.10752592889922293 * Ti + C (41))
            + C (42) * Cos (Pi2 * 26.843635246529463  * Ti + C (43))
            + C (44) * Cos (Pi2 * 13.481040134476975  * Ti + C (45))
-           + C (46) * Cos (Pi2 * 13.368054658815119  * Ti + C (47));
+           + C (46) * Cos (Pi2 * 13.368054658815119  * Ti + C (47))
+           + C (52) * Cos (Pi2 * Drac_F * Ti + C (53));
          M2 := M_Val * M_Val;
          M3 := M2 * M_Val;
          M4 := M2 * M2;
@@ -1247,8 +1706,10 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res   : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val, M2, M3, M4 : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
    begin
-      Ensure_RD_Cache (T);
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := (abs (Sin (Dec_Rad)) - E10) * B21
@@ -1300,6 +1761,8 @@ package body GEM.Zonal is
       F_28  : constant Long_Float := 2.0 * F_Nod;                         -- N: nodal/2
       F_34  : constant Long_Float := F_Mm + F_Trp - Yr_Len / Drac;        -- M: Mm+
       F_32  : constant Long_Float := F_Nod;                               -- N: nodal
+      F_40  : constant Long_Float := F_Mf + F_Mm;                         -- O: Mt (9.133 d)
+      F_41  : constant Long_Float := Yr_Len / Drac;                       -- N: draconic (27.2122 d)
       B15   : constant Long_Float := C (1);
       B16   : constant Long_Float := C (2);
       B17   : constant Long_Float := C (3);
@@ -1322,8 +1785,28 @@ package body GEM.Zonal is
       L_Arr : LF_Vec (First - 1 .. Last + 1);
       Res   : LF_Vec (First .. Last);
       Dec_Rad, Ti, M_Val, N_Val : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
+      --  MEEUS_MT_WEIGHT (default 0 = off, output unchanged): add Mt_W times the mean-removed
+      --  Mt cross-term delta((a/r)^3) * delta(3 sin^2 dec - 1) [9.133 d], as in Meeus_Main_Series.
+      --  Under the annual impulse the Mt line aliases to ~0.0085 /yr (~120 yr), a slow kick.
+      Mt_W : constant Long_Float := GEM.Getenv ("MEEUS_MT_WEIGHT", 0.0);
+      --  MEEUS_MT_AMP / MEEUS_MT_PHASE (default 0 = off): an extra Mt cosine (9.133 d, the slot of C (32), C (33))
+      --  read through GEM.Getenv, so a leg's response file (lt.exe.resp.<leg>) can give one leg its own Mt
+      --  while the meeus_c constants stay shared. MEEUS_MT_WEIGHT is per-leg the same way.
+      Mt_A : constant Long_Float := GEM.Getenv ("MEEUS_MT_AMP", 0.0);
+      Mt_P : constant Long_Float := GEM.Getenv ("MEEUS_MT_PHASE", 0.0);
+      Rm3_Mean, Hm_Mean : Long_Float := 0.0;
    begin
-      Ensure_RD_Cache (T);
+      if Mt_W /= 0.0 then
+         for I in First .. Last loop
+            Rm3_Mean := Rm3_Mean + (0.9625014 / RD_Cache_K (I)) ** 3;
+            Hm_Mean  := Hm_Mean + (3.0 * Sin (RD_Cache_Dec (I)) ** 2 - 1.0);
+         end loop;
+         Rm3_Mean := Rm3_Mean / Long_Float (Last - First + 1);
+         Hm_Mean  := Hm_Mean / Long_Float (Last - First + 1);
+      end if;
       for I in First - 1 .. Last + 1 loop
          Dec_Rad := RD_Cache_Dec (I);
          L_Arr (I) := Cos (Dec_Rad + B23) * B22
@@ -1339,11 +1822,19 @@ package body GEM.Zonal is
          N_Val := B18 * L_Arr (I - 1) + B19 * L_Arr (I) + B20 * L_Arr (I + 1)
            + C (22) * Cos (Pi2 * F_38 * Ti + C (23))
            + C (26) * Cos (Pi2 * F_28 * Ti + C (27))
-           + C (30) * Cos (Pi2 * F_32 * Ti + C (31));
+           + C (30) * Cos (Pi2 * F_32 * Ti + C (31))
+           + C (34) * Cos (Pi2 * F_41 * Ti + C (35));
          Res (I) := C0
            + (AN1 * Cos (KM * M_Val + PM1) + AN2 * Cos (2.0 * KM * M_Val + PM2)) * N_Val
            + AM * Sin (K2 * M_Val + P0)
-           + C (20) * Cos (Pi2 * F_37 * Ti + C (21));
+           + C (20) * Cos (Pi2 * F_37 * Ti + C (21))
+           + C (32) * Cos (Pi2 * F_40 * Ti + C (33))
+           + Mt_A * Cos (Pi2 * F_40 * Ti + Mt_P);
+         if Mt_W /= 0.0 then
+            Res (I) := Res (I) + Mt_W
+              * ((0.9625014 / RD_Cache_K (I)) ** 3 - Rm3_Mean)
+              * ((3.0 * Sin (RD_Cache_Dec (I)) ** 2 - 1.0) - Hm_Mean);
+         end if;
       end loop;
       return Res;
    end Meeus_JA_Core;
@@ -1357,6 +1848,166 @@ package body GEM.Zonal is
    begin
       return Meeus_JA_Core (T, Meeus_JA_ExYr_Cur, 365.242189);
    end Meeus_JA_ExYr_Series;
+
+   function Meeus_JA_PA_Series (T : LF_Vec) return LF_Vec is
+   begin
+      return Meeus_JA_Core (T, Meeus_JA_PA_Cur, 365.2374649700474);
+   end Meeus_JA_PA_Series;
+
+   function Meeus_JA_AMO_Series (T : LF_Vec) return LF_Vec is
+      Pi2   : constant Long_Float := 2.0 * Ada.Numerics.Pi;
+      First : constant Integer := T'First;
+      Last  : constant Integer := T'Last;
+      E9    : constant Long_Float := 0.962464665789425;
+      C     : LF_Vec renames Meeus_JA_AMO_Cur;
+      B15   : constant Long_Float := C (1);
+      B16   : constant Long_Float := C (2);
+      B17   : constant Long_Float := C (3);
+      B18   : constant Long_Float := C (4);
+      B19   : constant Long_Float := C (5);
+      B20   : constant Long_Float := C (6);
+      B22   : constant Long_Float := C (7);
+      B23   : constant Long_Float := C (8);
+      B24   : constant Long_Float := C (9);
+      B25   : constant Long_Float := C (10);
+      C0    : constant Long_Float := C (11);
+      AN1   : constant Long_Float := C (12);
+      KM    : constant Long_Float := C (13);
+      PM1   : constant Long_Float := C (14);
+      AN2   : constant Long_Float := C (15);
+      PM2   : constant Long_Float := C (16);
+      AN3   : constant Long_Float := C (17);
+      PM3   : constant Long_Float := C (18);
+      AM1   : constant Long_Float := C (19);
+      K2    : constant Long_Float := C (20);
+      P1    : constant Long_Float := C (21);
+      AM2   : constant Long_Float := C (22);
+      P2    : constant Long_Float := C (23);
+      AM3   : constant Long_Float := C (24);
+      P3    : constant Long_Float := C (25);
+      C12   : constant Long_Float := C (26);
+      --  MEEUS_MT_AMP / MEEUS_MT_PHASE (per-leg resp or env, default 0 = off): an extra Mt cosine (9.133 d, next to
+      --  C (29), C (30)) for one leg only, while the meeus_c constants stay shared.
+      Mt_A  : constant Long_Float := GEM.Getenv ("MEEUS_MT_AMP", 0.0);
+      Mt_P  : constant Long_Float := GEM.Getenv ("MEEUS_MT_PHASE", 0.0);
+      L_Arr : LF_Vec (First - 1 .. Last + 1);
+      Res   : LF_Vec (First .. Last);
+      Dec_Rad, Ti, M_Val, N_Val : Long_Float;
+      RD : constant RD_Pair := Get_RD (T);
+      RD_Cache_K   : LF_Vec renames RD.K.all;
+      RD_Cache_Dec : LF_Vec renames RD.Dec.all;
+   begin
+      for I in First - 1 .. Last + 1 loop
+         Dec_Rad := RD_Cache_Dec (I);
+         L_Arr (I) := Cos (Dec_Rad + B23) * B22 + Cos (2.0 * Dec_Rad + B25) * B24;
+      end loop;
+      for I in First .. Last loop
+         Ti := T (I);
+         M_Val := (RD_Cache_K (I - 1) - E9) * B15
+           + (RD_Cache_K (I) - E9) * B16
+           + (RD_Cache_K (I + 1) - E9) * B17
+           + C (33) * Cos (Pi2 * 13.308832147602875  * Ti + C (34))
+           + C (37) * Cos (Pi2 * 13.201306218703648  * Ti + C (38))
+           + C (41) * Cos (Pi2 * 13.255069183153262  * Ti + C (42))
+           + C (43) * Cos (Pi2 * 0.1129854756618563  * Ti + C (44))
+           + C (45) * Cos (Pi2 * 26.510138366306524  * Ti + C (46))
+           + C (47) * Cos (Pi2 * 13.142083707491405  * Ti + C (48))
+           + C (49) * Cos (Pi2 * 0.2259709513237126  * Ti + C (50));
+         N_Val := B18 * L_Arr (I - 1) + B19 * L_Arr (I) + B20 * L_Arr (I + 1)
+           + C (31) * Cos (Pi2 * 13.481040134476975  * Ti + C (32))
+           + C (35) * Cos (Pi2 * 0.10752592889922293 * Ti + C (36))
+           + C (39) * Cos (Pi2 * 0.05376296444961146 * Ti + C (40))
+           + C (51) * Cos (Pi2 * 26.736109317630238  * Ti + C (52))
+           + C (53) * Cos (Pi2 * 13.368054658815119  * Ti + C (54))
+           + C (55) * Cos (Pi2 * 13.421817623264731  * Ti + C (56));
+         Res (I) := C0
+           + (AN1 * Cos (KM * M_Val + PM1)
+              + AN2 * Cos (2.0 * KM * M_Val + PM2)
+              + AN3 * Cos (3.0 * KM * M_Val + PM3)) * N_Val
+           + AM1 * Sin (K2 * M_Val + P1)
+           + AM2 * Sin (2.0 * K2 * M_Val + P2)
+           + AM3 * Sin (3.0 * K2 * M_Val + P3)
+           + C12 * (N_Val * N_Val)
+           + C (27) * Cos (Pi2 * 26.789872282079852  * Ti + C (28))
+           + C (29) * Cos (Pi2 * 39.9911785007835    * Ti + C (30))
+           + Mt_A * Cos (Pi2 * 39.9911785007835 * Ti + Mt_P);
+      end loop;
+      return Res;
+   end Meeus_JA_AMO_Series;
+
+   function Meeus_JA_Pot_Series (T : LF_Vec; Deriv : Boolean := False) return LF_Vec is
+      Y_Days : constant Long_Float := 365.242189;
+      Deg    : constant Long_Float := Ada.Numerics.Pi / 180.0;
+      --  Rates in rad/day for Meeus fundamental arguments (D, M, Mp, F, N) and L = F + N
+      W_D  : constant Long_Float := (445267.1114034 / 36525.0) * Deg;
+      W_M  : constant Long_Float := ( 35999.0502909 / 36525.0) * Deg;
+      W_Mp : constant Long_Float := (477198.8675055 / 36525.0) * Deg;
+      W_F  : constant Long_Float := (483202.0175233 / 36525.0) * Deg;
+      W_N  : constant Long_Float := ( -1934.1362608 / 36525.0) * Deg;
+      W_L  : constant Long_Float := W_F + W_N;
+      --  Normalize dV/dt by Mf angular frequency (2*W_L) so V and dV/dt share O(1) amplitude scale
+      Inv_W_Mf : constant Long_Float := 1.0 / (2.0 * W_L);
+      W_Arr : constant array (1 .. 15) of Long_Float := (
+          1 => 2.0 * W_L,
+          2 => 2.0 * W_L - W_N,
+          3 => 2.0 * W_L - 2.0 * W_N,
+          4 => W_Mp,
+          5 => W_Mp - W_N,
+          6 => W_Mp + W_N,
+          7 => 2.0 * W_L + W_Mp,
+          8 => 2.0 * W_L + W_Mp - W_N,
+          9 => 2.0 * W_D,
+         10 => 2.0 * W_D - W_Mp,
+         11 => 2.0 * W_L - W_Mp,
+         12 => 2.0 * W_L + 2.0 * W_Mp,
+         13 => 2.0 * (W_L - W_D),
+         14 => W_M,
+         15 => W_N);
+      C   : LF_Vec renames Meeus_JA_Pot_Cur;
+      Res : LF_Vec (T'Range);
+      Days, Tc, D, M, Mp, F, N, L, Acc : Long_Float;
+      Ang : array (1 .. 15) of Long_Float;
+   begin
+      for I in T'Range loop
+         Days := (T (I) - 2000.0) * Y_Days;
+         Tc   := Days / 36525.0;
+         D  := (297.8501921 + 445267.1114034 * Tc) * Deg;
+         M  := (357.5291092 +  35999.0502909 * Tc) * Deg;
+         Mp := (134.9633964 + 477198.8675055 * Tc) * Deg;
+         F  := ( 93.2720950 + 483202.0175233 * Tc) * Deg;
+         N  := (125.0445200 -   1934.1362608 * Tc) * Deg;
+         L  := F + N;
+         Ang (1)  := 2.0 * L;
+         Ang (2)  := 2.0 * L - N;
+         Ang (3)  := 2.0 * L - 2.0 * N;
+         Ang (4)  := Mp;
+         Ang (5)  := Mp - N;
+         Ang (6)  := Mp + N;
+         Ang (7)  := 2.0 * L + Mp;
+         Ang (8)  := 2.0 * L + Mp - N;
+         Ang (9)  := 2.0 * D;
+         Ang (10) := 2.0 * D - Mp;
+         Ang (11) := 2.0 * L - Mp;
+         Ang (12) := 2.0 * L + 2.0 * Mp;
+         Ang (13) := 2.0 * (L - D);
+         Ang (14) := M;
+         Ang (15) := N;
+         if not Deriv then
+            Acc := C (1);
+            for J in 1 .. 15 loop
+               Acc := Acc + C (2 * J) * Cos (Ang (J)) + C (2 * J + 1) * Sin (Ang (J));
+            end loop;
+         else
+            Acc := 0.0;
+            for J in 1 .. 15 loop
+               Acc := Acc + (W_Arr (J) * Inv_W_Mf) *
+                 (-C (2 * J) * Sin (Ang (J)) + C (2 * J + 1) * Cos (Ang (J)));
+            end loop;
+         end if;
+         Res (I) := Acc;
+      end loop;
+      return Res;
+   end Meeus_JA_Pot_Series;
 
    function Meeus_Drac_Series (T : LF_Vec) return LF_Vec is
       --  High-latitude Draconic-odd Meeus ch. 47 generator (Wismar/Warne LTE_MLR springboard):

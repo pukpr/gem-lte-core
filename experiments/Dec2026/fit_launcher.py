@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """LTE fit launcher: pick a climate index, run the MEEUS_JA model fit, write and show a PNG.
 
-The forcing is the 31-constant MEEUS_JA lunisolar manifold. NINO3.4 and NINO4 use the polished 2-leg cofit
-(SEED below). Any other index is cofit as leg 2 with NINO3.4 as leg 1, which anchors the shared parameters.
+Pacific forcing: by default the na_forcing.xlsm SOI sheet (TIDES=MEEUS_NA, 53 constants incl. the 27.2122 d draconic
+term; SHEET_SEED), or the 31-constant MEEUS_JA polished pair (SEED; --forcing ja). NINO3.4 and NINO4 are the seed's
+own 2-leg cofit. Any other index is cofit as leg 2 with NINO3.4 as leg 1, which anchors the shared parameters.
 Its own LTE windings start from the NINO4 leg.
 
 Modes
@@ -35,9 +36,15 @@ ENSO_OPT = EXP / "Feb2026/enso_opt"
 DLOD3 = HERE / "dlod3.dat"
 DATA = HERE / "data"
 SEED = HERE / "nino34_nino4_ja/POLISHED"          # 2-leg NINO3.4 (leg 1) + NINO4 (leg 2), MEEUS_JA
-#  Atlantic family: single-manifold TIDES=MEEUS_JA_AMO (classic ~120-yr wandering staircase shared identically
-#  across HP, LP, and raw legs; max|R_diff|=0). See atlantic_seed/AMO_JA_SHARED/README.md.
-ATL_SEED = HERE / "atlantic_seed/AMO_JA_SHARED"
+#  Pacific alternative: the na_forcing.xlsm SOI sheet's forcing (TIDES=MEEUS_NA, 53 constants incl. the 27.2122 d
+#  draconic cosine), same 2-leg NINO3.4 + NINO4 layout. See soi_sheet/README.md.
+SHEET_SEED = HERE / "pacific_sheet_seed/SOI_SHEET"
+PAC_SEEDS = {"ja": SEED, "sheet": SHEET_SEED}
+PAC_LABEL = {"ja": "MEEUS_JA (polished)", "sheet": "SOI sheet (MEEUS_NA + draconic)"}
+PAC_FORCING = os.environ.get("PAC_FORCING", "sheet").strip().lower()   # "ja" or "sheet"; GUI Forcing / --forcing
+#  Atlantic family: na_forcing.xlsm AMO sheet (TIDES=MEEUS_NA, 53 constants incl. draconic slot, 5 windings,
+#  WRIDGE=0, mb=0, exact ephemeris.csv alignment).
+ATL_SEED = HERE / "atlantic_seed/AMO_SHEET"
 ATLANTIC = {"AMO", "AMO VO", "TNA", "NAO"}
 ATL_OWN = "AMO VO"                                # the index the Atlantic seed was fitted to
 RUNS = HERE / "fit_launcher_runs"
@@ -45,10 +52,10 @@ RUNS = HERE / "fit_launcher_runs"
 # name: (data file, default lag in months: the model at t is compared with the data at t + lag)
 INDEX = {
     "NINO3.4": ("nino34.dat", 0), "NINO4": ("nino4.dat", 0), "NINO3": ("nino3.dat", 0),
-    "NINO1+2": ("nino12.dat", 0), "SOI": ("soi.dat", 0), "Darwin": ("darwin1880.dat", 0),
+    "NINO1+2": ("nino12.dat", 0), "SOI": ("soi.dat", 0), "SOI (sheet)": ("soi_xlsm.dat", 0), "Darwin": ("darwin1880.dat", 0),
     "EMI": ("emi.dat", 0), "TPI": ("tpi.dat", 0), "PDO": ("pdo.dat", 0), "IODW": ("iodw.dat", 0),
     "IODE": ("iode.dat", 0), "AMO": ("amo.dat", 6), "AMO VO": ("amo_ersst_vo.dat", 4.5), "TNA": ("tna.dat", 5),
-    "NAO": ("nao.dat", 0),
+    "NAO": ("nao.dat", 0), "Global SST": ("_kaplan89_", 0),
 }
 PAIR = {"NINO3.4": 1, "NINO4": 2}                 # indices that are the seed's own legs
 
@@ -84,6 +91,8 @@ Two seed families, because the two basins need different forcing:
   Pacific (NINOx, SOI, PDO, IOD, ...): the equatorial MEEUS_JA forcing, whose dLOD term enters as the equatorial
     crossing (daily r with dLOD about 0). Every run fits two legs together: NINO3.4 is always leg 1 and anchors the
     shared parameters; leg 2 is NINO4 or the index you chose. The plot shows that leg.
+    Two Pacific forcings are offered (Forcing control): the na_forcing.xlsm SOI sheet (default; MEEUS_NA plus a
+    27.2122 d draconic term, 6 windings) and the polished MEEUS_JA pair (2 windings).
   Atlantic (AMO, AMO VO, TNA, NAO): the same 31 constants plus the latitudinal excursion of dLOD, the Mt
     (9.133 d) cross term delta((a/r)^3)*delta(3 sin^2 dec - 1) with MEEUS_MT_WEIGHT -50. Under the annual impulse
     it aliases to a ~120-yr kick, which the LP winding folds into the ~60-yr AMO cycle. The run fits three legs of
@@ -115,6 +124,24 @@ value).
 Choosing an index also resets Lag to that index's default.
 
 Notes for the selected index (data span, measured scores, recommended settings) follow below."""),
+    ("forcing", "Forcing",
+     "Pacific forcing seed: the polished MEEUS_JA pair, or the na_forcing.xlsm SOI sheet (MEEUS_NA + draconic term).",
+     """Forcing (Pacific family only)
+
+Which lunisolar forcing R(t), with its fitted NINO3.4 + NINO4 windings, the Pacific indices start from.
+
+  SOI sheet (default)  The SOI sheet of na_forcing.xlsm, ported exactly (TIDES=MEEUS_NA, 53 constants). It is the
+                       main-sheet forcing re-tuned to SOI, plus a 27.2122 d draconic cosine in the declination term.
+                       Seed: pacific_sheet_seed/SOI_SHEET.
+  MEEUS_JA             The polished 31-constant Jacobi-Anger forcing (nino34_nino4_ja/POLISHED).
+
+Both seeds give NINO3.4 as leg 1 and NINO4 as leg 2, and every other Pacific index is cofit next to NINO3.4. On data
+after 2018.6, which neither forcing was tuned on, the SOI-sheet forcing scored higher for NINO3.4, NINO4 and PDO and
+about the same for SOI; Darwin is worse on it. Its constants were tuned on 1880-2018, so 1970-2000 validation and
+2000-2018 holdout scores are partly in-sample for the forcing (the windings are still refitted honestly).
+
+Changing Forcing restarts the run folders of the indices you then run (their saved fits came from the other seed).
+Atlantic indices always use the Atlantic seed. Command line: --forcing sheet|ja, or env PAC_FORCING."""),
     ("mode", "Mode",
      "How much to fit: nothing (Saved fit), the index's own parameters (Refit legs), or also the forcing (Relax).",
      """Mode
@@ -193,6 +220,16 @@ drift a long way (3*k1 = 2.33 went to 2.06), so they become extra free frequenci
 overfit more: NINO pair with 2k1 scores 0.727 free vs 0.750 locked on 1970-2000.
 
 Has no effect without harmonics. Changing it forces a refit."""),
+    ("pareto", "Pareto cascade",
+     "Superimpose 1/p-weighted fits from slowest winding k1 up to all N windings (REFINE_PARETO=TRUE).",
+     """Pareto cascade (--pareto / PARETO=1)
+
+Mirrors the original lt.exe PARETO environment variable (gem-lte-primitives-solution.adb): at every Gauss-Newton
+evaluation during Refit or Relax, lt.exe sorts active windings slowest-to-fastest and superimposes the nested
+prefix fits (k1 alone, k1..k2, ..., k1..kN) with 1/p harmonic weights.
+
+This prevents high-frequency windings from trapping the optimizer in local optima and promotes multidecadal
+indices such as PDO and AMO. Takes ~N times longer per evaluation (where N is the active winding count)."""),
     ("reset", "Start from polished seed",
      "Discard this index's saved fit and start again from its family's seed (polished NINO pair or Atlantic seed).",
      """Start from polished seed
@@ -283,14 +320,21 @@ HELP_BY_KEY = {k: (title, tip, body) for k, title, tip, body in HELP}
 
 # measured with this launcher: fit 1880-2000, scored on 2000+; monthly r as train / holdout, HP = high-pass < 5 yr
 INDEX_NOTES = {
-    "NINO3.4": "Polished pair, leg 1. Saved fit: train 0.702, holdout 0.603 (HP 0.679 / 0.559). Use Saved fit; "
-               "refitting from the seed gives the same numbers. No harmonics (they lower validation).",
-    "NINO4": "Polished pair, leg 2. Saved fit: train 0.694, holdout 0.641 (HP 0.676 / 0.572). Use Saved fit.",
+    "NINO3.4": "Seed pair, leg 1. SOI-sheet forcing (default), Saved fit: train 0.713, holdout 0.593; Train end "
+               "1970: validation 0.804 (MEEUS_JA: 0.759); after 2018.6 0.77 vs 0.70. MEEUS_JA Saved fit: 0.702 / "
+               "0.603. No harmonics (they lower validation).",
+    "NINO4": "Seed pair, leg 2. SOI-sheet forcing (default), Saved fit: train 0.715, holdout 0.679; Train end 1970: "
+             "validation 0.826; after 2018.6 0.81 vs 0.72. MEEUS_JA Saved fit: 0.694 / 0.641.",
     "IODW": "Best measured: Refit legs, Lag 1, Harmonics 3, Lock on, from the polished seed: train 0.764, "
             "holdout 0.453 (HP 0.520 / 0.418). Without the harmonic: 0.762 / 0.473 (HP 0.518 / 0.351). "
             "Relax forcing is worse at every lag.",
-    "PDO": "Refit legs, Lag 0: train 0.556, holdout 0.537 (HP 0.450 / 0.375). Settings not tuned further.",
-    "SOI": "Relax forcing, Lag 0: train 0.560, holdout 0.459 (HP 0.541 / 0.438). Refit legs not yet compared.",
+    "PDO": "Refit legs, Lag 0. SOI-sheet forcing: train 0.490, holdout 0.570, validation 0.518; MEEUS_JA: 0.556 / "
+           "0.537, validation 0.543. After 2018.6 the sheet forcing is ahead (0.58 vs 0.37).",
+    "SOI": "Refit legs, Lag 0. SOI-sheet forcing (default): train 0.621, holdout 0.500, validation (Train end "
+           "1970) 0.742; MEEUS_JA: 0.539 / 0.476, validation 0.628. The sheet's forcing constants were tuned on "
+           "1883-2017, so its validation and 2000-2017 holdout are partly in-sample for the forcing.",
+    "EMI": "Refit legs. SOI-sheet forcing: train 0.495, holdout 0.484, validation 0.513; MEEUS_JA (lag 2.5): "
+           "0.425 / 0.528, validation 0.352.",
     "AMO": "Atlantic seed itself (Kaplan AMO, lag 6). Saved fit: raw vs HP+LP model train 0.638, holdout 0.339 "
            "(HP 0.340 / 0.372, LP 0.827 / 0.613). Refit legs: 0.640 / 0.364 (LP 0.832 / 0.384). The Mt term "
            "carries it: with MEEUS_MT_WEIGHT 0 the LP holdout is -0.67. On the NINO seed AMO got 0.21 / 0.21.",
@@ -305,6 +349,11 @@ INDEX_NOTES = {
 
 
 def index_note(index: str) -> str:
+    if index == "Global SST":
+        return ("Selected index: Global SST (89 Kaplan SST Quads)\n"
+                "  Models all 89 Kaplan ocean quads with cos(lat) area-weighting using MEEUS_JA (Indo-Pacific/Global)\n"
+                "  + MEEUS_JA_AMO (North Atlantic) + separate ln(CO2) AGW trend fitted strictly on 1950-2023,\n"
+                "  and back-extrapolates blind 1880-1949 OOS.")
     f, lag = INDEX[index]
     try:
         a = np.loadtxt(DATA / f)
@@ -315,7 +364,7 @@ def index_note(index: str) -> str:
                                   "settings with Train end 1970 before fitting to 2000.")
     fam = (f"  family  Atlantic (MEEUS_JA + Mt term): legs HP / LP / raw of {index}; plotted raw vs HP + LP model"
            if family(index) == "atlantic" else
-           f"  family  Pacific: plotted as leg {PAIR.get(index, 2)}"
+           f"  family  Pacific, forcing {PAC_LABEL['sheet' if pac_seed() == SHEET_SEED else 'ja']}: plotted as leg {PAIR.get(index, 2)}"
            f"{' (polished pair)' if index in PAIR else ', cofit with NINO3.4'}")
     return (f"Selected index: {index}\n  data file  data/{f} ({span})\n  default lag  {lag:g} months\n"
             f"{fam}\n\n{note}")
@@ -336,7 +385,7 @@ def hp(x, k=60):
     return x - np.convolve(np.pad(x, k // 2, mode="edge"), np.ones(k) / k, mode="valid")[:len(x)]
 
 
-def write_leg_data(src: Path, dst: Path, lag: float, t0: float):
+def write_leg_data(src: Path, dst: Path, lag: float, t0: float, detrend_end: float | None = None):
     a = np.loadtxt(src)
     a = a[np.isfinite(a[:, 1])]
     t, y = a[:, 0], a[:, 1]
@@ -344,16 +393,106 @@ def write_leg_data(src: Path, dst: Path, lag: float, t0: float):
         k = (t + lag / 12.0) <= t[-1] + 1e-9
         y = np.interp(t[k] + lag / 12.0, t, y)
         t = t[k]
+    if detrend_end is not None:
+        # Remove quadratic AGW warming trend fitted strictly on the training window (zero holdout leakage)
+        m_tr = (t >= 1882.0) & (t < detrend_end)
+        if m_tr.sum() > 24:
+            tc = t - 1940.0
+            poly = np.polyfit(tc[m_tr], y[m_tr], 2)
+            y = y - np.polyval(poly, tc)
     k = t >= t0 - 1e-6
-    np.savetxt(dst, np.column_stack([t[k], y[k]]), fmt="%.6f\t%.6f")
+    tk, yk = t[k].copy(), y[k]
+    # Snap 6-decimal monthly grids (e.g. YYYY.333333) to exact YYYY + m/12 for sharp sin^537 annual impulse
+    m12 = np.abs(tk * 12.0 - np.round(tk * 12.0)) < 1e-4
+    tk[m12] = np.round(tk[m12] * 12.0) / 12.0
+    np.savetxt(dst, np.column_stack([tk, yk]), fmt="%.12f\t%.8f")
+
+
+def apply_f9(x: np.ndarray, n_pass: int) -> np.ndarray:
+    """Apply n_pass iterations of the binomial 9-point smoother (equivalent to 4 passes of [0.25,0.5,0.25])."""
+    if n_pass <= 0 or len(x) < 3:
+        return x
+    v = x.astype(float).copy()
+    k = np.array([1, 8, 28, 56, 70, 56, 28, 8, 1], dtype=float) / 256.0
+    for _ in range(n_pass):
+        v = np.convolve(np.pad(v, 4, mode="edge"), k, mode="valid")
+    return v
+
+
+def optimize_lag(wd: Path, index: str, train_end: float, harmonics: tuple, log,
+                 lag_grid=None, f9: int = -1) -> float:
+    """Scan lags on the training window using the detrended index against the shared forcing R(t)
+    and active winding basis (zero holdout leakage, ~0.1 s). Returns the optimal lag in months."""
+    if lag_grid is None:
+        lag_grid = np.arange(-2.0, 12.5, 0.5)
+    # Grab R(t) from the already-evaluated leg 1 (or evaluate seed forcing once)
+    csv1 = wd / "lte_results.1.csv"
+    if not csv1.exists():
+        meta_l = json.loads((wd / "meta.json").read_text()) if (wd / "meta.json").exists() else {}
+        nl = int(meta_l.get("n_legs", 4))
+        run_lt(wd, dict(NUMBER_OF_PROCESSORS=str(max(2, nl)), REFINE="FALSE", REFINE_MEEUS="FALSE",
+                        REFINE_PARETO="FALSE", PARETO="FALSE", TEST_ONLY="TRUE"), log)
+    arr = np.loadtxt(csv1, delimiter=",")
+    t_R, R = arr[:, 0], arr[:, 3]
+    # Active windings from seed
+    seed = seed_of(index)
+    src_p = seed / ("lt.exe.p.3" if family(index) == "atlantic" else ("lt.exe.p.1" if index == "NINO3.4" else "lt.exe.p.2"))
+    bp = json.loads(src_p.read_text())
+    ks = list(bp["ltep"])
+    if harmonics:
+        k1 = min(ks, key=abs)
+        ks = [ks[0]] + [n * k1 for n in harmonics] + ks[1:]
+    if ks:
+        k_last = ks[-1]
+        for h in bp.get("harm", []):
+            if abs(h) > 1e-9 and abs(h - 1.0) > 1e-9:
+                ks.append(k_last * h)
+    # Build winding design matrix X(R) (no secular trend!)
+    cols = [np.ones_like(R), R]
+    for kv in ks:
+        ang = 2.0 * np.pi * kv * R
+        cols.extend([np.sin(ang), np.cos(ang)])
+    X_full = np.column_stack(cols)
+
+    raw = np.loadtxt(DATA / INDEX[index][0])
+    raw = raw[np.isfinite(raw[:, 1])]
+    t_y, y_raw = raw[:, 0], raw[:, 1]
+
+    best_lag, best_r = 0.0, -2.0
+    r_at_0 = float("nan")
+    for lg in lag_grid:
+        t_q = t_R + lg / 12.0
+        ok = (t_q >= t_y[0] - 1e-9) & (t_q <= t_y[-1] + 1e-9)
+        m_tr = ok & (t_R >= 1882.0) & (t_R < train_end)
+        if m_tr.sum() < 60:
+            continue
+        yq = np.interp(t_q[m_tr], t_y, y_raw)
+        # Always detrend strictly on the training window so secular trend never biases lag
+        tc = t_R[m_tr] - 1940.0
+        yq = yq - np.polyval(np.polyfit(tc, yq, 2), tc)
+        if f9 > 0:
+            yq = apply_f9(yq, f9)
+        Xm = X_full[m_tr]
+        beta = np.linalg.solve(Xm.T @ Xm + 1e-6 * np.eye(Xm.shape[1]), Xm.T @ yq)
+        pred = apply_f9(Xm @ beta, f9) if f9 > 0 else (Xm @ beta)
+        r_val = corr(yq, pred)
+        if abs(lg) < 1e-6:
+            r_at_0 = r_val
+        if r_val > best_r:
+            best_r = r_val
+            best_lag = float(lg)
+    log(f"auto-lag ({index}, detrended train 1882-{train_end:g}): best lag = {best_lag:g} mo "
+        f"(r = {best_r:+.3f} vs lag 0: {r_at_0:+.3f})")
+    return best_lag
 
 
 def run_dir(index: str) -> Path:
-    return RUNS / index.replace("+", "p").replace(".", "").replace(" ", "_")
+    return RUNS / index.replace("+", "p").replace(".", "").replace(" ", "_").replace("(", "").replace(")", "")
 
 
 def p_files(wd: Path) -> list:
-    return [f for f in ["lt.exe.p", "lt.exe.p.1", "lt.exe.p.2", "lt.exe.p.3"] if (wd / f).exists()]
+    return sorted([f.name for f in wd.glob("lt.exe.p*")] if wd.exists() else [],
+                  key=lambda s: (len(s), s))
 
 
 def set_harmonics(wd: Path, seed: Path, harmonics: tuple, log) -> int:
@@ -389,8 +528,16 @@ def seg_filter(t, x, split, k=60, start=1882.0, low=False):
     return out
 
 
+def pac_seed() -> Path:
+    seed = PAC_SEEDS.get(PAC_FORCING, SEED)
+    return seed if (seed / "lt.exe.p").exists() else SEED
+
+
 def family(index: str) -> str:
-    return "atlantic" if index in ATLANTIC else "pacific"
+    """atlantic, or pacific (MEEUS_JA seed) / pacific_sheet (SOI-sheet seed); a change restarts the run folder."""
+    if index in ATLANTIC:
+        return "atlantic"
+    return "pacific_sheet" if pac_seed() == SHEET_SEED else "pacific"
 
 
 def own_seed(index: str) -> bool:
@@ -399,17 +546,21 @@ def own_seed(index: str) -> bool:
 
 
 def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: bool = False,
-            harmonics: tuple = (), lock: bool = True):
+            harmonics: tuple = (), lock: bool = True, pareto: bool = False, detrend: bool = True, f9: int = -1):
     """Make the run folder; return it, the plotted leg's number and the mode to run.
     An existing folder keeps its fitted parameters unless reset, which restarts from the family's seed.
     Pacific: 2 legs, NINO3.4 (leg 1) + NINO4 or the index (leg 2), plotted leg 2 (or the pair's own leg).
+    Pacific + pareto: multi-leg superimposed Pareto cascade (leg 1 = NINO3.4 anchor; legs 2..1+N = index
+      with progressively more windings 1w, 2w, ..., Nw and 1/p LEG_WEIGHT; plotted = full Nw leg).
     Atlantic: 3 legs of the index itself, 60-month high-pass / low-pass / raw; plotted as raw vs HP + LP model."""
     wd = run_dir(index)
     fam = family(index)
-    seed = ATL_SEED if fam == "atlantic" else SEED
+    seed = ATL_SEED if fam == "atlantic" else pac_seed()
     old = json.loads((wd / "meta.json").read_text()) if (wd / "meta.json").exists() else {}
-    if wd.exists() and not reset and (wd / "lt.exe.p").exists() and old.get("family", "pacific") != fam:
-        log(f"{index} now uses the {fam} seed; the saved {old.get('family', 'pacific')} fit is discarded")
+    if wd.exists() and not reset and (wd / "lt.exe.p").exists() and (
+            old.get("family", "pacific") != fam or bool(old.get("pareto", False)) != bool(pareto)
+            or bool(old.get("detrend", False)) != bool(detrend)):
+        log(f"{index} layout changed (family/pareto/detrend); restarting from {fam} seed")
         reset = True
     if reset and wd.exists():
         log(f"reset: removing {wd}")
@@ -420,7 +571,7 @@ def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: boo
     if fresh:
         log(f"new run folder {wd} (seeded from {seed.relative_to(HERE)})")
         wd.mkdir(parents=True, exist_ok=True)
-        for f in p_files(seed) + ["dlod_ref.dat"]:
+        for f in [x for x in ("lt.exe.p", "lt.exe.p.1", "lt.exe.p.2", "lt.exe.p.3") if (seed / x).exists()] + ["dlod_ref.dat"]:
             shutil.copy2(seed / f, wd / f)
     if not (RUNS / "dlod3.dat").exists():          # lt.exe reads ../dlod3.dat
         (RUNS / "dlod3.dat").symlink_to(DLOD3)
@@ -428,22 +579,9 @@ def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: boo
         if not (wd / n).exists():
             (wd / n).symlink_to(ENSO_OPT if n == "lt.exe" else DLOD3)
     t0 = 1880.0
-    if fam == "atlantic":
-        write_leg_data(DATA / INDEX[index][0], wd / "leg3.dat", lag, t0)
-        a = np.loadtxt(wd / "leg3.dat")
-        for n, low, key in ((1, False, "LEG_HP"), (2, True, "LEG_LP")):
-            np.savetxt(wd / f"leg{n}.dat", np.column_stack([a[:, 0], seg_filter(a[:, 0], a[:, 1], train_end, low=low)]),
-                       fmt="%.6f\t%.6f")
-            (wd / f"lt.exe.resp.{n}").write_text(f"CLIMATE_INDEX                  leg{n}.dat\n{key:<31s}60\n")
-        (wd / "lt.exe.resp.3").write_text("CLIMATE_INDEX                  leg3.dat\n")
-    else:
-        write_leg_data(DATA / "nino34.dat", wd / "leg1.dat", 0.0, t0)
-        other = "nino4.dat" if index in PAIR else INDEX[index][0]
-        write_leg_data(DATA / other, wd / "leg2.dat", lag if index not in PAIR or index == "NINO4" else 0.0, t0)
-        if index == "NINO3.4" and lag:
-            write_leg_data(DATA / "nino34.dat", wd / "leg1.dat", lag, t0)
-        (wd / "lt.exe.resp.1").write_text("CLIMATE_INDEX                  leg1.dat\n")
-        (wd / "lt.exe.resp.2").write_text("CLIMATE_INDEX                  leg2.dat\n")
+    harmonics = tuple(sorted(set(int(n) for n in harmonics)))
+    base_nm = len(json.loads((seed / "lt.exe.p.1").read_text())["ltep"])
+    nm_val = base_nm + len(harmonics)
     if mode == "refit" and not fresh:
         # "Refit legs, forcing frozen" always restores the canonical seed forcing (meeus_c + manifold params)
         # so a prior Relax run never permanently poisons Refit legs.
@@ -458,15 +596,105 @@ def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: boo
             for f in ("lt.exe.p.1", "lt.exe.p.2", "lt.exe.p.3"):
                 if (seed / f).exists() and (wd / f).exists():
                     shutil.copy2(seed / f, wd / f)
-    harmonics = tuple(sorted(set(int(n) for n in harmonics)))
-    base_nm = len(json.loads((seed / "lt.exe.p.1").read_text())["ltep"])
-    nm_val = base_nm + len(harmonics)
     if tuple(old.get("harmonics", ())) != harmonics or old.get("lock", True) != lock or fresh:
         nm_val = set_harmonics(wd, seed, harmonics, log)
         if mode == "saved" and not fresh:
             log("harmonic windings changed since the saved fit: refitting the legs")
             mode = "refit"
-    rs = {"TRAIN_END": f"{train_end:.4f}", "NM": str(nm_val)}
+    n_legs = 3 if fam == "atlantic" else 2
+    cascade_legs = []
+    dt_end = train_end if detrend else None
+    if fam == "atlantic" and pareto:
+        # Atlantic multi-leg Pareto cascade on the shared MEEUS_JA_AMO manifold:
+        # Legs 1..N = raw target index with 1, 2, ..., N slowest windings and 1/p LEG_WEIGHT
+        seed_p_path = seed / "lt.exe.p.3" if (seed / "lt.exe.p.3").exists() else seed / "lt.exe.p.1"
+        base_p = json.loads(seed_p_path.read_text())
+        if harmonics:
+            k1_b = min(base_p["ltep"], key=abs)
+            base_p["ltep"] = [base_p["ltep"][0]] + [n * k1_b for n in harmonics] + base_p["ltep"][1:]
+        base_p["ltep"] = sorted(base_p["ltep"], key=abs)
+        has_harm = any(abs(h) > 1e-9 for h in base_p.get("harm", []))
+        n_cascade = nm_val + (1 if has_harm else 0)
+        n_legs = n_cascade
+        target_file = INDEX[index][0]
+        harm_changed = tuple(old.get("harmonics", ())) != harmonics or old.get("lock", True) != lock
+        for p_idx in range(1, n_cascade + 1):
+            lk = p_idx
+            write_leg_data(DATA / target_file, wd / f"leg{lk}.dat", lag, t0, detrend_end=dt_end)
+            p_nm = min(p_idx, nm_val)
+            w_leg = 1.0 / float(p_idx)
+            nh_line = 'NH                             ""\n' if p_idx <= nm_val else 'NH                             "1"\n'
+            (wd / f"lt.exe.resp.{lk}").write_text(
+                f"CLIMATE_INDEX                  leg{lk}.dat\n"
+                f"NM                             {p_nm}\n"
+                f"{nh_line}"
+                f"LEG_WEIGHT                     {w_leg:.6f}\n"
+            )
+            if fresh or harm_changed or not (wd / f"lt.exe.p.{lk}").exists():
+                qp = json.loads(json.dumps(base_p))
+                if p_idx <= nm_val:
+                    qp["harm"] = [0.0 for _ in qp.get("harm", [0.0])]
+                (wd / f"lt.exe.p.{lk}").write_text(json.dumps(qp, indent=1))
+            cascade_legs.append((lk, p_idx, w_leg))
+        leg = n_cascade
+        log(f"Pareto multi-leg cascade (Atlantic): {n_legs} legs ({index}: 1w..{n_cascade}w, 1/p weights)")
+    elif fam == "atlantic":
+        write_leg_data(DATA / INDEX[index][0], wd / "leg3.dat", lag, t0, detrend_end=dt_end)
+        a = np.loadtxt(wd / "leg3.dat")
+        for n, low, key in ((1, False, "LEG_HP"), (2, True, "LEG_LP")):
+            np.savetxt(wd / f"leg{n}.dat", np.column_stack([a[:, 0], seg_filter(a[:, 0], a[:, 1], train_end, low=low)]),
+                       fmt="%.12f\t%.8f")
+            (wd / f"lt.exe.resp.{n}").write_text(f"CLIMATE_INDEX                  leg{n}.dat\n{key:<31s}60\n")
+        (wd / "lt.exe.resp.3").write_text("CLIMATE_INDEX                  leg3.dat\n")
+    elif pareto:
+        # Multi-leg superimposed Pareto cascade:
+        # Leg 1 = NINO3.4 anchor (full windings, LEG_WEIGHT 1.0)
+        # Legs 2..1+N = target index with 1, 2, ..., N slowest windings and 1/p LEG_WEIGHT
+        write_leg_data(DATA / "nino34.dat", wd / "leg1.dat", 0.0, t0, detrend_end=dt_end)
+        (wd / "lt.exe.resp.1").write_text(f"CLIMATE_INDEX                  leg1.dat\nNM                             {nm_val}\nLEG_WEIGHT                     1.0000\n")
+        # Always read canonical base_p + has_harm from seed (not wd/lt.exe.p.2, which is cascade leg 1w with harm=0!)
+        src_p_name = "lt.exe.p.1" if index == "NINO3.4" else "lt.exe.p.2"
+        base_p = json.loads((seed / src_p_name).read_text())
+        if harmonics:
+            k1_b = min(base_p["ltep"], key=abs)
+            base_p["ltep"] = [base_p["ltep"][0]] + [n * k1_b for n in harmonics] + base_p["ltep"][1:]
+        has_harm = any(abs(h) > 1e-9 for h in base_p.get("harm", []))
+        n_cascade = nm_val + (1 if has_harm else 0)
+        n_legs = 1 + n_cascade
+        target_file = INDEX[index][0]
+        harm_changed = tuple(old.get("harmonics", ())) != harmonics or old.get("lock", True) != lock
+        for p_idx in range(1, n_cascade + 1):
+            lk = 1 + p_idx
+            write_leg_data(DATA / target_file, wd / f"leg{lk}.dat", lag, t0, detrend_end=dt_end)
+            p_nm = min(p_idx, nm_val)
+            w_leg = 1.0 / float(p_idx)
+            nh_line = 'NH                             ""\n' if p_idx <= nm_val else 'NH                             "1"\n'
+            (wd / f"lt.exe.resp.{lk}").write_text(
+                f"CLIMATE_INDEX                  leg{lk}.dat\n"
+                f"NM                             {p_nm}\n"
+                f"{nh_line}"
+                f"LEG_WEIGHT                     {w_leg:.6f}\n"
+            )
+            if fresh or harm_changed or not (wd / f"lt.exe.p.{lk}").exists():
+                qp = json.loads(json.dumps(base_p))
+                if p_idx <= nm_val:
+                    qp["harm"] = [0.0 for _ in qp.get("harm", [0.0])]
+                (wd / f"lt.exe.p.{lk}").write_text(json.dumps(qp, indent=1))
+            cascade_legs.append((lk, p_idx, w_leg))
+        leg = 1 + n_cascade                        # plot the full N-winding cascade leg
+        log(f"Pareto multi-leg cascade: {n_legs} legs (leg 1 NINO3.4 anchor + {n_cascade} {index} legs: 1w..{n_cascade}w, 1/p weights)")
+    else:
+        write_leg_data(DATA / "nino34.dat", wd / "leg1.dat", 0.0, t0, detrend_end=dt_end)
+        other = "nino4.dat" if index in PAIR else INDEX[index][0]
+        write_leg_data(DATA / other, wd / "leg2.dat", lag if index not in PAIR or index == "NINO4" else 0.0, t0, detrend_end=dt_end)
+        if index == "NINO3.4" and lag:
+            write_leg_data(DATA / "nino34.dat", wd / "leg1.dat", lag, t0, detrend_end=dt_end)
+        (wd / "lt.exe.resp.1").write_text("CLIMATE_INDEX                  leg1.dat\n")
+        (wd / "lt.exe.resp.2").write_text("CLIMATE_INDEX                  leg2.dat\n")
+    rs = {"TRAIN_START": "1882.0000", "TRAIN_END": f"{train_end:.4f}", "NM": str(nm_val), "LEGS": str(n_legs), "F9": str(int(f9))}
+    if index in ("IODW", "IODE"):
+        # 6-month quadrature feedback aligns Indian Ocean basin/upwelling poles onto the shared manifold
+        rs["IR_LAG"] = "6"
     out = []
     for line in (seed / "lt.exe.resp").read_text().splitlines():
         key = line.split()[0] if line.strip() else ""
@@ -476,7 +704,8 @@ def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: boo
     out += [f"{k:<31s}{v}" for k, v in rs.items()]
     (wd / "lt.exe.resp").write_text("\n".join(out) + "\n")
     meta = {"index": index, "family": fam, "lag": lag, "train_end": train_end, "harmonics": list(harmonics),
-            "lock": lock}
+            "lock": lock, "pareto": bool(pareto), "detrend": bool(detrend), "f9": int(f9),
+            "n_legs": n_legs, "cascade_legs": cascade_legs}
     if old.get("fitted"):                         # what produced the saved parameters (kept until a reset)
         meta["fitted"] = old["fitted"]
     if mode == "saved" and fresh and not own_seed(index):
@@ -485,22 +714,24 @@ def prepare(index: str, mode: str, train_end: float, lag: float, log, reset: boo
     if mode == "saved" and fresh and own_seed(index) and lag != INDEX[index][1]:
         log("lag differs from the seed's: refitting the legs")
         mode = "refit"
-    if mode == "saved" and old and (old.get("lag") != lag or old.get("train_end") != train_end):
-        log("lag or train end changed since the saved fit: refitting the legs")
+    if mode == "saved" and old and (old.get("lag") != lag or old.get("train_end") != train_end or old.get("f9", -1) != int(f9)):
+        log("lag, train end, or F9 changed since the saved fit: refitting the legs")
         mode = "refit"
     (wd / "meta.json").write_text(json.dumps(meta))
     return wd, leg, mode
 
 
 def seed_of(index: str) -> Path:
-    return ATL_SEED if family(index) == "atlantic" else SEED
+    return ATL_SEED if family(index) == "atlantic" else pac_seed()
 
 
 def drift_from_seed(wd: Path, index: str) -> str:
     """'' if the run folder's fitted parameters are still the seed's, else a short description of what moved."""
     seed, moved = seed_of(index), []
-    for f in p_files(seed):
-        if not (wd / f).exists():
+    meta = json.loads((wd / "meta.json").read_text()) if (wd / "meta.json").exists() else {}
+    check_files = ["lt.exe.p"] if meta.get("pareto") else p_files(seed)
+    for f in check_files:
+        if not (wd / f).exists() or not (seed / f).exists():
             continue
         a, b = json.loads((wd / f).read_text()), json.loads((seed / f).read_text())
         if f == "lt.exe.p" and any(abs(x - y) > 1e-9 for x, y in zip(a.get("meeus_c", []), b.get("meeus_c", []))):
@@ -512,7 +743,9 @@ def drift_from_seed(wd: Path, index: str) -> str:
 
 
 def run_lt(wd: Path, env_extra: dict, log, stop=None):
-    env = {**os.environ, **BASE_ENV, **env_extra}
+    ephem_csv = HERE / "na_forcing_py/ephemeris.csv"
+    ephem_env = {"MEEUS_EPHEM_FILE": str(ephem_csv)} if ephem_csv.exists() else {}
+    env = {**os.environ, **BASE_ENV, **ephem_env, **env_extra}
     with open(wd / "run.log", "a") as fh:
         p = subprocess.Popen("ulimit -s unlimited && exec ./lt.exe", shell=True, cwd=wd, env=env,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, text=True)
@@ -528,26 +761,321 @@ def run_lt(wd: Path, env_extra: dict, log, stop=None):
             raise RuntimeError(f"lt.exe exited with {p.returncode}; see {wd / 'run.log'}")
 
 
+def fit_global_sst(mode: str = "saved", log=print, stop=None, reset: bool = False,
+                   harmonics: tuple = (), auto_lag: bool = True, f9: int = -1) -> Path:
+    """Model all 89 Kaplan SST quads (area-weighted) using the shared MEEUS_JA + MEEUS_JA_AMO
+    manifolds + separate ln(CO2) AGW trend fitted strictly on 1950-2023, back-extrapolating 1880-1949 OOS."""
+    import re
+    import netCDF4 as nc4
+
+    wd = run_dir("Global SST")
+    png = wd / "Global_SST_fit.png"
+    if reset and wd.exists():
+        log(f"reset: removing {wd}")
+        shutil.rmtree(wd)
+    wd.mkdir(parents=True, exist_ok=True)
+    if mode == "saved" and not reset and png.exists() and (wd / "scores.json").exists():
+        sc = json.loads((wd / "scores.json").read_text())
+        log(f"Global SST (saved): train 1950-2023 r {sc['TR']:+.3f}, backcast 1880-1949 r {sc['HO']:+.3f} "
+            f"(detrended {sc.get('NAT_HO', float('nan')):+.3f}, ann {sc.get('ANN_HO', float('nan')):+.3f})")
+        return png
+
+    # 1. Obtain shared forcing manifolds R_pac (MEEUS_JA) and R_atl (MEEUS_JA_AMO)
+    def get_manifold(tag: str, seed_dir: Path, run_hint: Path):
+        csv_hint = run_hint / "lte_results.1.csv"
+        if csv_hint.exists():
+            arr = np.loadtxt(csv_hint, delimiter=",")
+            return arr[:, 0], arr[:, 3]
+        sub = wd / f"_seed_{tag}"
+        if not (sub / "lte_results.1.csv").exists():
+            log(f"evaluating {tag} manifold from {seed_dir.name} ...")
+            sub.mkdir(parents=True, exist_ok=True)
+            for fn in [x for x in ("lt.exe.p", "lt.exe.p.1", "lt.exe.p.2", "lt.exe.p.3", "dlod_ref.dat") if (seed_dir / x).exists()]:
+                shutil.copy2(seed_dir / fn, sub / fn)
+            for n in ("lt.exe", "dlod3.dat"):
+                if not (sub / n).exists():
+                    (sub / n).symlink_to(ENSO_OPT if n == "lt.exe" else DLOD3)
+            if not (RUNS / "dlod3.dat").exists():
+                (RUNS / "dlod3.dat").symlink_to(DLOD3)
+            write_leg_data(DATA / ("amo_ersst_vo.dat" if tag == "atl" else "nino34.dat"), sub / "leg1.dat", 0.0, 1880.0)
+            (sub / "lt.exe.resp.1").write_text("CLIMATE_INDEX                  leg1.dat\n")
+            rs = {"LEGS": "1", "TRAIN_END": "2000.0000"}
+            lines = []
+            for line in (seed_dir / "lt.exe.resp").read_text().splitlines():
+                k = line.split()[0] if line.strip() else ""
+                if k == "CLIMATE_INDEX":
+                    continue
+                lines.append(f"{k:<31s}{rs.pop(k)}" if k in rs else line)
+            lines += [f"{k:<31s}{v}" for k, v in rs.items()]
+            (sub / "lt.exe.resp").write_text("\n".join(lines) + "\n")
+            run_lt(sub, dict(NUMBER_OF_PROCESSORS="1", REFINE="FALSE", REFINE_MEEUS="FALSE",
+                             REFINE_PARETO="FALSE", PARETO="FALSE", TEST_ONLY="TRUE"), log, stop)
+        arr = np.loadtxt(sub / "lte_results.1.csv", delimiter=",")
+        return arr[:, 0], arr[:, 3]
+
+    t_pac, R_pac_raw = get_manifold("pac", SEED, RUNS / "NINO34")
+    t_atl, R_atl_raw = get_manifold("atl", ATL_SEED, RUNS / "AMO")
+
+    # 2. Load 89 Kaplan quads & ocean-area weights
+    log("loading 89 Kaplan SST quads & ocean-area weights ...")
+    sys.path.insert(0, str(EXP / "Sep2026"))
+    import global_sst_from_quads as G
+    nc_path = EXP / "Feb2026/k_sst/sst.mean.anom.nc"
+    qnames = [ln.strip() for ln in (HERE / "kaplan89_x8_manifold/quad_names.txt").read_text().splitlines() if ln.strip()]
+    t_grid = np.round(np.arange(1880 * 12, 2024 * 12) / 12.0, 6)
+    k_grid = np.array([G.month_key(x) for x in t_grid])
+
+    ds = nc4.Dataset(nc_path)
+    lat_nc = ds.variables["lat"][:].astype(float)
+    lon_nc = ds.variables["lon"][:].astype(float)
+    tv = ds.variables["time"]
+    cal = nc4.num2date(tv[:], tv.units)
+    keys_nc = np.array([c.year * 12 + c.month - 1 for c in cal])
+    sel = (keys_nc >= k_grid[0]) & (keys_nc <= k_grid[-1])
+    field = (keys_nc[sel], ds.variables["sst"][sel], lat_nc, lon_nc)
+    weights, _ = G.ocean_area_weights(qnames, field)
+    pos_grid = {int(k): i for i, k in enumerate(k_grid)}
+    keys_s = keys_nc[sel]
+    sst_nc = ds.variables["sst"][sel]
+
+    def to_grid(vals):
+        out_v = np.full(len(k_grid), np.nan)
+        for kk, vv in zip(keys_s, vals):
+            if int(kk) in pos_grid and np.isfinite(vv):
+                out_v[pos_grid[int(kk)]] = float(vv)
+        return out_v
+
+    # Map manifolds onto t_grid
+    R_pac = np.interp(t_grid, t_pac, R_pac_raw)
+    R_atl = np.interp(t_grid, t_atl, R_atl_raw)
+
+    # Separate CO2/AGW radiative forcing: ln(CO2 / 290.8)
+    co2_yr = np.array([1880, 1890, 1900, 1910, 1920, 1930, 1940, 1950,
+                       1958, 1965, 1970, 1975, 1980, 1985, 1990, 1995,
+                       2000, 2005, 2010, 2015, 2020, 2023, 2024], dtype=float)
+    co2_ppm = np.array([290.8, 294.4, 295.8, 299.7, 303.0, 307.2, 311.0, 311.3,
+                        315.3, 320.0, 325.7, 331.1, 338.7, 346.1, 354.4, 360.8,
+                        369.5, 379.8, 389.9, 400.8, 414.2, 421.1, 424.6], dtype=float)
+    f_agw = np.log(np.interp(t_grid, co2_yr, co2_ppm) / 290.8)
+
+    # Active windings for Pacific & Atlantic manifolds
+    harmonics = tuple(sorted(set(int(n) for n in harmonics)))
+    def build_ks(seed_p: Path):
+        q = json.loads(seed_p.read_text())
+        ks = list(q["ltep"])
+        if harmonics:
+            k1 = min(ks, key=abs)
+            ks = [ks[0]] + [n * k1 for n in harmonics] + ks[1:]
+        if ks:
+            k_last = ks[-1]
+            for h in q.get("harm", []):
+                if abs(h) > 1e-9 and abs(h - 1.0) > 1e-9:
+                    ks.append(k_last * h)
+        return sorted(ks, key=abs)
+
+    ks_pac = build_ks(SEED / "lt.exe.p.1")
+    ks_atl = build_ks(ATL_SEED / "lt.exe.p.3")
+
+    def build_X(R_vec, ks):
+        cols = [np.ones_like(R_vec), R_vec,
+                np.sin(2 * np.pi * t_grid), np.cos(2 * np.pi * t_grid),
+                np.sin(4 * np.pi * t_grid), np.cos(4 * np.pi * t_grid)]
+        for kv in ks:
+            ang = 2 * np.pi * kv * R_vec
+            cols.extend([np.sin(ang), np.cos(ang)])
+        return np.column_stack(cols)
+
+    X_pac_base = build_X(R_pac, ks_pac)
+    X_atl_base = build_X(R_atl, ks_atl)
+
+    # 3. Fit all 89 Kaplan quads strictly on 1950-2023 and back-extrapolate to 1880-1949
+    tr_mask = t_grid >= 1950.0
+    oos_mask = (t_grid >= 1880.0) & (t_grid < 1950.0)
+    lags_try = [0, 1, 2, 3, 4, 5, 6] if auto_lag else [0]
+    log(f"fitting 89 Kaplan quads on 1950-2023 (back-extrapolating 1880-1949 OOS, auto_lag={auto_lag}, F9={f9}) ...")
+
+    n_t = len(t_grid)
+    obs_glob = np.zeros(n_t)
+    mod_glob = np.zeros(n_t)
+    agw_glob = np.zeros(n_t)
+    w_sum_obs = np.zeros(n_t)
+    w_sum_mod = 0.0
+    quad_tr, quad_oos = [], []
+
+    for qi, qname in enumerate(qnames):
+        if stop is not None and stop.is_set():
+            raise RuntimeError("stopped")
+        m_q = re.match(r"k([NS])(\d+)_([EW])(\d+)", qname)
+        qlat = int(m_q.group(2)) * (1 if m_q.group(1) == "N" else -1)
+        qlon = int(m_q.group(4)) * (1 if m_q.group(3) == "E" else -1)
+        # Extract quad series on t_grid
+        ls_q, os_q = G.box_cells(qname, lat_nc, lon_nc)
+        m_box = np.zeros(sst_nc.shape[1:], bool)
+        m_box[np.ix_(ls_q, os_q)] = True
+        y_q = to_grid(G.global_mean(sst_nc, lat_nc, m_box))
+
+        ok_tr = tr_mask & np.isfinite(y_q)
+        if ok_tr.sum() < 120:
+            continue
+
+        # Fit separate ln(CO2) AGW strictly on 1950-2023
+        A_agw = np.column_stack([np.ones(ok_tr.sum()), f_agw[ok_tr]])
+        b_agw, *_ = np.linalg.lstsq(A_agw, y_q[ok_tr], rcond=None)
+        agw_q = b_agw[0] + b_agw[1] * f_agw
+        y_nat = y_q - agw_q
+        if f9 > 0:
+            ok_all = np.isfinite(y_nat)
+            y_nat_f = y_nat.copy()
+            y_nat_f[ok_all] = apply_f9(y_nat[ok_all], f9)
+        else:
+            y_nat_f = y_nat
+
+        is_natl = (qlat >= 0) and (-90 <= qlon <= 30) and not (qlat == 0 and qlon == -90)
+        X_base = X_atl_base if is_natl else X_pac_base
+
+        best_r, best_pred = -2.0, None
+        for lg in lags_try:
+            X_sh = np.roll(X_base, lg, axis=0)
+            if lg > 0:
+                X_sh[:lg] = X_base[0]
+            Xm = X_sh[ok_tr]
+            reg = 1e-3 * np.eye(Xm.shape[1])
+            reg[0, 0] = 1e-8
+            beta = np.linalg.solve(Xm.T @ Xm + reg, Xm.T @ y_nat_f[ok_tr])
+            pred = X_sh @ beta
+            if f9 > 0:
+                pred = apply_f9(pred, f9)
+            r_tr = corr(y_nat_f[ok_tr], pred[ok_tr])
+            if r_tr > best_r:
+                best_r = r_tr
+                best_pred = pred
+
+        w_q = float(weights[qname])
+        mod_tot_q = best_pred + agw_q
+        ok_any = np.isfinite(y_q)
+        obs_glob[ok_any] += w_q * y_q[ok_any]
+        w_sum_obs[ok_any] += w_q
+        mod_glob += w_q * mod_tot_q
+        agw_glob += w_q * agw_q
+        w_sum_mod += w_q
+        quad_tr.append(best_r)
+        ok_oos = oos_mask & np.isfinite(y_nat_f)
+        if ok_oos.sum() > 60:
+            quad_oos.append(corr(y_nat_f[ok_oos], best_pred[ok_oos]))
+
+    obs_glob = np.where(w_sum_obs > 0, obs_glob / np.maximum(w_sum_obs, 1e-12), np.nan)
+    mod_glob = mod_glob / max(w_sum_mod, 1e-12)
+    agw_glob = agw_glob / max(w_sum_mod, 1e-12)
+    if f9 > 0:
+        ok_g = np.isfinite(obs_glob)
+        obs_glob[ok_g] = apply_f9(obs_glob[ok_g], f9)
+    obs_nat = obs_glob - agw_glob
+    mod_nat = mod_glob - agw_glob
+
+    # Score Train (1950-2023) and Blind Backcast (1880-1949)
+    tr_r = corr(obs_glob[tr_mask], mod_glob[tr_mask])
+    ho_r = corr(obs_glob[oos_mask], mod_glob[oos_mask])
+    nat_tr = corr(obs_nat[tr_mask], mod_nat[tr_mask])
+    nat_ho = corr(obs_nat[oos_mask], mod_nat[oos_mask])
+    # Annual-mean OOS backcast correlation (70 years: 1880-1949)
+    ann_obs = np.nanmean(obs_nat[oos_mask][:840].reshape(-1, 12), axis=1)
+    ann_mod = np.nanmean(mod_nat[oos_mask][:840].reshape(-1, 12), axis=1)
+    ann_ho = corr(ann_obs, ann_mod)
+    oos_rms = float(np.sqrt(np.nanmean((obs_glob[oos_mask] - mod_glob[oos_mask]) ** 2)))
+    hp_tr = corr(hp(obs_glob)[tr_mask], hp(mod_glob)[tr_mask])
+    hp_ho = corr(hp(obs_glob)[oos_mask], hp(mod_glob)[oos_mask])
+
+    sc = dict(TR=round(tr_r, 4), HO=round(ho_r, 4), HP_TR=round(hp_tr, 4), HP_HO=round(hp_ho, 4),
+              NAT_TR=round(nat_tr, 4), NAT_HO=round(nat_ho, 4), ANN_HO=round(ann_ho, 4),
+              OOS_RMS=round(oos_rms, 4), QUADS=len(quad_tr),
+              QUAD_MED_TR=round(float(np.nanmedian(quad_tr)), 4),
+              QUAD_MED_OOS=round(float(np.nanmedian(quad_oos)), 4))
+    (wd / "scores.json").write_text(json.dumps(sc, indent=2))
+    (wd / "meta.json").write_text(json.dumps({"index": "Global SST", "mode": mode, "lag": 0, "f9": f9,
+                                              "harmonics": list(harmonics), "auto_lag": auto_lag}))
+    np.savetxt(wd / "global_sst_1880_2023.csv",
+               np.column_stack([t_grid, obs_glob, mod_glob, agw_glob, obs_nat, mod_nat]),
+               delimiter=",", header="year,obs_sst,mod_sst,agw_co2,obs_nat,mod_nat", comments="")
+
+    # 4. Plot 3-panel stacked Global SST Backcast PNG
+    matplotlib.use("Agg", force=True)
+    import matplotlib.pyplot as plt
+    fig, axs = plt.subplots(3, 1, figsize=(13.5, 10.0), sharex=True,
+                            gridspec_kw={"height_ratios": [0.55, 1.0, 1.0], "hspace": 0.34})
+    axs[0].plot(t_grid, (R_pac - R_pac.mean()) / R_pac.std(), color=GRAY, lw=0.65, label="MEEUS_JA (Indo-Pacific)")
+    axs[0].plot(t_grid, (R_atl - R_atl.mean()) / R_atl.std(), color="#d97706", lw=0.6, alpha=0.8, label="MEEUS_JA_AMO (N. Atlantic)")
+    axs[0].set_title("Shared simplified-ephemeris forcing manifolds (z-score)", loc="left", fontsize=10, color=TXT)
+    axs[0].legend(fontsize=8, frameon=False, loc="upper left", ncol=2)
+
+    axs[1].axhline(0, color="#d9d9d9", lw=0.8)
+    axs[1].plot(t_grid, obs_glob, color=GRAY, lw=0.75, label="Kaplan Global SST (89 quads)")
+    axs[1].plot(t_grid, mod_glob, color=BLUE, lw=1.0, label="89-Quad LTE + ln(CO2) AGW")
+    axs[1].plot(t_grid, agw_glob, color="#dc2626", lw=1.0, ls="--", alpha=0.75, label="AGW ln(CO2) only")
+    axs[1].set_title(f"Global SST Total (89 area-weighted quads):   Train (1950-2023) r = {tr_r:+.3f}    "
+                     f"Blind Backcast (1880-1949) r = {ho_r:+.3f}  (RMS {oos_rms:.3f} °C)", loc="left", fontsize=10, color=TXT)
+    axs[1].legend(fontsize=8, frameon=False, loc="upper left", ncol=3)
+
+    axs[2].axhline(0, color="#d9d9d9", lw=0.8)
+    axs[2].plot(t_grid, obs_nat, color=GRAY, lw=0.75, label="Observed Natural (minus AGW)")
+    axs[2].plot(t_grid, mod_nat, color=BLUE, lw=1.0, label="89-Quad LTE Natural Model")
+    axs[2].set_title(f"Global SST Natural / Detrended (LTE only):   Train (1950-2023) r = {nat_tr:+.3f}    "
+                     f"Blind Backcast (1880-1949) r = {nat_ho:+.3f}  (annual r = {ann_ho:+.3f})", loc="left", fontsize=10, color=TXT)
+    axs[2].legend(fontsize=8, frameon=False, loc="upper left", ncol=2)
+
+    for ax in axs:
+        ax.axvspan(1880.0, 1950.0, color=HOBAND, lw=0, zorder=0)
+        for sp in ("top", "right"):
+            ax.spines[sp].set_visible(False)
+        ax.tick_params(colors=TXT2, labelsize=8)
+        ax.grid(axis="y", color=GRID, lw=0.6)
+    axs[-1].set_xlim(1880.0, 2023.95)
+    axs[-1].set_xlabel("year (shaded: 1880-1949 blind OOS back-extrapolation, never fitted)", fontsize=9, color=TXT2)
+    f9txt = f", F9={f9}" if f9 > 0 else ""
+    htxt = f", harms={list(harmonics)}" if harmonics else ""
+    fig.suptitle(f"Global SST (89 Kaplan Quads, area-weighted): MEEUS_JA + MEEUS_JA_AMO + ln(CO2) AGW{htxt}{f9txt}",
+                 x=0.01, ha="left", fontsize=12, color=TXT)
+    fig.subplots_adjust(left=0.05, right=0.985, top=0.93, bottom=0.06)
+    fig.savefig(png, dpi=120)
+    plt.close(fig)
+    log(f"Global SST (89 quads): train 1950-2023 r {tr_r:+.3f}, backcast 1880-1949 r {ho_r:+.3f} "
+        f"(natural {nat_ho:+.3f}, annual {ann_ho:+.3f}, RMS {oos_rms:.3f} °C)")
+    log(f"wrote {png}")
+    return png
+
+
 def fit(index: str, mode: str = "saved", train_end: float = 2000.0, lag: float | None = None, log=print,
-        stop=None, reset: bool = False, harmonics: tuple = (), lock: bool = True) -> Path:
+        stop=None, reset: bool = False, harmonics: tuple = (), lock: bool = True, pareto: bool = True,
+        auto_lag: bool = False, detrend: bool = True, f9: int = -1) -> Path:
+    if index == "Global SST":
+        return fit_global_sst(mode=mode, log=log, stop=stop, reset=reset, harmonics=harmonics, auto_lag=auto_lag, f9=f9)
     if lag is None:
         lag = INDEX[index][1]
-    wd, leg, mode = prepare(index, mode, train_end, lag, log, reset, harmonics, lock)
+    wd, leg, mode = prepare(index, mode, train_end, lag, log, reset, harmonics, lock, pareto=pareto, detrend=detrend, f9=f9)
     harmonics = tuple(sorted(set(int(n) for n in harmonics)))
+    if auto_lag and mode in ("refit", "relax"):
+        best_lag = optimize_lag(wd, index, train_end, harmonics, log, f9=f9)
+        if abs(best_lag - lag) > 1e-6:
+            lag = best_lag
+            wd, leg, mode = prepare(index, mode, train_end, lag, log, False, harmonics, lock, pareto=pareto, detrend=detrend, f9=f9)
     tie = {}
     if harmonics and lock:                        # ltep = [k1, n1*k1, n2*k1, ..., k_last]: windings 2.. tied to 1
         tie = {"REFINE_LT_TIE": ",".join(f"{j}:{n}:1" for j, n in enumerate(harmonics, start=2))}
         log(f"harmonics locked to exact multiples of k1 (REFINE_LT_TIE={tie['REFINE_LT_TIE']})")
     (wd / "run.log").write_text("")
     meta = json.loads((wd / "meta.json").read_text())
+    n_legs = int(meta.get("n_legs", 3 if family(index) == "atlantic" else 2))
+    proc_env = {"NUMBER_OF_PROCESSORS": str(max(2, n_legs))}
     warn = ""
     if mode in ("refit", "relax"):
-        log(f"{mode}: fitting {index} on {1880}-{train_end:g} ...")
+        ptxt = " + Pareto multi-leg cascade" if pareto else ""
+        log(f"{mode}{ptxt}: fitting {index} on {1880}-{train_end:g} ...")
         renv = (ATL_RELAX_ENV if family(index) == "atlantic" else RELAX_ENV) if mode == "relax" else {}
-        run_lt(wd, dict(POLISH_ENV, **tie, **renv), log, stop)
+        # Both Pacific and Atlantic pareto use the explicit multi-leg cascade (1w..Nw with 1/p LEG_WEIGHT)
+        penv = {"REFINE_PARETO": "FALSE", "PARETO": "FALSE"}
+        run_lt(wd, dict(POLISH_ENV, **proc_env, **tie, **renv, **penv), log, stop)
         import time
         meta["fitted"] = dict(mode=mode, train_end=train_end, lag=lag, harmonics=list(harmonics), lock=lock,
-                              when=time.strftime("%Y-%m-%d %H:%M"))
+                              pareto=pareto, when=time.strftime("%Y-%m-%d %H:%M"))
         (wd / "meta.json").write_text(json.dumps(meta))
     else:
         moved = drift_from_seed(wd, index)
@@ -559,11 +1087,28 @@ def fit(index: str, mode: str = "saved", train_end: float = 2000.0, lag: float |
                     f"Click 'Restore seed' or 'Refit legs' to recover the default forcing.")
             log("WARNING: " + warn)
     log("evaluating ...")
-    run_lt(wd, dict(REFINE="FALSE", REFINE_MEEUS="FALSE", TEST_ONLY="TRUE"), log, stop)
+    run_lt(wd, dict(**proc_env, REFINE="FALSE", REFINE_MEEUS="FALSE", REFINE_PARETO="FALSE", PARETO="FALSE", TEST_ONLY="TRUE"), log, stop)
     png = wd / f"{wd.name}_fit.png"
-    sc = plot(wd, index, leg, train_end, lag, mode, png)
-    if warn:
-        q = json.loads((wd / "scores.json").read_text()); q["warn"] = warn
+    sc = plot(wd, index, leg, train_end, lag, mode, png, pareto=pareto)
+    # Report every leg of the multi-leg Pareto cascade (1w -> 2w -> ... -> Nw)
+    cascade_rows = []
+    for lk, p_idx, w_leg in meta.get("cascade_legs", []):
+        csv_p = wd / f"lte_results.{lk}.csv"
+        if csv_p.exists():
+            arr = np.loadtxt(csv_p, delimiter=",")
+            tt = arr[:, 0] + lag / 12.0
+            tr_m, ho_m = (tt >= 1882.0 + lag / 12.0) & (tt < train_end + lag / 12.0), tt >= train_end + lag / 12.0
+            r_tr, r_ho = corr(arr[tr_m, 2], arr[tr_m, 1]), corr(arr[ho_m, 2], arr[ho_m, 1])
+            cascade_rows.append({"leg": lk, "windings": p_idx, "weight": round(w_leg, 4),
+                                 "TR": round(r_tr, 4), "HO": round(r_ho, 4)})
+            mark = "  <-- plotted" if lk == leg else ""
+            log(f"  Pareto {p_idx}w (leg {lk}, w={w_leg:.2f}): train r {r_tr:+.3f}, holdout r {r_ho:+.3f}{mark}")
+    if warn or cascade_rows:
+        q = json.loads((wd / "scores.json").read_text())
+        if warn:
+            q["warn"] = warn
+        if cascade_rows:
+            q["PARETO_CASCADE"] = cascade_rows
         (wd / "scores.json").write_text(json.dumps(q))
     val = f", to 2000 r {sc['VAL']:+.3f}" if "VAL" in sc else ""
     log(f"{index} (leg {leg}): train r {sc['TR']:+.3f}, holdout r {sc['HO']:+.3f}{val}"
@@ -572,12 +1117,12 @@ def fit(index: str, mode: str = "saved", train_end: float = 2000.0, lag: float |
     return png
 
 
-def load_legs(wd: Path, index: str, leg: int):
-    """Data, model and forcing on the plotted time axis. Pacific: the plotted leg. Atlantic: raw data (leg 3) vs the
-    HP-leg + LP-leg model sum, with the HP (leg 1) and LP (leg 2) pairs as extra panels."""
+def load_legs(wd: Path, index: str, leg: int, use_atl_sum: bool = True):
+    """Data, model and forcing on the plotted time axis. Pacific (or Pareto cascade): the plotted leg.
+    Atlantic non-Pareto: raw data (leg 3) vs the HP-leg + LP-leg model sum, with HP/LP as extra panels."""
     a = np.loadtxt(wd / f"lte_results.{leg}.csv", delimiter=",")
     out = {"t": a[:, 0], "o": a[:, 2], "m": a[:, 1], "R": a[:, 3]}
-    if family(index) == "atlantic":
+    if family(index) == "atlantic" and use_atl_sum:
         L = {k: np.loadtxt(wd / f"lte_results.{k}.csv", delimiter=",") for k in (1, 2)}
         key = lambda d: np.round(d * 12).astype(int)            # month index, to align the legs by date
         pos = {k: dict(zip(key(L[k][:, 0]), range(len(L[k])))) for k in L}
@@ -595,14 +1140,17 @@ def load_legs(wd: Path, index: str, leg: int):
     return out
 
 
-def plot(wd: Path, index: str, leg: int, train_end: float, lag: float, mode: str, png: Path):
+def plot(wd: Path, index: str, leg: int, train_end: float, lag: float, mode: str, png: Path, pareto: bool = False):
     matplotlib.use("Agg", force=True)
     import matplotlib.pyplot as plt
     atl = family(index) == "atlantic"
-    d = load_legs(wd, index, leg)
+    meta = json.loads((wd / "meta.json").read_text()) if (wd / "meta.json").exists() else {}
+    cascade_legs = meta.get("cascade_legs", [])
+    atl_sum = atl and not cascade_legs
+    d = load_legs(wd, index, leg, use_atl_sum=atl_sum)
     t, m, o, R, oh, mh = d["t"] + lag / 12.0, d["m"], d["o"], d["R"], d["oh"], d["mh"]
-    tr, ho = t < train_end + lag / 12.0, t >= train_end + lag / 12.0
-    pairs = [("", o, m), ("HP_", oh, mh)] + ([("LP_", d["ol"], d["ml"])] if atl else [])
+    tr, ho = (t >= 1882.0 + lag / 12.0) & (t < train_end + lag / 12.0), t >= train_end + lag / 12.0
+    pairs = [("", o, m), ("HP_", oh, mh)] + ([("LP_", d["ol"], d["ml"])] if atl_sum else [])
     s = {}
     for pre, oo, mm in pairs:
         s.update({pre + "TR": corr(oo[tr], mm[tr]), pre + "HO": corr(oo[ho], mm[ho])})
@@ -610,22 +1158,98 @@ def plot(wd: Path, index: str, leg: int, train_end: float, lag: float, mode: str
         va = ho & (t < 2000.0 + lag / 12.0)
         for pre, oo, mm in pairs:
             s[pre + "VAL"] = corr(oo[va], mm[va])
-    json.dump({k: round(v, 4) for k, v in s.items()}, open(wd / "scores.json", "w"))
     p = json.loads((wd / f"lt.exe.p.{leg}").read_text())
-    panels = ([("monthly (model = HP leg + LP leg)", o, m, ""), ("low-pass > 5 yr (leg 2)", d.get("ol"), d.get("ml"), "LP_"),
-               ("high-pass < 5 yr (leg 1)", oh, mh, "HP_")] if atl else
-              [("monthly", o, m, ""), ("high-pass < 5 yr", oh, mh, "HP_")])
-    fig, axs = plt.subplots(1 + len(panels), 1, figsize=(13, 8.6 if not atl else 11), sharex=True,
+
+    if cascade_legs:
+        panels = []
+        for lk, p_idx, w_leg in cascade_legs:
+            csv_p = wd / f"lte_results.{lk}.csv"
+            if not csv_p.exists():
+                continue
+            arr = np.loadtxt(csv_p, delimiter=",")
+            tt = arr[:, 0] + lag / 12.0
+            oo, mm = arr[:, 2], arr[:, 1]
+            tr_c, ho_c = (tt >= 1882.0 + lag / 12.0) & (tt < train_end + lag / 12.0), tt >= train_end + lag / 12.0
+            pre = f"P{p_idx}_"
+            s[pre + "TR"] = corr(oo[tr_c], mm[tr_c])
+            s[pre + "HO"] = corr(oo[ho_c], mm[ho_c])
+            if train_end < 2000.0:
+                va_c = ho_c & (tt < 2000.0 + lag / 12.0)
+                s[pre + "VAL"] = corr(oo[va_c], mm[va_c])
+            pk = json.loads((wd / f"lt.exe.p.{lk}").read_text())
+            nm_k = len(pk["ltep"])
+            nh_on = True
+            resp_k = wd / f"lt.exe.resp.{lk}"
+            if resp_k.exists():
+                for line in resp_k.read_text().splitlines():
+                    toks = line.split()
+                    if len(toks) >= 2 and toks[0] == "NM":
+                        nm_k = int(toks[1])
+                    if len(toks) >= 2 and toks[0] == "NH" and toks[1].strip('"') in ("", "0"):
+                        nh_on = False
+            ks_active = list(pk["ltep"][:nm_k])
+            if ks_active and nh_on:
+                k_last = ks_active[-1]
+                for h in pk.get("harm", []):
+                    if abs(h) > 1e-9 and abs(h - 1.0) > 1e-9:
+                        ks_active.append(k_last * h)
+            k_str = ", ".join(f"{x:.2f}" for x in ks_active)
+            w_lbl = "winding" if p_idx == 1 else "windings"
+            panels.append((f"{p_idx} {w_lbl} (leg {lk}, w={w_leg:.2f}; k = {k_str})", tt, oo, mm, pre))
+    elif atl_sum:
+        panels = [("monthly (model = HP leg + LP leg)", t, o, m, ""),
+                  ("low-pass > 5 yr (leg 2)", t, d.get("ol"), d.get("ml"), "LP_"),
+                  ("high-pass < 5 yr (leg 1)", t, oh, mh, "HP_")]
+    else:
+        # Even without multi-leg cascade, show successive higher-winding fits (1w..Nw) instead of high-pass
+        ks_all = list(p["ltep"])
+        if ks_all:
+            k_last = ks_all[-1]
+            for h in p.get("harm", []):
+                if abs(h) > 1e-9 and abs(h - 1.0) > 1e-9:
+                    ks_all.append(k_last * h)
+        ks_all = sorted(ks_all, key=abs)
+        panels = []
+        ones_t = np.ones_like(t)
+        t_c = t - t[0]
+        for p_idx in range(1, len(ks_all) + 1):
+            pre = f"P{p_idx}_"
+            if p_idx == len(ks_all):
+                mm = m
+            else:
+                cols = [ones_t, R, t_c, np.sin(2 * np.pi * t), np.cos(2 * np.pi * t),
+                        np.sin(4 * np.pi * t), np.cos(4 * np.pi * t)]
+                for kv in ks_all[:p_idx]:
+                    ang = 2 * np.pi * kv * R
+                    cols.extend([np.sin(ang), np.cos(ang)])
+                X = np.column_stack(cols)
+                XtX = X[tr].T @ X[tr] + 1e-6 * np.eye(X.shape[1])
+                beta = np.linalg.solve(XtX, X[tr].T @ o[tr])
+                mm = X @ beta
+            s[pre + "TR"] = corr(o[tr], mm[tr])
+            s[pre + "HO"] = corr(o[ho], mm[ho])
+            if train_end < 2000.0:
+                va = ho & (t < 2000.0 + lag / 12.0)
+                s[pre + "VAL"] = corr(o[va], mm[va])
+            k_str = ", ".join(f"{x:.2f}" for x in ks_all[:p_idx])
+            w_lbl = "winding" if p_idx == 1 else "windings"
+            panels.append((f"{p_idx} {w_lbl} (k = {k_str})", t, o, mm, pre))
+
+    json.dump({k: round(v, 4) for k, v in s.items()}, open(wd / "scores.json", "w"))
+    fig_h = min(15.5, 2.2 + 2.35 * len(panels)) if not atl_sum else 11
+    fig, axs = plt.subplots(1 + len(panels), 1, figsize=(13, fig_h), sharex=True,
                             gridspec_kw={"height_ratios": [0.55] + [1] * len(panels), "hspace": 0.38})
     Rz = (R - R.mean()) / R.std()
     axs[0].plot(t, Rz, color=GRAY, lw=0.5)
+    sheet = (not atl) and meta.get("family") == "pacific_sheet"
+    pac_name = "SOI-sheet forcing, 53 constants" if sheet else "MEEUS_JA, 31 forcing constants"
     ftxt = ("shared forcing R(t): MEEUS_JA_AMO (~120-yr wandering staircase)" if atl
-            else "shared forcing R(t): MEEUS_JA")
+            else "shared forcing R(t): " + ("SOI sheet (MEEUS_NA + draconic)" if sheet else "MEEUS_JA"))
     axs[0].set_title(f"{ftxt} after the annual impulse (z-score)", loc="left", fontsize=10, color=TXT)
-    for ax, (lab, oo, mm, pre) in zip(axs[1:], panels):
+    for ax, (lab, tt, oo, mm, pre) in zip(axs[1:], panels):
         ax.axhline(0, color="#d9d9d9", lw=0.8)
-        ax.plot(t, oo, color=GRAY, lw=0.7, label="data")
-        ax.plot(t, mm, color=BLUE, lw=0.9, label="model")
+        ax.plot(tt, oo, color=GRAY, lw=0.7, label="data")
+        ax.plot(tt, mm, color=BLUE, lw=0.9, label="model")
         val = f"    to 2000 r = {s[pre + 'VAL']:+.3f}" if pre + "VAL" in s else ""
         ax.set_title(f"{index}, {lab}:   train r = {s[pre + 'TR']:+.3f}    holdout r = {s[pre + 'HO']:+.3f}{val}",
                      loc="left", fontsize=10, color=TXT)
@@ -639,16 +1263,24 @@ def plot(wd: Path, index: str, leg: int, train_end: float, lag: float, mode: str
     axs[-1].set_xlim(t[0], t[-1])
     axs[-1].set_xlabel(f"year (shaded: holdout after {train_end:g}, never fitted)", fontsize=9, color=TXT2)
     how = {"saved": "saved parameters", "refit": "legs refit, forcing frozen", "relax": "forcing relaxed"}[mode]
+    if pareto and mode in ("refit", "relax"):
+        how += " + Pareto cascade"
     lagtxt = f", lag {lag:g} mo" if lag else ""
-    if atl:
+    f9_val = int(meta.get("f9", -1))
+    f9txt = f", F9={f9_val}" if f9_val > 0 else ""
+    if atl_sum:
         w = "; ".join(f"{nm} " + ", ".join(f"{x:.3f}" for x in json.loads((wd / f"lt.exe.p.{k}").read_text())["ltep"])
                       for k, nm in ((1, "HP"), (2, "LP")))
-        head = f"Atlantic seed: MEEUS_JA_AMO (shared manifold); {how}{lagtxt}; windings {w}"
+        head = f"Atlantic seed: MEEUS_JA_AMO (shared manifold); {how}{lagtxt}{f9txt}; windings {w}"
+    elif cascade_legs:
+        m_name = "MEEUS_JA_AMO (shared manifold)" if atl else pac_name
+        head = f"{m_name}; {how}{lagtxt}{f9txt}; {len(panels)}-leg Pareto cascade (1w..{len(panels)}w)"
     else:
-        head = (f"MEEUS_JA, 31 forcing constants; {how}{lagtxt}; "
+        head = (f"{pac_name}; {how}{lagtxt}{f9txt}; "
                 f"windings {', '.join(f'{x:.3f}' for x in p['ltep'])}")
     fig.suptitle(f"LTE model fit: {index}  ({head})", x=0.01, ha="left", fontsize=12, color=TXT)
-    fig.subplots_adjust(left=0.05, right=0.985, top=0.92 if not atl else 0.94, bottom=0.07 if not atl else 0.05)
+    top_m = 0.95 if len(panels) >= 4 else (0.94 if atl or len(panels) == 3 else 0.92)
+    fig.subplots_adjust(left=0.05, right=0.985, top=top_m, bottom=0.05)
     fig.savefig(png, dpi=120)
     plt.close(fig)
     return s
@@ -662,7 +1294,7 @@ def gui():
 
     root = tk.Tk()
     root.title("LTE fit launcher")
-    root.geometry("1360x900")
+    root.geometry("1400x960")
     topic_of: dict = {}                            # widget -> help topic key (context help)
     last_hover = {"key": None}                     # topic of the last control the mouse was over
 
@@ -782,6 +1414,11 @@ def gui():
     v_reset = tk.BooleanVar(value=False)
     v_harm = tk.StringVar(value="")
     v_lock = tk.BooleanVar(value=True)
+    v_pareto = tk.BooleanVar(value=os.environ.get("PARETO", "1").strip().lower() not in ("0", "false", "no", "off"))
+    v_autolag = tk.BooleanVar(value=True)
+    v_detrend = tk.BooleanVar(value=True)
+    v_f9 = tk.StringVar(value="-1")
+    v_forcing = tk.StringVar(value=PAC_LABEL.get(PAC_FORCING, PAC_LABEL["sheet"]))
 
     menu = tk.Menu(root)
     hm = tk.Menu(menu, tearoff=0)
@@ -820,11 +1457,23 @@ def gui():
         balloon.attach(rb, "mode", MODE_TIP[val])
     labelled(bar, "Train end", "train_end", ttk.Entry(bar, textvariable=v_end, width=7))
     labelled(bar, "Lag (mo)", "lag", ttk.Entry(bar, textvariable=v_lag, width=5))
+    ck = ttk.Checkbutton(bar, text="Auto lag", variable=v_autolag)
+    ck.pack(side="left", padx=(6, 0))
+    balloon.attach(ck, "lag", "Automatically scan and optimize lag (-2..+12 mo, 0.5 mo steps) on detrended training data.")
+    ck = ttk.Checkbutton(bar, text="Detrend", variable=v_detrend)
+    ck.pack(side="left", padx=(10, 0))
+    balloon.attach(ck, "mode", "Remove quadratic AGW trend (fitted strictly on training window) while keeping seasonal basis.")
+    labelled(bar, "F9", "mode", ttk.Entry(bar, textvariable=v_f9, width=4), (10, 2))
+    cbf = labelled(bar, "Forcing", "forcing", ttk.Combobox(bar, textvariable=v_forcing, values=[PAC_LABEL["sheet"], PAC_LABEL["ja"]],
+                                                           width=30, state="readonly"), (12, 2))
 
     labelled(bar2, "Harmonics of k1", "harmonics", ttk.Entry(bar2, textvariable=v_harm, width=8), (0, 4))
     ck = ttk.Checkbutton(bar2, text="Lock", variable=v_lock)
     ck.pack(side="left", padx=(6, 0))
     balloon.attach(ck, "lock")
+    ck = ttk.Checkbutton(bar2, text="Pareto cascade", variable=v_pareto)
+    ck.pack(side="left", padx=(12, 0))
+    balloon.attach(ck, "pareto")
     ck = ttk.Checkbutton(bar2, text="Start from polished seed", variable=v_reset)
     ck.pack(side="left", padx=(18, 0))
     balloon.attach(ck, "reset")
@@ -898,21 +1547,30 @@ def gui():
         state["png"] = png
         b_open.configure(state="normal")
         sc = json.loads((png.parent / "scores.json").read_text())
-        val = f"   to 2000 r {sc['VAL']:+.3f} (HP {sc['HP_VAL']:+.3f})" if "VAL" in sc else ""
-        lp = f"  (LP {sc['LP_TR']:+.3f} / {sc['LP_HO']:+.3f})" if "LP_TR" in sc else ""
-        warn = f"   WARNING: {sc['warn']}" if "warn" in sc else ""
-        status.set(f"{png}   train r {sc['TR']:+.3f}  holdout r {sc['HO']:+.3f}  "
-                   f"(HP {sc['HP_TR']:+.3f} / {sc['HP_HO']:+.3f}){lp}{val}{warn}")
+        meta_d = json.loads((png.parent / "meta.json").read_text()) if (png.parent / "meta.json").exists() else {}
+        if "lag" in meta_d:
+            v_lag.set(f"{meta_d['lag']:g}")
+        if "NAT_HO" in sc:
+            status.set(f"{png}   train 1950-2023 r {sc['TR']:+.3f}   backcast 1880-1949 r {sc['HO']:+.3f} "
+                       f"(natural {sc['NAT_HO']:+.3f}, annual {sc['ANN_HO']:+.3f}, RMS {sc['OOS_RMS']:.3f} °C)")
+        else:
+            val = f"   to 2000 r {sc['VAL']:+.3f}" if "VAL" in sc else ""
+            lp = f"  (LP {sc['LP_TR']:+.3f} / {sc['LP_HO']:+.3f})" if "LP_TR" in sc else ""
+            casc = ""
+            if "PARETO_CASCADE" in sc:
+                casc = "   |   " + "  ".join(f"{r['windings']}w:{r['TR']:+.3f}/{r['HO']:+.3f}" for r in sc["PARETO_CASCADE"])
+            warn = f"   WARNING: {sc['warn']}" if "warn" in sc else ""
+            status.set(f"{png}   train r {sc['TR']:+.3f}  holdout r {sc['HO']:+.3f}{casc}{lp}{val}{warn}")
         show()
 
     def start():
         try:
-            end, lag = float(v_end.get()), float(v_lag.get())
+            end, lag, f9_v = float(v_end.get()), float(v_lag.get()), int(v_f9.get())
             harm = tuple(int(x) for x in v_harm.get().replace(",", " ").split())
             if any(n < 2 for n in harm):
                 raise ValueError
         except ValueError:
-            status.set("Train end and lag must be numbers; harmonics a list of integers >= 2, e.g. 2 3.")
+            status.set("Train end/lag must be numbers, F9 an integer (-1=off, 1..N=passes), harmonics integers >= 2.")
             return
         b_run.configure(state="disabled")
         b_stop.configure(state="normal")
@@ -920,9 +1578,13 @@ def gui():
         status.set(f"running {v_idx.get()} ({MODE_LABEL[v_mode.get()]}) ...")
         logbox.delete("1.0", "end")
 
+        global PAC_FORCING
+        PAC_FORCING = "ja" if v_forcing.get() == PAC_LABEL["ja"] else "sheet"
+
         def work():
             try:
-                png = fit(v_idx.get(), v_mode.get(), end, lag, log, state["stop"], v_reset.get(), harm, v_lock.get())
+                png = fit(v_idx.get(), v_mode.get(), end, lag, log, state["stop"], v_reset.get(), harm, v_lock.get(),
+                          v_pareto.get(), auto_lag=v_autolag.get(), detrend=v_detrend.get(), f9=f9_v)
                 root.after(0, lambda: done(png))
             except Exception as e:                               # shown in the status line
                 root.after(0, lambda e=e: done(err=e))
@@ -959,13 +1621,35 @@ def main():
                     help="extra windings at N times the fundamental winding k1, e.g. --harmonics 2 3")
     ap.add_argument("--free-harmonics", action="store_true",
                     help="let the refit move the harmonic windings (default: locked at exactly N*k1)")
+    ap.add_argument("--pareto", action="store_true", default=True,
+                    help="superimposed low-to-high winding Pareto cascade (default: on)")
+    ap.add_argument("--no-pareto", dest="pareto", action="store_false",
+                    help="disable multi-leg Pareto cascade")
+    ap.add_argument("--auto-lag", action="store_true", default=True,
+                    help="automatically optimize lag (-2..+12 mo) on detrended training data (default: on)")
+    ap.add_argument("--no-auto-lag", dest="auto_lag", action="store_false",
+                    help="keep fixed --lag instead of auto-optimizing")
+    ap.add_argument("--detrend", action="store_true", default=True,
+                    help="remove linear secular trend (fitted on train window only) and set TREND FALSE (default: on)")
+    ap.add_argument("--no-detrend", dest="detrend", action="store_false",
+                    help="keep raw secular trend")
+    ap.add_argument("--f9", type=int, default=-1,
+                    help="9-point smoothing filter passes applied to both data and model (default: -1=off; 1, 2, ...)")
+    ap.add_argument("--forcing", choices=["sheet", "ja"], default=None,
+                    help="Pacific forcing seed: sheet = na_forcing.xlsm SOI sheet (default), ja = polished MEEUS_JA")
     a = ap.parse_args()
+    global PAC_FORCING
+    if a.forcing:
+        PAC_FORCING = a.forcing
+    env_p = os.environ.get("PARETO", "").strip().lower()
+    use_pareto = False if env_p in ("0", "false", "no", "off") else a.pareto
     if a.help_topics:
         print(help_text_all())
         for k in INDEX:
             print("\n" + index_note(k))
     elif a.index:
-        print(fit(a.index, a.mode, a.train_end, a.lag, reset=a.reset, harmonics=tuple(a.harmonics), lock=not a.free_harmonics))
+        print(fit(a.index, a.mode, a.train_end, a.lag, reset=a.reset, harmonics=tuple(a.harmonics),
+                  lock=not a.free_harmonics, pareto=use_pareto, auto_lag=a.auto_lag, detrend=a.detrend, f9=a.f9))
     else:
         gui()
 

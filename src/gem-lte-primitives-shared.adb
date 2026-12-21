@@ -290,7 +290,7 @@ package body GEM.LTE.Primitives.Shared is
          end if;
          Set_Field (Obj, "harm", Create (Harm_Arr));
 
-         --  meeus_c array (refined Meeus front-end constants, 38 for MEEUS_R3 / 39 for MEEUS_MAIN)
+         --  meeus_c array (refined Meeus front-end constants; count per TIDES mode, see GEM.Zonal.Meeus_Param_Count)
          if Include_LPAP and then GEM.Zonal.Meeus_Param_Count > 0
            and then GEM.Zonal.Meeus_Params_Modified
          then
@@ -302,6 +302,16 @@ package body GEM.LTE.Primitives.Shared is
                   Append (MC_Arr, Create (MC (I)));
                end loop;
                Set_Field (Obj, "meeus_c", Create (MC_Arr));
+               --  Self-description: the TIDES mode and the name of every position (never read back).
+               declare
+                  Names : JSON_Array := Empty_Array;
+               begin
+                  for I in MC'Range loop
+                     Append (Names, Create (GEM.Zonal.Meeus_Param_Name (I - MC'First + 1)));
+                  end loop;
+                  Set_Field (Obj, "meeus_tides", Create (GEM.Zonal.Meeus_Tides_Name));
+                  Set_Field (Obj, "meeus_c_names", Create (Names));
+               end;
             end;
          end if;
          
@@ -873,11 +883,38 @@ package body GEM.LTE.Primitives.Shared is
                   Arr : constant JSON_Array := Get (MC_Val);
                   MC  : GEM.Zonal.LF_Vec (1 .. N_MC) := GEM.Zonal.Get_Meeus_Params;
                begin
+                  if Has_Field (Data, "meeus_tides")
+                    and then Kind (Get (Data, "meeus_tides")) = JSON_String_Type
+                    and then String'(Get (Get (Data, "meeus_tides"))) /= GEM.Zonal.Meeus_Tides_Name
+                  then
+                     Ada.Text_IO.Put_Line
+                       (Ada.Text_IO.Standard_Error,
+                        "WARNING: meeus_c was saved for TIDES=" & String'(Get (Get (Data, "meeus_tides")))
+                        & " but TIDES=" & GEM.Zonal.Meeus_Tides_Name
+                        & (if Length (Arr) = N_MC then " (same length, loaded anyway)" else ""));
+                  end if;
                   if Length (Arr) = N_MC then
                      for I in 1 .. N_MC loop
                         MC (I) := Get_Number (Get (Arr, I));
                      end loop;
                      GEM.Zonal.Set_Meeus_Params (MC);
+                     GEM.Zonal.Note_Meeus_Loaded (MC);
+                  elsif Length (Arr) = 31 and then N_MC = GEM.Zonal.Meeus_JA_N then
+                     --  Legacy 31-constant MEEUS_JA* file (before explicit O:Mt at 32..33):
+                     --  load 1..31 and keep 32..33 at 0.0 for exact backward compatibility.
+                     for I in 1 .. 31 loop
+                        MC (I) := Get_Number (Get (Arr, I));
+                     end loop;
+                     MC (32) := 0.0;
+                     MC (33) := 0.0;
+                     GEM.Zonal.Set_Meeus_Params (MC);
+                     GEM.Zonal.Note_Meeus_Loaded (MC);
+                  else
+                     Ada.Text_IO.Put_Line
+                       (Ada.Text_IO.Standard_Error,
+                        "WARNING: meeus_c has" & Natural'Image (Length (Arr)) & " values but TIDES="
+                        & GEM.Zonal.Meeus_Tides_Name & " needs" & Natural'Image (N_MC)
+                        & "; ignored, using the built-in defaults");
                   end if;
                end;
             end if;
