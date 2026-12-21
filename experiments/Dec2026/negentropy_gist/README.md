@@ -172,6 +172,8 @@ python3 experiments/Dec2026/na_forcing_py/cohcv_pruner.py
 - `mode_a_exploratory_negentropy.png` — Mode A 34-line catalog vs 200-placebo null control (Indo-Pacific & Atlantic)
 - `mode_b_beam_discovery.png` — Mode B from-scratch combinatorial beam search (Astronomical vs matched Placebo beam)
 - `mode_b_ceq_depth5_indopacific.png` — Mode B winner (`CEQ-5cos`, 13 total DOF, zero spreadsheet priors) across 5 Indo-Pacific indices
+- `daily_tidal_forcing_mode_b.png` — Non-impulsed daily tidal forcing $`V(t)`$ of the Mode B winner (66% pure $`(r_0/r)^3`$ + 17% $`0.5\cos(2\delta)`$ + 5 lunar lines)
+- `mode_b_lte_modulation.png` — Composed LTE modulation $`f(U)`$ vs empirical data $`y(U)`$ in forcing-manifold space $`U`$ (1882–2000 train + 2000–2024 blind HO)
 - `cohcv_pruning_log.json` — Full `CohCV` pruning trajectory, Ada polish results, and 4-index cross-validation metrics
 - `cohneg_pruning_log.json` — Full `CohNeg` pruning trajectory
 
@@ -200,3 +202,13 @@ Starting from **0 cosines** on three independent backbones (`mode_b_beam_discove
 ![Mode B From-Scratch Beam Search vs Placebo Null](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/mode_b_beam_discovery.png)
 
 ![Mode B Winner CEQ-5cos 13 DOF across Indo-Pacific](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/mode_b_ceq_depth5_indopacific.png)
+
+#### Physical Plausibility: Non-Impulsed Daily Tidal Forcing & Composed LTE Modulation $`f(U)`$
+
+Remarkably, the non-impulsed daily tidal forcing $`V(t)`$ of the blindly-discovered Mode B winner (`CEQ-5cos`) looks virtually indistinguishable from pure astronomical $`1/R^3`$ lunar tidal forcing: **66.4%** of its daily variance is pure Newtonian $`(r_0/r(t))^3`$ (`Mm`), **16.6%** is pure equatorial-crossing $`0.5\cos(2\delta(t))`$ (automatically generating `Mf` and `Mf' [201]` + the `18.6 yr` lunar standstill envelope), and **23.0%** is the 5 clean lunar lines (`Evective`, `Mqm`, `Mf`, `Drac`, `Mf'+Mm`) with zero broadband clutter:
+
+![Mode B Non-Impulsed Daily Tidal Forcing V(t)](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/daily_tidal_forcing_mode_b.png)
+
+Plotting the composed LTE modulation $`f(U)`$ directly against empirical monthly observations $`y(U)`$ in forcing-manifold space $`U`$ confirms the non-autonomous phase-folding inversion: `2000–2024` blind holdout binned means (red squares) align with the `1882–2000` empirical binned curve (green) and composed LTE transfer curve $`f(U)`$ (blue) across `NINO3.4`, `SOI`, `NINO4`, and `PDO`:
+
+![Mode B Composed LTE Modulation f(U) vs Empirical y(U)](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/mode_b_lte_modulation.png)
