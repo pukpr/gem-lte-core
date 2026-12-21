@@ -176,6 +176,7 @@ python3 experiments/Dec2026/na_forcing_py/cohcv_pruner.py
 - `mode_b_lte_modulation.png` — Composed LTE modulation $`f(U)`$ vs empirical data $`y(U)`$ (unconstrained `k_max=60`)
 - `soi_lowk_harmonic_modulation.png` — Canonical Low-Winding Integral-Harmonic $`f(U)`$ on `SOI_SHEET` (exact `3.1 : 6.2 : 9.3` integer harmonics, `NINO3.4 TR +0.635 / HO +0.542`, `NINO4 +0.613 / +0.594`, `SOI +0.555 / +0.548`, `PDO +0.416 / +0.446`)
 - `soi_negentropy_harmonics_spectrum.png` — Full Phase-Coherent NegEntropy Cross-Spectrum $`\mathrm{Re}(F_1(k) F_2^*(k))`$ (`k = 1..60`) showing the ordered `1x (k≈3.1)`, `2x (k≈6)`, `7x (k≈21–23)`, and `15x (k≈46–48)` harmonic peaks and how `7x + 15x` sharpen the `1x` fundamental (`TR +0.635 -> +0.707`, `HO +0.542 -> +0.604`)
+- `sec64_nino34_and_daily_r3.png` — Section 6.4 companion: `NINO3.4` time-series fit (`TR +0.707 / HO +0.604`) and non-impulsed daily tidal forcing $`O(t)`$ vs pure astronomical $`1/R^3`$ (`|r(TnoNa-Lean)| = 0.861`)
 - `cohcv_pruning_log.json` — Full `CohCV` pruning trajectory, Ada polish results, and 4-index cross-validation metrics
 - `cohneg_pruning_log.json` — Full `CohNeg` pruning trajectory
 
@@ -234,3 +235,7 @@ Unconstrained `k_max=60` allowed high-valued windings (`18–49` folds) without 
 Crucially, inspecting the full split-half phase-coherent cross-spectrum $`\mathrm{Re}(F_1(k) F_2^*(k))`$ out to $`k = 60`$ shows that the higher-order **`7x` (`k ≈ 21–23`)** and **`15x` (`k ≈ 46–48`)** harmonics stand out as sharp, ordered NegEntropy peaks in **both** `SOI_SHEET` and `TnoNa-Lean`. Including these ordered higher harmonics on top of the smooth `1x–3x` fundamental sharpens the El Nino / La Nina extrema without losing phase lock, lifting `NINO3.4` from `TR +0.635 / HO +0.542` to **`TR +0.707 / BLIND HO +0.604`** (zero winding optimization):
 
 ![Full NegEntropy Cross-Spectrum 1x, 2x, 7x & 15x Ordered Harmonics](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/soi_negentropy_harmonics_spectrum.png)
+
+Finally, comparing the resulting `NINO3.4` time-series fit (`1882–2024`, `F9 = -1`, strictly trained on `1882–2000`) directly alongside the **non-impulsed daily tidal forcing $`O(t)`$ vs. pure astronomical $`(r_0/r(t))^3`$ (`1/R^3`)** demonstrates physical plausibility directly: `TnoNa-Lean`'s daily forcing tracks pure Newtonian $`1/R^3`$ cycle-for-cycle at **`|r| = 0.861`**, while `SOI_SHEET` emphasizes the fortnightly equatorial-crossing $`M_f`$ (`13.66 d`) harmonic:
+
+![Section 6.4 NINO3.4 Fit and Non-Impulsed Daily Tidal Forcing vs Pure 1/R^3](https://gist.githubusercontent.com/pukpr/d96d1f7801de3d4d1ce9ddda6ed17aba/raw/sec64_nino34_and_daily_r3.png)
