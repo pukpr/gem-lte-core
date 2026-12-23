@@ -1,0 +1,114 @@
+{
+  "hadslp2r_span": [
+    1850.04,
+    2019.96
+  ],
+  "audit_span": [
+    1883.667,
+    2017.417
+  ],
+  "n_months": 1606,
+  "align_lag_mo": -2,
+  "peak_raw_cc": {
+    "lon_E": 130.0,
+    "cc": 0.5241
+  },
+  "peak_ma5_cc": {
+    "lon_E": 130.0,
+    "cc": 0.5925
+  },
+  "spatial_array_gain": {
+    "darwin_130E": {
+      "raw": 0.5241,
+      "ma5": 0.5925
+    },
+    "tahiti_210E": {
+      "raw": 0.4724,
+      "ma5": 0.5171
+    },
+    "dipole_210_130": {
+      "raw": 0.5749,
+      "ma5": 0.6149
+    },
+    "basin_dipole": {
+      "raw": 0.5674,
+      "ma5": 0.6073
+    },
+    "beamformer_72lon": {
+      "raw": 0.5784,
+      "ma5": 0.6212
+    }
+  },
+  "windings": [
+    {
+      "w": "W1",
+      "k": 0.7129,
+      "rho_sw_global": 0.9909,
+      "rho_sw_indopac": 0.9939,
+      "peak_lon_E": 130.0,
+      "antinode_lon_E": 220.0,
+      "dphase_210E_vs_130E_deg": -173.6,
+      "mean_amp_hpa": 0.2273
+    },
+    {
+      "w": "W2",
+      "k": 10.4096,
+      "rho_sw_global": 0.8907,
+      "rho_sw_indopac": 0.9188,
+      "peak_lon_E": 145.0,
+      "antinode_lon_E": 260.0,
+      "dphase_210E_vs_130E_deg": 153.7,
+      "mean_amp_hpa": 0.0457
+    },
+    {
+      "w": "W3",
+      "k": 4.9822,
+      "rho_sw_global": 0.6256,
+      "rho_sw_indopac": 0.6864,
+      "peak_lon_E": 295.0,
+      "antinode_lon_E": 295.0,
+      "dphase_210E_vs_130E_deg": -98.7,
+      "mean_amp_hpa": 0.0359
+    },
+    {
+      "w": "W4",
+      "k": 21.7279,
+      "rho_sw_global": 0.7313,
+      "rho_sw_indopac": 0.8258,
+      "peak_lon_E": 200.0,
+      "antinode_lon_E": 295.0,
+      "dphase_210E_vs_130E_deg": -68.7,
+      "mean_amp_hpa": 0.0251
+    },
+    {
+      "w": "W5",
+      "k": 1.8669,
+      "rho_sw_global": 0.6844,
+      "rho_sw_indopac": 0.9251,
+      "peak_lon_E": 130.0,
+      "antinode_lon_E": 340.0,
+      "dphase_210E_vs_130E_deg": -169.8,
+      "mean_amp_hpa": 0.0245
+    },
+    {
+      "w": "W6",
+      "k": 21.2711,
+      "rho_sw_global": 0.7574,
+      "rho_sw_indopac": 0.8625,
+      "peak_lon_E": 225.0,
+      "antinode_lon_E": 225.0,
+      "dphase_210E_vs_130E_deg": -113.6,
+      "mean_amp_hpa": 0.0179
+    },
+    {
+      "w": "W7",
+      "k": 45.8339,
+      "rho_sw_global": 0.7029,
+      "rho_sw_indopac": 0.8759,
+      "peak_lon_E": 130.0,
+      "antinode_lon_E": 205.0,
+      "dphase_210E_vs_130E_deg": 145.9,
+      "mean_amp_hpa": 0.0243
+    }
+  ]
+}
