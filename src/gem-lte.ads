@@ -120,7 +120,20 @@ package GEM.LTE is
       --  N2 (245.655, 2 tau - s + p = 2 cpd - 3s + 2h + p)
       (-3, 2, 1, 0, 1.0, 2),
       --  K2 (275.555, 2 tau + 2s = 2 cpd + 2h)
-      (0,  2, 0, 0, 1.0, 2)
+      (0,  2, 0, 0, 1.0, 2),
+      --  Draconic-heavy long-period lines from March 2025 .par manifolds
+      --  Eclipse half-year (2h + 2N, ~173.31 d)
+      (0,  2, 0, 2, 1.0, 0),
+      --  Full-moon perigee / apsidal-annual beat (p - h, ~-411.78 d)
+      (0, -1, 1, 0, 1.0, 0),
+      --  Half full-moon perigee (2p - 2h, ~-205.89 d)
+      (0, -2, 2, 0, 1.0, 0),
+      --  Draconic-perigee monthly sideband (s + p + 2N, ~26.878 d)
+      (1,  0, 1, 2, 1.0, 0),
+      --  Sidereal third-month (3s, ~9.1072 d)
+      (3,  0, 0, 0, 1.0, 0),
+      --  Fortnightly perigee-nodal sideband (2s - p + N, ~13.6912 d)
+      (2,  0, -1, 1, 1.0, 0)
 
       );
 

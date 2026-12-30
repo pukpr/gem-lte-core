@@ -147,6 +147,10 @@ package body GEM.LTE.Primitives.Refine is
    is
       SPY_Int : constant Integer := Integer (SPY);
 
+      Sin_Power : constant Integer := GEM.Getenv ("SINPOW", 0);
+      Symmetric : constant Integer := GEM.Getenv ("SYM", 0);
+      Revert_to_Mean : constant Long_Float := GEM.Getenv ("R2M", 0.0);
+
       function Impulse_Delta (Time : Long_Float) return Long_Float is
          Trunc : constant Integer :=
            Integer ((Time - Long_Float'Floor (Time)) * SPY);
@@ -155,6 +159,19 @@ package body GEM.LTE.Primitives.Refine is
             then Integer (abs B.DelB * SPY) mod SPY_Int
             else Integer (abs B.DelB * SPY));
       begin
+         if Sin_Power = 2 then
+            if Trunc = DPos then
+               if Integer (Time) mod 2 = 0 then
+                  return B.DelA;
+               elsif Symmetric = 0 then
+                  return B.Asym;
+               else
+                  return -B.DelA;
+               end if;
+            else
+               return 0.0;
+            end if;
+         end if;
          if Trunc = DPos then
             return B.DelA;
          elsif Trunc = (DPos + SPY_Int / 2) mod SPY_Int then
@@ -185,20 +202,37 @@ package body GEM.LTE.Primitives.Refine is
       end Impulse_Smear;
 
       Impulse_Sin_Pow : constant Long_Float := GEM.Getenv ("IMPULSE_SIN_POW", 0.0);
+      Impulse_Freq    : constant Long_Float := GEM.Getenv ("IMPULSE_FREQ", 1.0);
+      CW_Gate_Alpha   : constant Long_Float := GEM.Getenv ("CW_GATE_ALPHA", 0.0);
+      CW_Gate_Freq    : constant Long_Float := GEM.Getenv ("CW_GATE_FREQ", 0.84398316);
+      CW_Gate_Phase   : constant Long_Float := GEM.Getenv ("CW_GATE_PHASE", 0.0);
 
-      function Impulse_Base (Time : Long_Float) return Long_Float is
+      function Impulse_Eval (T_Eval : Long_Float) return Long_Float is
          S : Long_Float;
       begin
          if Impulse_Sin_Pow > 0.0 then
-            S := abs Sin (Ada.Numerics.Pi * (Time - B.DelB));
+            S := abs Sin (Ada.Numerics.Pi * (T_Eval - B.DelB));
             if S <= 1.0E-12 then
                return 0.0;
             end if;
             return B.Asym * (S ** Impulse_Sin_Pow);
          elsif Impulse_Only then
-            return Impulse_Delta (Time);
+            return Impulse_Delta (T_Eval);
          else
-            return Impulse_Smear (Time);
+            return Impulse_Smear (T_Eval);
+         end if;
+      end Impulse_Eval;
+
+      function Impulse_Base (Time : Long_Float) return Long_Float is
+         T_Shifted : constant Long_Float :=
+           (if Impulse_Freq = 1.0 then Time else 1950.0 + Impulse_Freq * (Time - 1950.0));
+         Base : constant Long_Float := Impulse_Eval (T_Shifted);
+      begin
+         if CW_Gate_Alpha = 0.0 then
+            return Base;
+         else
+            return (1.0 - CW_Gate_Alpha) * Base
+              + CW_Gate_Alpha * Impulse_Eval (CW_Gate_Freq * (Time - CW_Gate_Phase));
          end if;
       end Impulse_Base;
 
@@ -303,7 +337,8 @@ package body GEM.LTE.Primitives.Refine is
                                then B.bg else 0.0));
                Ext_F : constant Data_Pairs :=
                  IIR (Raw => Shape (Imp), lagA => Der, lagC => Lag_C,
-                      iA => Init_Val, Start => IDate - 0.1 / SPY);
+                      iA => Init_Val, Start => IDate - 0.1 / SPY,
+                      lagB => Revert_to_Mean * B.mA, iC => B.ImpC);
             begin
                for I in Template'Range loop
                   Out_F (I - Template'First + 1) := Ext_F (I).Value;
@@ -331,7 +366,8 @@ package body GEM.LTE.Primitives.Refine is
                                then B.bg else 0.0));
                F_Res : constant Data_Pairs :=
                  IIR (Raw => Shape (Imp), lagA => Der, lagC => Lag_C,
-                      iA => Init_Val, Start => IDate);
+                      iA => Init_Val, Start => IDate,
+                      lagB => Revert_to_Mean * B.mA, iC => B.ImpC);
             begin
                for I in Template'Range loop
                   Out_F (I - Template'First + 1) := F_Res (I).Value;

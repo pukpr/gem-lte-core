@@ -543,10 +543,14 @@ package body GEM.LTE.Primitives is
    function IIR
      (Raw : in Data_Pairs; lagA, lagC : in Long_Float;
       iA : in Long_Float := 0.0;
-      Start : in Long_Float := Long_Float'First)
+      Start : in Long_Float := Long_Float'First;
+      lagB : in Long_Float := 0.0;
+      iC : in Long_Float := 0.0)
       return Data_Pairs
    is
       Use_AR2 : constant Boolean := GEM.Getenv ("IIR_AR2", False);
+      IIR_Mod : constant Boolean := GEM.Getenv ("IIR_MOD", False);
+      Use_R2M : constant Boolean := (lagB /= 0.0) or else IIR_Mod;
       Fir1 : constant Long_Float := GEM.Getenv ("INPUT_FIR1", 0.0);
       Fir2 : constant Long_Float := GEM.Getenv ("INPUT_FIR2", 0.0);
       Use_Fir : constant Boolean := (Fir1 /= 0.0 or else Fir2 /= 0.0);
@@ -555,8 +559,45 @@ package body GEM.LTE.Primitives is
       Ramp : Long_Float;
       Mem : Long_Float;
       Q_Val : Long_Float;
+      Pi : constant Long_Float := Ada.Numerics.Pi;
+      use Ada.Numerics.Long_Elementary_Functions;
 
    begin
+      for I in Raw'Range loop
+         Start_Index := I;
+         exit when Raw (I).Date > Start;
+      end loop;
+
+      --  March 2025 GEM_LTE_6yr.ads 2nd-order IIR (R2M /= 0 or IIR_MOD = TRUE):
+      --  unclamped lagA (= 1 - mA), lagB (= R2M * mA), Raw(I-1), and optional
+      --  annual cosine modulation (1 - cos(2*pi*t + iC)) on the lagC friction.
+      if Use_R2M then
+         if Start_Index + 1 <= Raw'Last then
+            Res (Start_Index + 1).Value := 0.0;
+         end if;
+         if Start_Index + 2 <= Raw'Last then
+            Res (Start_Index + 2).Value := 0.0;
+         end if;
+         if Start_Index + 3 <= Raw'Last then
+            Res (Start_Index + 3).Value := iA;
+         end if;
+         for I in Start_Index + 4 .. Raw'Last loop
+            if IIR_Mod then
+               Ramp :=
+                 Long_Float'Copy_Sign (lagC, Res (I - 1).Value)
+                 * (1.0 - Cos (2.0 * Pi * Raw (I).Date + iC));
+            else
+               Ramp := Long_Float'Copy_Sign (lagC, Res (I - 1).Value);
+            end if;
+            Res (I).Value :=
+              Raw (I - 1).Value
+              + lagA * Res (I - 1).Value
+              + lagB * Res (I - 2).Value
+              - Ramp;
+         end loop;
+         return Res;
+      end if;
+
       if lagA > 1.0 then
          Mem := 1.0;
       elsif lagA < 0.0 then
@@ -564,10 +605,6 @@ package body GEM.LTE.Primitives is
       else
          Mem := lagA;
       end if;
-      for I in Raw'Range loop
-         Start_Index := I;
-         exit when Raw (I).Date > Start;
-      end loop;
 
       -- The first few values are sensitive to prior information so can adjust
       -- these for better fits in the early part of the time series.
@@ -763,18 +800,20 @@ package body GEM.LTE.Primitives is
                   if Aliased_Period then
                      Freq := Long_Float'Remainder (Freq, One);
                   end if;
-                  if Cos_Phase then
-                     TF1 :=
-                       TF1 +
-                       L.Amplitude * (Cos (2.0 * Pi * Freq * Time + L.Phase)) - 
-                         Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Sin (2.0 * Pi * Freq * Time + L.Phase))
-                         + Lod_F (Freq) * L.Amplitude * Sin (2.0 * Pi * Freq * Time + L.Phase);
-                  else
-                     TF1 :=
-                       TF1 +
-                       L.Amplitude * (Sin (2.0 * Pi * Freq * Time + L.Phase)) + 
-                         Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Cos (2.0 * Pi * Freq * Time + L.Phase))
-                         - Lod_F (Freq) * L.Amplitude * Cos (2.0 * Pi * Freq * Time + L.Phase);
+                  if L.Amplitude /= 0.0 then
+                     if Cos_Phase then
+                        TF1 :=
+                          TF1 +
+                          L.Amplitude * (Cos (2.0 * Pi * Freq * Time + L.Phase)) -
+                            Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Sin (2.0 * Pi * Freq * Time + L.Phase))
+                            + Lod_F (Freq) * L.Amplitude * Sin (2.0 * Pi * Freq * Time + L.Phase);
+                     else
+                        TF1 :=
+                          TF1 +
+                          L.Amplitude * (Sin (2.0 * Pi * Freq * Time + L.Phase)) +
+                            Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Cos (2.0 * Pi * Freq * Time + L.Phase))
+                            - Lod_F (Freq) * L.Amplitude * Cos (2.0 * Pi * Freq * Time + L.Phase);
+                     end if;
                   end if;
                end;
             end loop;
@@ -787,18 +826,20 @@ package body GEM.LTE.Primitives is
                   if Aliased_Period then
                      Freq := Long_Float'Remainder (Freq, One);
                   end if;
-                  if Cos_Phase then
-                     TF2 :=
-                       TF2 +
-                       L.Amplitude * (Cos (2.0 * Pi * Freq * Time + L.Phase)) - 
-                         Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Sin (2.0 * Pi * Freq * Time + L.Phase))
-                         + Lod_F (Freq) * L.Amplitude * Sin (2.0 * Pi * Freq * Time + L.Phase);
-                  else
-                     TF2 :=
-                       TF2 +
-                       L.Amplitude * (Sin (2.0 * Pi * Freq * Time + L.Phase)) +
-                         Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Cos (2.0 * Pi * Freq * Time + L.Phase))
-                         - Lod_F (Freq) * L.Amplitude * Cos (2.0 * Pi * Freq * Time + L.Phase);
+                  if L.Amplitude /= 0.0 then
+                     if Cos_Phase then
+                        TF2 :=
+                          TF2 +
+                          L.Amplitude * (Cos (2.0 * Pi * Freq * Time + L.Phase)) -
+                            Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Sin (2.0 * Pi * Freq * Time + L.Phase))
+                            + Lod_F (Freq) * L.Amplitude * Sin (2.0 * Pi * Freq * Time + L.Phase);
+                     else
+                        TF2 :=
+                          TF2 +
+                          L.Amplitude * (Sin (2.0 * Pi * Freq * Time + L.Phase)) +
+                            Integ * Freq * (if Tide_Legacy then 1.0 else L.Amplitude) * (Cos (2.0 * Pi * Freq * Time + L.Phase))
+                            - Lod_F (Freq) * L.Amplitude * Cos (2.0 * Pi * Freq * Time + L.Phase);
+                     end if;
                   end if;
                end;
             end loop;
@@ -1164,6 +1205,11 @@ package body GEM.LTE.Primitives is
            Tide_Sum_Custom
              (Template, Constituents, Periods, 0.0, Scaling, Cos_Phase and Tide_Legacy,
               Year_Len, Integ);
+      elsif GEM.Getenv ("TIDE_COS", False) then
+         Res :=
+           Tide_Sum_Diff
+             (Template, Constituents, Periods, 0.0, Scaling, True,
+              Year_Len, 0.0, Lod);
       else
          Res :=
            Tide_Sum_Diff

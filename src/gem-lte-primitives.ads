@@ -29,9 +29,11 @@ package GEM.LTE.Primitives is
 
    -- Infinite Impulse Response -- integrator
    function IIR
-     (Raw : in Data_Pairs; lagA,  lagC : in Long_Float; -- lagB,
-      iA : in Long_Float := 0.0; -- , iB, iC
-      Start : in Long_Float := Long_Float'First) -- ; mA, mB : in Long_Float := 0.0)
+     (Raw : in Data_Pairs; lagA, lagC : in Long_Float;
+      iA : in Long_Float := 0.0;
+      Start : in Long_Float := Long_Float'First;
+      lagB : in Long_Float := 0.0;
+      iC : in Long_Float := 0.0)
       return Data_Pairs;
 
    --  Prepends synthetic (date-only, Value=0.0) rows before D'First, from

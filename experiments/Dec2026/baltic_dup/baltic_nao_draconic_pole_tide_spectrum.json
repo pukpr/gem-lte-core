@@ -1,0 +1,23 @@
+{
+  "stockholm_tr_cc": 0.7284,
+  "stockholm_ho_1960_70_cc": 0.1964,
+  "nao_on_baltic_manifold": {
+    "post_bessel_tr_pre2000": 0.5976,
+    "post_bessel_ho_2000_23": 0.2947,
+    "pre_bessel_tr_pre2000": 0.4764,
+    "pre_bessel_ho_2000_23": -0.0561,
+    "post_bessel_ho_1960_70": 0.2018,
+    "pre_bessel_ho_1960_70": -0.2202
+  },
+  "draconic_lines_cpy": {
+    "Mn 18.6y": 0.05376,
+    "D2' 6.40y": 0.15602,
+    "D3 3.77y": 0.26597,
+    "D1 2.37y": 0.42199,
+    "D1' 1.73y": 0.57801,
+    "D4 1.46y": 0.68797,
+    "P14/D2 432.9d": 0.84398,
+    "Sa 1.00y": 1.0,
+    "Ssa 0.50y": 2.0
+  }
+}

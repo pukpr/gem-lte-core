@@ -1,0 +1,179 @@
+{
+  "f_CW_cpy": 0.843983,
+  "T_CW_yr": 1.184858,
+  "T_CW_days": 432.76,
+  "splits": {
+    "HO_2000_2025": {
+      "Annual_1.000_NoBessel": {
+        "f_imp": 1.0,
+        "params": {
+          "t_phi": 5.9361,
+          "p_pow": 9.24,
+          "bg": 0.227,
+          "ma": 0.0116,
+          "mp": 0.0106,
+          "besk": 0.0,
+          "a1": 0.0,
+          "b1": 0.0
+        },
+        "baltic3_tr": 0.3252,
+        "baltic3_ho": -0.0796,
+        "stockholm_tr": 0.3326,
+        "stockholm_ho": -0.1083,
+        "nao_tr": 0.3076,
+        "nao_ho": 0.0668,
+        "model_coh_at_0.844": 0.2234,
+        "model_coh_at_1.000": 0.3483
+      },
+      "Chandler_0.844_NoBessel": {
+        "f_imp": 0.84398,
+        "params": {
+          "t_phi": -0.3621,
+          "p_pow": 80.0,
+          "bg": 1.15,
+          "ma": 0.0159,
+          "mp": 0.0149,
+          "besk": 0.0,
+          "a1": 0.0,
+          "b1": 0.0
+        },
+        "baltic3_tr": 0.3386,
+        "baltic3_ho": -0.1722,
+        "stockholm_tr": 0.3468,
+        "stockholm_ho": -0.0885,
+        "nao_tr": 0.3495,
+        "nao_ho": -0.1264,
+        "model_coh_at_0.844": 0.2872,
+        "model_coh_at_1.000": 0.3196
+      },
+      "Annual_1.000_WithBessel": {
+        "f_imp": 1.0,
+        "params": {
+          "t_phi": 2.3618,
+          "p_pow": 80.0,
+          "bg": -0.067,
+          "ma": 0.0164,
+          "mp": 0.0,
+          "besk": 0.21,
+          "a1": 0.037,
+          "b1": 0.299
+        },
+        "baltic3_tr": 0.3759,
+        "baltic3_ho": -0.1196,
+        "stockholm_tr": 0.373,
+        "stockholm_ho": -0.1362,
+        "nao_tr": 0.2535,
+        "nao_ho": -0.1379,
+        "model_coh_at_0.844": 0.28,
+        "model_coh_at_1.000": 0.7541
+      },
+      "Chandler_0.844_WithBessel": {
+        "f_imp": 0.84398,
+        "params": {
+          "t_phi": 0.7959,
+          "p_pow": 13.98,
+          "bg": 2.0,
+          "ma": 0.0121,
+          "mp": 0.0,
+          "besk": 1.5,
+          "a1": 0.092,
+          "b1": 0.169
+        },
+        "baltic3_tr": 0.2952,
+        "baltic3_ho": 0.1578,
+        "stockholm_tr": 0.2839,
+        "stockholm_ho": 0.1238,
+        "nao_tr": 0.2058,
+        "nao_ho": -0.0257,
+        "model_coh_at_0.844": 0.4167,
+        "model_coh_at_1.000": 0.243
+      }
+    },
+    "HO_1960_1970": {
+      "Annual_1.000_NoBessel": {
+        "f_imp": 1.0,
+        "params": {
+          "t_phi": 3.1714,
+          "p_pow": 11.43,
+          "bg": -0.566,
+          "ma": 0.003,
+          "mp": 0.002,
+          "besk": 0.0,
+          "a1": 0.0,
+          "b1": 0.0
+        },
+        "baltic3_tr": 0.3541,
+        "baltic3_ho": 0.0754,
+        "stockholm_tr": 0.3731,
+        "stockholm_ho": 0.1777,
+        "nao_tr": 0.331,
+        "nao_ho": -0.2331,
+        "model_coh_at_0.844": 0.0771,
+        "model_coh_at_1.000": 0.4869
+      },
+      "Chandler_0.844_NoBessel": {
+        "f_imp": 0.84398,
+        "params": {
+          "t_phi": 0.7324,
+          "p_pow": 8.38,
+          "bg": 1.052,
+          "ma": 0.0129,
+          "mp": -0.0,
+          "besk": 0.0,
+          "a1": 0.0,
+          "b1": 0.0
+        },
+        "baltic3_tr": 0.2899,
+        "baltic3_ho": -0.1098,
+        "stockholm_tr": 0.2505,
+        "stockholm_ho": -0.0766,
+        "nao_tr": 0.2698,
+        "nao_ho": -0.1925,
+        "model_coh_at_0.844": 0.3029,
+        "model_coh_at_1.000": 0.1595
+      },
+      "Annual_1.000_WithBessel": {
+        "f_imp": 1.0,
+        "params": {
+          "t_phi": 1.9876,
+          "p_pow": 37.96,
+          "bg": 0.321,
+          "ma": 0.0517,
+          "mp": 0.0,
+          "besk": 0.357,
+          "a1": 0.187,
+          "b1": 0.5
+        },
+        "baltic3_tr": 0.2835,
+        "baltic3_ho": -0.1486,
+        "stockholm_tr": 0.2544,
+        "stockholm_ho": -0.1756,
+        "nao_tr": 0.242,
+        "nao_ho": -0.3084,
+        "model_coh_at_0.844": 0.1404,
+        "model_coh_at_1.000": 0.2278
+      },
+      "Chandler_0.844_WithBessel": {
+        "f_imp": 0.84398,
+        "params": {
+          "t_phi": 0.8177,
+          "p_pow": 10.92,
+          "bg": 0.977,
+          "ma": 0.0141,
+          "mp": 0.0,
+          "besk": 0.324,
+          "a1": -0.151,
+          "b1": 0.055
+        },
+        "baltic3_tr": 0.3148,
+        "baltic3_ho": -0.2402,
+        "stockholm_tr": 0.2806,
+        "stockholm_ho": -0.2382,
+        "nao_tr": 0.247,
+        "nao_ho": 0.1193,
+        "model_coh_at_0.844": 0.3764,
+        "model_coh_at_1.000": 0.1332
+      }
+    }
+  }
+}

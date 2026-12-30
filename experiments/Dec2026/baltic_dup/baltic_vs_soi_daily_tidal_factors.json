@@ -1,0 +1,92 @@
+{
+  "n_days": 20829,
+  "span_years": [
+    1962.0055,
+    2019.0305
+  ],
+  "cc_daily_baltic_vs_soi": -0.0387,
+  "cc_baltic_vs_dlod": 0.95265,
+  "cc_soi_vs_dlod": -0.04379,
+  "baltic_z_stats": {
+    "min": -2.864,
+    "max": 2.75,
+    "skewness": -0.0244,
+    "excess_kurtosis": -0.6055,
+    "p05_p95": [
+      -1.616,
+      1.638
+    ]
+  },
+  "soi_z_stats": {
+    "min": -2.839,
+    "max": 2.154,
+    "skewness": -0.2221,
+    "excess_kurtosis": -0.8297,
+    "p05_p95": [
+      -1.688,
+      1.487
+    ]
+  },
+  "constituent_z_amplitudes": [
+    {
+      "name": "Mf (13.661 d)",
+      "baltic_z_amp": 1.1603,
+      "soi_z_amp": 1.2201
+    },
+    {
+      "name": "Tropical (27.322 d)",
+      "baltic_z_amp": 0.0393,
+      "soi_z_amp": 0.1304
+    },
+    {
+      "name": "Draconic (27.212 d)",
+      "baltic_z_amp": 0.0373,
+      "soi_z_amp": 0.0343
+    },
+    {
+      "name": "Mm (27.555 d)",
+      "baltic_z_amp": 0.2734,
+      "soi_z_amp": 0.4089
+    },
+    {
+      "name": "Mf' (13.633 d)",
+      "baltic_z_amp": 0.4598,
+      "soi_z_amp": 0.3222
+    },
+    {
+      "name": "Mf+2N (13.606 d)",
+      "baltic_z_amp": 0.0026,
+      "soi_z_amp": 0.0317
+    },
+    {
+      "name": "Evective (27.093 d)",
+      "baltic_z_amp": 0.0282,
+      "soi_z_amp": 0.2662
+    },
+    {
+      "name": "Mn Nodal (18.60 yr)",
+      "baltic_z_amp": 0.0034,
+      "soi_z_amp": 0.0607
+    },
+    {
+      "name": "2N Nodal (9.30 yr)",
+      "baltic_z_amp": 0.0384,
+      "soi_z_amp": 0.1231
+    },
+    {
+      "name": "2p Perigee (4.42 yr)",
+      "baltic_z_amp": 0.0668,
+      "soi_z_amp": 0.0766
+    },
+    {
+      "name": "Mt (9.133 d)",
+      "baltic_z_amp": 0.4071,
+      "soi_z_amp": 0.0336
+    },
+    {
+      "name": "Evection (31.812 d)",
+      "baltic_z_amp": 0.0485,
+      "soi_z_amp": 0.0386
+    }
+  ]
+}
