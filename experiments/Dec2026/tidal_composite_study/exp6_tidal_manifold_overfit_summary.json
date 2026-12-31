@@ -1,0 +1,193 @@
+{
+  "experiments": [
+    {
+      "name": "T0. Frozen Exact Ada Baseline",
+      "dof": 0,
+      "1leg": {
+        "soi_tr": 0.7694,
+        "soi_cv40": 0.6529,
+        "gap": 0.1166,
+        "pentad_tr": 0.5931,
+        "pentad_oos": 0.1855,
+        "nino34_cv40": 0.5524,
+        "r_R": 1.0,
+        "rms_dR": 0.0
+      },
+      "2leg": {
+        "soi_tr": 0.7647,
+        "soi_cv40": 0.6622,
+        "gap": 0.1026,
+        "pentad_tr": 0.6088,
+        "pentad_oos": 0.1975,
+        "nino34_cv40": 0.5524,
+        "r_R": 1.0,
+        "rms_dR": 0.0
+      },
+      "accept_1leg": 0,
+      "accept_2leg": 0,
+      "elapsed_s": 0.0
+    },
+    {
+      "name": "T1. Manifold-Shaping Only (6 DOF)",
+      "dof": 6,
+      "1leg": {
+        "soi_tr": 0.7695,
+        "soi_cv40": 0.6527,
+        "gap": 0.1168,
+        "pentad_tr": 0.5928,
+        "pentad_oos": 0.1852,
+        "nino34_cv40": 0.5525,
+        "r_R": 1.0,
+        "rms_dR": 0.0001
+      },
+      "2leg": {
+        "soi_tr": 0.7605,
+        "soi_cv40": 0.6579,
+        "gap": 0.1026,
+        "pentad_tr": 0.6195,
+        "pentad_oos": 0.2137,
+        "nino34_cv40": 0.549,
+        "r_R": 1.0,
+        "rms_dR": 0.0022
+      },
+      "accept_1leg": 18,
+      "accept_2leg": 27,
+      "elapsed_s": 6.4
+    },
+    {
+      "name": "T2. Pruned Top-6 Sins + Shaping (39 DOF)",
+      "dof": 39,
+      "1leg": {
+        "soi_tr": 0.7088,
+        "soi_cv40": 0.3814,
+        "gap": 0.3273,
+        "pentad_tr": 0.5283,
+        "pentad_oos": 0.223,
+        "nino34_cv40": 0.4503,
+        "r_R": 0.99963,
+        "rms_dR": 0.03
+      },
+      "2leg": {
+        "soi_tr": 0.6805,
+        "soi_cv40": 0.4263,
+        "gap": 0.2542,
+        "pentad_tr": 0.6028,
+        "pentad_oos": 0.1772,
+        "nino34_cv40": 0.4822,
+        "r_R": 0.99966,
+        "rms_dR": 0.0282
+      },
+      "accept_1leg": 143,
+      "accept_2leg": 140,
+      "elapsed_s": 9.0
+    },
+    {
+      "name": "T3. Full 53p MEEUS_NA + Shaping (59 DOF)",
+      "dof": 59,
+      "1leg": {
+        "soi_tr": 0.7701,
+        "soi_cv40": 0.6457,
+        "gap": 0.1243,
+        "pentad_tr": 0.5908,
+        "pentad_oos": 0.1851,
+        "nino34_cv40": 0.547,
+        "r_R": 1.0,
+        "rms_dR": 0.0008
+      },
+      "2leg": {
+        "soi_tr": 0.7615,
+        "soi_cv40": 0.6548,
+        "gap": 0.1067,
+        "pentad_tr": 0.6264,
+        "pentad_oos": 0.2097,
+        "nino34_cv40": 0.5581,
+        "r_R": 1.0,
+        "rms_dR": 0.0024
+      },
+      "accept_1leg": 82,
+      "accept_2leg": 134,
+      "elapsed_s": 10.2
+    },
+    {
+      "name": "T4. Bloated +28 Bogus Sins + Shaping (115 DOF)",
+      "dof": 115,
+      "1leg": {
+        "soi_tr": 0.7749,
+        "soi_cv40": 0.6464,
+        "gap": 0.1285,
+        "pentad_tr": 0.593,
+        "pentad_oos": 0.1773,
+        "nino34_cv40": 0.5504,
+        "r_R": 1.0,
+        "rms_dR": 0.0028
+      },
+      "2leg": {
+        "soi_tr": 0.763,
+        "soi_cv40": 0.6578,
+        "gap": 0.1052,
+        "pentad_tr": 0.6375,
+        "pentad_oos": 0.2046,
+        "nino34_cv40": 0.5575,
+        "r_R": 1.0,
+        "rms_dR": 0.0054
+      },
+      "accept_1leg": 149,
+      "accept_2leg": 174,
+      "elapsed_s": 16.9
+    },
+    {
+      "name": "T5a. Perturbed-Start Full (59 DOF)",
+      "dof": 59,
+      "1leg": {
+        "soi_tr": 0.3605,
+        "soi_cv40": -0.0847,
+        "gap": 0.4452,
+        "pentad_tr": 0.2451,
+        "pentad_oos": -0.1153,
+        "nino34_cv40": 0.0166,
+        "r_R": 0.70522,
+        "rms_dR": 1.4407
+      },
+      "2leg": {
+        "soi_tr": 0.384,
+        "soi_cv40": 0.1766,
+        "gap": 0.2074,
+        "pentad_tr": 0.4636,
+        "pentad_oos": -0.3002,
+        "nino34_cv40": 0.1133,
+        "r_R": 0.69993,
+        "rms_dR": 1.1388
+      },
+      "accept_1leg": 208,
+      "accept_2leg": 225,
+      "elapsed_s": 10.9
+    },
+    {
+      "name": "T5b. Perturbed-Start Bloated (115 DOF)",
+      "dof": 115,
+      "1leg": {
+        "soi_tr": 0.3734,
+        "soi_cv40": 0.1075,
+        "gap": 0.2659,
+        "pentad_tr": 0.1313,
+        "pentad_oos": -0.0319,
+        "nino34_cv40": 0.0582,
+        "r_R": 0.6946,
+        "rms_dR": 3.7591
+      },
+      "2leg": {
+        "soi_tr": 0.3116,
+        "soi_cv40": -0.0524,
+        "gap": 0.364,
+        "pentad_tr": 0.283,
+        "pentad_oos": 0.0616,
+        "nino34_cv40": 0.1304,
+        "r_R": 0.6939,
+        "rms_dR": 3.8263
+      },
+      "accept_1leg": 209,
+      "accept_2leg": 249,
+      "elapsed_s": 17.4
+    }
+  ]
+}

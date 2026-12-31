@@ -1,0 +1,58 @@
+{
+  "unified_orbital_models": [
+    {
+      "name": "Ref 0. Exact Ada (Workbook CSV + 53p MEEUS_NA)",
+      "dof": 53,
+      "r_R": 1.0,
+      "rms_dR": 0.0,
+      "soi_full": 0.7501,
+      "soi_sse": 1748.5,
+      "soi_tr": 0.7694,
+      "soi_cv40": 0.6529,
+      "pentad_oos": 0.1869,
+      "nino34_cv40": 0.5524
+    },
+    {
+      "name": "UOM-B. K=20 Core + 12 Orb Angles + 10p Poly",
+      "dof": 45,
+      "n_free": 46,
+      "r_R": 0.99997,
+      "rms_dR": 0.00801,
+      "soi_full": 0.6806,
+      "soi_sse": 2146.2,
+      "strict_blind_tr": 0.7086,
+      "strict_blind_cv40": 0.5359,
+      "strict_blind_5doos": 0.2739,
+      "strict_blind_nino34_cv": 0.5154,
+      "elapsed_s": 17.4
+    },
+    {
+      "name": "UOM-A. K=20 Core + 12 Orb Angles + 8p RatPot",
+      "dof": 43,
+      "n_free": 44,
+      "r_R": 0.998924,
+      "rms_dR": 0.05428,
+      "soi_full": 0.6196,
+      "soi_sse": 2463.6,
+      "strict_blind_tr": 0.6348,
+      "strict_blind_cv40": 0.2741,
+      "strict_blind_5doos": 0.0766,
+      "strict_blind_nino34_cv": 0.2209,
+      "elapsed_s": 13.3
+    },
+    {
+      "name": "UOM-C. K=20 Core +  8 Orb Angles + 8p RatPot",
+      "dof": 35,
+      "n_free": 36,
+      "r_R": 0.998387,
+      "rms_dR": 0.06413,
+      "soi_full": 0.5896,
+      "soi_sse": 2608.7,
+      "strict_blind_tr": 0.6399,
+      "strict_blind_cv40": 0.3329,
+      "strict_blind_5doos": 0.0422,
+      "strict_blind_nino34_cv": 0.3488,
+      "elapsed_s": 11.6
+    }
+  ]
+}

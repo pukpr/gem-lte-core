@@ -1,0 +1,345 @@
+{
+  "native_ada_4leg_baltic": [
+    {
+      "tag": "B0_frozen_seed",
+      "do_refine": false,
+      "pareto": false,
+      "lam": 1.0,
+      "leg_dyn": false,
+      "rc": [
+        0,
+        0
+      ],
+      "elapsed_s": 9.3,
+      "dlod_r": 0.9527,
+      "mean_raw_tr": 0.6199,
+      "mean_raw_cv": 0.4275,
+      "mean_sm6_tr": 0.7048,
+      "mean_sm6_cv": 0.4607,
+      "legs": {
+        "Baltic_3pt": {
+          "raw_tr": 0.651,
+          "raw_cv": 0.5104,
+          "raw_gap": 0.1406,
+          "sm6_tr": 0.7499,
+          "sm6_cv": 0.5607,
+          "sm6_gap": 0.1892
+        },
+        "Helsinki": {
+          "raw_tr": 0.6261,
+          "raw_cv": 0.5049,
+          "raw_gap": 0.1212,
+          "sm6_tr": 0.7081,
+          "sm6_cv": 0.5512,
+          "sm6_gap": 0.1569
+        },
+        "Stockholm": {
+          "raw_tr": 0.6086,
+          "raw_cv": 0.3552,
+          "raw_gap": 0.2534,
+          "sm6_tr": 0.6822,
+          "sm6_cv": 0.375,
+          "sm6_gap": 0.3071
+        },
+        "Warnemunde": {
+          "raw_tr": 0.5938,
+          "raw_cv": 0.3395,
+          "raw_gap": 0.2543,
+          "sm6_tr": 0.6791,
+          "sm6_cv": 0.3557,
+          "sm6_gap": 0.3234
+        }
+      }
+    },
+    {
+      "tag": "B1_ref_parOFF_1e0",
+      "do_refine": true,
+      "pareto": false,
+      "lam": 1.0,
+      "leg_dyn": false,
+      "rc": [
+        0,
+        0
+      ],
+      "elapsed_s": 20.3,
+      "dlod_r": 0.9542,
+      "mean_raw_tr": 0.638,
+      "mean_raw_cv": 0.1226,
+      "mean_sm6_tr": 0.7085,
+      "mean_sm6_cv": 0.1883,
+      "legs": {
+        "Baltic_3pt": {
+          "raw_tr": 0.6678,
+          "raw_cv": 0.1843,
+          "raw_gap": 0.4835,
+          "sm6_tr": 0.7531,
+          "sm6_cv": 0.2845,
+          "sm6_gap": 0.4686
+        },
+        "Helsinki": {
+          "raw_tr": 0.6421,
+          "raw_cv": 0.1851,
+          "raw_gap": 0.4569,
+          "sm6_tr": 0.7106,
+          "sm6_cv": 0.28,
+          "sm6_gap": 0.4306
+        },
+        "Stockholm": {
+          "raw_tr": 0.6257,
+          "raw_cv": 0.0846,
+          "raw_gap": 0.5412,
+          "sm6_tr": 0.686,
+          "sm6_cv": 0.1262,
+          "sm6_gap": 0.5598
+        },
+        "Warnemunde": {
+          "raw_tr": 0.6163,
+          "raw_cv": 0.0364,
+          "raw_gap": 0.5799,
+          "sm6_tr": 0.6841,
+          "sm6_cv": 0.0623,
+          "sm6_gap": 0.6218
+        }
+      }
+    },
+    {
+      "tag": "B2_ref_parON_1e0",
+      "do_refine": true,
+      "pareto": true,
+      "lam": 1.0,
+      "leg_dyn": false,
+      "rc": [
+        0,
+        0
+      ],
+      "elapsed_s": 67.5,
+      "dlod_r": 0.9556,
+      "mean_raw_tr": 0.6166,
+      "mean_raw_cv": 0.1463,
+      "mean_sm6_tr": 0.7373,
+      "mean_sm6_cv": 0.1837,
+      "legs": {
+        "Baltic_3pt": {
+          "raw_tr": 0.6534,
+          "raw_cv": 0.2152,
+          "raw_gap": 0.4382,
+          "sm6_tr": 0.7822,
+          "sm6_cv": 0.2779,
+          "sm6_gap": 0.5043
+        },
+        "Helsinki": {
+          "raw_tr": 0.6345,
+          "raw_cv": 0.2173,
+          "raw_gap": 0.4173,
+          "sm6_tr": 0.7558,
+          "sm6_cv": 0.2867,
+          "sm6_gap": 0.4691
+        },
+        "Stockholm": {
+          "raw_tr": 0.6068,
+          "raw_cv": 0.1072,
+          "raw_gap": 0.4995,
+          "sm6_tr": 0.7268,
+          "sm6_cv": 0.1314,
+          "sm6_gap": 0.5954
+        },
+        "Warnemunde": {
+          "raw_tr": 0.5718,
+          "raw_cv": 0.0457,
+          "raw_gap": 0.526,
+          "sm6_tr": 0.6843,
+          "sm6_cv": 0.0388,
+          "sm6_gap": 0.6456
+        }
+      }
+    },
+    {
+      "tag": "B3_ref_parOFF_1e-2",
+      "do_refine": true,
+      "pareto": false,
+      "lam": 0.01,
+      "leg_dyn": false,
+      "rc": [
+        0,
+        0
+      ],
+      "elapsed_s": 21.6,
+      "dlod_r": 0.9528,
+      "mean_raw_tr": 0.6381,
+      "mean_raw_cv": 0.1322,
+      "mean_sm6_tr": 0.7097,
+      "mean_sm6_cv": 0.1767,
+      "legs": {
+        "Baltic_3pt": {
+          "raw_tr": 0.6685,
+          "raw_cv": 0.1938,
+          "raw_gap": 0.4748,
+          "sm6_tr": 0.7544,
+          "sm6_cv": 0.2832,
+          "sm6_gap": 0.4712
+        },
+        "Helsinki": {
+          "raw_tr": 0.6422,
+          "raw_cv": 0.2003,
+          "raw_gap": 0.4419,
+          "sm6_tr": 0.7121,
+          "sm6_cv": 0.2632,
+          "sm6_gap": 0.4489
+        },
+        "Stockholm": {
+          "raw_tr": 0.6258,
+          "raw_cv": 0.09,
+          "raw_gap": 0.5358,
+          "sm6_tr": 0.6873,
+          "sm6_cv": 0.1033,
+          "sm6_gap": 0.584
+        },
+        "Warnemunde": {
+          "raw_tr": 0.6159,
+          "raw_cv": 0.0448,
+          "raw_gap": 0.5711,
+          "sm6_tr": 0.6852,
+          "sm6_cv": 0.0573,
+          "sm6_gap": 0.6279
+        }
+      }
+    },
+    {
+      "tag": "B4_ref_parON_1e-2",
+      "do_refine": true,
+      "pareto": true,
+      "lam": 0.01,
+      "leg_dyn": false,
+      "rc": [
+        0,
+        0
+      ],
+      "elapsed_s": 66.8,
+      "dlod_r": 0.9521,
+      "mean_raw_tr": 0.6112,
+      "mean_raw_cv": -0.0431,
+      "mean_sm6_tr": 0.7388,
+      "mean_sm6_cv": -0.1039,
+      "legs": {
+        "Baltic_3pt": {
+          "raw_tr": 0.6441,
+          "raw_cv": -0.0425,
+          "raw_gap": 0.6866,
+          "sm6_tr": 0.7818,
+          "sm6_cv": -0.1271,
+          "sm6_gap": 0.9089
+        },
+        "Helsinki": {
+          "raw_tr": 0.6328,
+          "raw_cv": -0.0328,
+          "raw_gap": 0.6656,
+          "sm6_tr": 0.7621,
+          "sm6_cv": -0.1054,
+          "sm6_gap": 0.8675
+        },
+        "Stockholm": {
+          "raw_tr": 0.605,
+          "raw_cv": -0.0518,
+          "raw_gap": 0.6568,
+          "sm6_tr": 0.7277,
+          "sm6_cv": -0.1042,
+          "sm6_gap": 0.8319
+        },
+        "Warnemunde": {
+          "raw_tr": 0.5628,
+          "raw_cv": -0.0455,
+          "raw_gap": 0.6083,
+          "sm6_tr": 0.6834,
+          "sm6_cv": -0.079,
+          "sm6_gap": 0.7624
+        }
+      }
+    }
+  ],
+  "winding_overfit_ladder": [
+    {
+      "nm": 13,
+      "dof": 28,
+      "l1_off_raw_tr": 0.6151,
+      "l1_off_raw_cv": 0.4462,
+      "l1_off_sm6_tr": 0.7283,
+      "l1_off_sm6_cv": 0.5205,
+      "l1_par_sm6_tr": 0.522,
+      "l1_par_sm6_cv": 0.3097,
+      "l4_off_sm6_cv": 0.5056,
+      "l4_par_sm6_cv": 0.2542
+    },
+    {
+      "nm": 25,
+      "dof": 52,
+      "l1_off_raw_tr": 0.633,
+      "l1_off_raw_cv": 0.4385,
+      "l1_off_sm6_tr": 0.7444,
+      "l1_off_sm6_cv": 0.5181,
+      "l1_par_sm6_tr": 0.5709,
+      "l1_par_sm6_cv": 0.3484,
+      "l4_off_sm6_cv": 0.488,
+      "l4_par_sm6_cv": 0.286
+    },
+    {
+      "nm": 50,
+      "dof": 102,
+      "l1_off_raw_tr": 0.6513,
+      "l1_off_raw_cv": 0.4107,
+      "l1_off_sm6_tr": 0.7634,
+      "l1_off_sm6_cv": 0.4914,
+      "l1_par_sm6_tr": 0.5831,
+      "l1_par_sm6_cv": 0.3531,
+      "l4_off_sm6_cv": 0.5003,
+      "l4_par_sm6_cv": 0.2947
+    },
+    {
+      "nm": 100,
+      "dof": 202,
+      "l1_off_raw_tr": 0.7056,
+      "l1_off_raw_cv": 0.4135,
+      "l1_off_sm6_tr": 0.8174,
+      "l1_off_sm6_cv": 0.4929,
+      "l1_par_sm6_tr": 0.5754,
+      "l1_par_sm6_cv": 0.3495,
+      "l4_off_sm6_cv": 0.5212,
+      "l4_par_sm6_cv": 0.2915
+    },
+    {
+      "nm": 150,
+      "dof": 302,
+      "l1_off_raw_tr": 0.7383,
+      "l1_off_raw_cv": 0.3521,
+      "l1_off_sm6_tr": 0.8409,
+      "l1_off_sm6_cv": 0.4404,
+      "l1_par_sm6_tr": 0.5687,
+      "l1_par_sm6_cv": 0.3452,
+      "l4_off_sm6_cv": 0.4867,
+      "l4_par_sm6_cv": 0.2882
+    },
+    {
+      "nm": 200,
+      "dof": 402,
+      "l1_off_raw_tr": 0.7892,
+      "l1_off_raw_cv": 0.2523,
+      "l1_off_sm6_tr": 0.8794,
+      "l1_off_sm6_cv": 0.3501,
+      "l1_par_sm6_tr": 0.5659,
+      "l1_par_sm6_cv": 0.3415,
+      "l4_off_sm6_cv": 0.3698,
+      "l4_par_sm6_cv": 0.2845
+    },
+    {
+      "nm": 250,
+      "dof": 502,
+      "l1_off_raw_tr": 0.8197,
+      "l1_off_raw_cv": -0.0389,
+      "l1_off_sm6_tr": 0.7899,
+      "l1_off_sm6_cv": -0.039,
+      "l1_par_sm6_tr": 0.5633,
+      "l1_par_sm6_cv": 0.3358,
+      "l4_off_sm6_cv": -0.0193,
+      "l4_par_sm6_cv": 0.2765
+    }
+  ]
+}

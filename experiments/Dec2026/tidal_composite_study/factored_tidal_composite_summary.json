@@ -1,0 +1,69 @@
+{
+  "factored_composites": [
+    {
+      "name": "F0. Exact Ada MEEUS_NA (16 flat sins = 32p)",
+      "tidal_dof": 53,
+      "n_free": 0,
+      "sin_dof": 32,
+      "r_R": 1.0,
+      "rms_dR": 0.0,
+      "soi_full_r": 0.7501,
+      "blind_soi_tr": 0.7695,
+      "blind_soi_cv40": 0.6524,
+      "blind_nino34_cv40": 0.552,
+      "elapsed_s": 0.0
+    },
+    {
+      "name": "F2. Factored Primary Carriers (24p mod/sin)",
+      "tidal_dof": 45,
+      "n_free": 46,
+      "sin_dof": 24,
+      "r_R": 0.999628,
+      "rms_dR": 0.02776,
+      "soi_full_r": 0.6354,
+      "blind_soi_tr": 0.6787,
+      "blind_soi_cv40": 0.433,
+      "blind_nino34_cv40": 0.5187,
+      "elapsed_s": 15.1
+    },
+    {
+      "name": "F1. Compact Factored Carriers (20p mod/sin)",
+      "tidal_dof": 41,
+      "n_free": 42,
+      "sin_dof": 20,
+      "r_R": 0.999623,
+      "rms_dR": 0.02794,
+      "soi_full_r": 0.6407,
+      "blind_soi_tr": 0.6785,
+      "blind_soi_cv40": 0.3484,
+      "blind_nino34_cv40": 0.4126,
+      "elapsed_s": 13.2
+    },
+    {
+      "name": "F3. Ephem (N,p)-Envelope Mod (16p mod/sin)",
+      "tidal_dof": 37,
+      "n_free": 38,
+      "sin_dof": 16,
+      "r_R": 0.992343,
+      "rms_dR": 0.1258,
+      "soi_full_r": 0.5162,
+      "blind_soi_tr": 0.5757,
+      "blind_soi_cv40": 0.2457,
+      "blind_nino34_cv40": 0.0892,
+      "elapsed_s": 12.6
+    },
+    {
+      "name": "F4. Hybrid Ephem+Carrier Mod (15p mod/sin)",
+      "tidal_dof": 36,
+      "n_free": 37,
+      "sin_dof": 15,
+      "r_R": 0.993531,
+      "rms_dR": 0.11554,
+      "soi_full_r": 0.5356,
+      "blind_soi_tr": 0.5679,
+      "blind_soi_cv40": 0.3009,
+      "blind_nino34_cv40": 0.2268,
+      "elapsed_s": 12.4
+    }
+  ]
+}

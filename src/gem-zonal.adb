@@ -261,16 +261,31 @@ package body GEM.Zonal is
      (if Is_Arg (X, 0, 0, 1, 0) then M_Ecc elsif Is_Arg (X, 2, 0, -1, 0) then M_Evect
       elsif Is_Arg (X, 2, 0, 0, 0) then M_Var elsif Is_Arg (X, 0, 1, 0, 0) then M_AnnEq else 1.0);
 
+   --  Compact Meeus Ch. 47 switch (2026-12-31): when MEEUS_COMPACT=TRUE (or
+   --  MEEUS_COMPACT_K > 0), truncate Lon/Lat/Dist to the leading K terms per
+   --  coordinate (default K=20 -> 60 terms vs. 174 full Meeus Ch. 47 terms).
+   Meeus_Compact_K : constant Integer :=
+     GEM.Getenv ("MEEUS_COMPACT_K",
+                 (if GEM.Getenv ("MEEUS_COMPACT", False) then 20 else 0));
+
    function Series (S : Terms; V : Vals; E : Long_Float; Latitude : Boolean) return Long_Float is
       Acc, Ang, Ef : Long_Float := 0.0;
+      Last_Idx     : constant Integer :=
+        (if Meeus_Compact_K > 0
+         then Integer'Min (S'Last, S'First + Meeus_Compact_K - 1)
+         else S'Last);
    begin
-      for X of S loop
-         Ang := 0.0;
-         for K in 1 .. 8 loop
-            Ang := Ang + Long_Float (X.Mu (K)) * V (K);
-         end loop;
-         Ef := E ** (abs X.Mu (2)) * (if Latitude then M_Incl else LR_Mult (X));
-         Acc := Acc + Ef * X.C * (if X.Is_Sin then Sin (Ang) else Cos (Ang));
+      for I in S'First .. Last_Idx loop
+         declare
+            X : Term renames S (I);
+         begin
+            Ang := 0.0;
+            for K in 1 .. 8 loop
+               Ang := Ang + Long_Float (X.Mu (K)) * V (K);
+            end loop;
+            Ef := E ** (abs X.Mu (2)) * (if Latitude then M_Incl else LR_Mult (X));
+            Acc := Acc + Ef * X.C * (if X.Is_Sin then Sin (Ang) else Cos (Ang));
+         end;
       end loop;
       return Acc;
    end Series;
