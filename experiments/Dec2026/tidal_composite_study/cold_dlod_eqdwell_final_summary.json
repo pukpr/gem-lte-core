@@ -1,0 +1,80 @@
+{
+  "cold_start_models": {
+    "S0_dLOD_Raw_4sheet": {
+      "name": "S0_dLOD_Raw (4-sheet control)",
+      "ch1_raw_tr": 0.7974,
+      "ch1_raw_cv40": 0.1501,
+      "ch1_raw_full": 0.693,
+      "ch1_pol_tr": 0.811,
+      "ch1_pol_cv40": 0.1589,
+      "ch1_pol_full": 0.7064,
+      "dual_q1_tr": 0.8143,
+      "dual_q1_cv40": 0.1644,
+      "dual_q1_full": 0.7128,
+      "q1_dcv40": 0.0055,
+      "q1_surrogate_p": 0.22
+    },
+    "S1_dLOD_FlipNodal_4sheet": {
+      "name": "S1_dLOD_FlipNodal (4-sheet)",
+      "ch1_raw_tr": 0.7966,
+      "ch1_raw_cv40": 0.1804,
+      "ch1_raw_full": 0.7107,
+      "ch1_pol_tr": 0.8101,
+      "ch1_pol_cv40": 0.1786,
+      "ch1_pol_full": 0.7225,
+      "dual_q1_tr": 0.8142,
+      "dual_q1_cv40": 0.1735,
+      "dual_q1_full": 0.7264,
+      "q1_dcv40": -0.0051,
+      "q1_surrogate_p": 0.94
+    },
+    "EqDwell_G6_FlipNodal_4sheet": {
+      "name": "EqDwell_G6_FlipNodal (4-sheet)",
+      "ch1_raw_tr": 0.8006,
+      "ch1_raw_cv40": 0.2128,
+      "ch1_raw_full": 0.7165,
+      "ch1_pol_tr": 0.8137,
+      "ch1_pol_cv40": 0.2219,
+      "ch1_pol_full": 0.7288,
+      "dual_q1_tr": 0.8172,
+      "dual_q1_cv40": 0.2247,
+      "dual_q1_full": 0.7357,
+      "q1_dcv40": 0.0028,
+      "q1_surrogate_p": 0.44
+    },
+    "EqDwell_Plus_FlipNodal_8sheet": {
+      "name": "EqDwell+FlipNodal (8-sheet)",
+      "ch1_raw_tr": 0.804,
+      "ch1_raw_cv40": 0.2964,
+      "ch1_raw_full": 0.7407,
+      "ch1_pol_tr": 0.8175,
+      "ch1_pol_cv40": 0.3008,
+      "ch1_pol_full": 0.7531,
+      "dual_q1_tr": 0.8209,
+      "dual_q1_cv40": 0.2946,
+      "dual_q1_full": 0.7571,
+      "q1_dcv40": -0.0061,
+      "q1_surrogate_p": 0.76
+    }
+  },
+  "cross_index_blind_1940_1970": {
+    "NINO34_full": 0.8132,
+    "NINO34_cv40": 0.2516,
+    "PDO_ch1_cv40": 0.4572,
+    "PDO_ch1_plus_Q1_cv40": 0.4537,
+    "PDO_ch1_plus_Q1_full": 0.7206
+  },
+  "exact_ada_reference": {
+    "SOI_ch1_plus_Q1_full": 0.7729,
+    "SOI_ch1_plus_Q1_cv40": 0.6773
+  },
+  "narrow_well_radius_audit": {
+    "climate_blind_EqDwell_G6_FlipNodal_noMt_rO": 0.8837,
+    "climate_blind_EqDwell_G6_FlipNodal_noMt_rR": 0.8584,
+    "oracle_Z52_41line_rO": 0.9759,
+    "oracle_Z52_41line_rR": 0.9145,
+    "narrow_well_turnon_rR": 0.968,
+    "mt_alias_period_yr": 120.4
+  },
+  "figure_path": "/home/paul/gemini/gem-lte-core/experiments/Dec2026/tidal_composite_study/cold_dlod_eqdwell_soi_q1_lift_full_and_holdout.png"
+}
